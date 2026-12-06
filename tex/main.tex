@@ -1,0 +1,889 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in,footskip=24pt]{geometry}
+\usepackage{booktabs,array,needspace}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{patterns,shapes.geometric}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem*{remark*}{Remark}
+\hypersetup{pdftitle={The Hollenbeck-Verbitsky (2010) conjecture is false},pdfauthor={Dave Goel}}
+\newcommand{\Pp}{P_{+}}
+\newcommand{\Pm}{P_{-}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\CHV}{C^{\rm HV}_{s,p}}
+\newcommand{\Cst}{C^{*}_{s,p}}
+
+\title{The Hollenbeck--Verbitsky (2010) conjecture is false}
+\author{Dave Goel}
+\thanks{\raggedright All results except the explicit counterexample and certified lower bounds for $s_0(p)$ are proved in Lean~4 from Lean's three standard axioms, five cited results, and computer-verified interval enclosures, checked with lake comparator using nanoda 0.4.32, and registered on Palomar (\url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000060&version=1}); Lean source: \url{https://github.com/david44hello/paper_hollenbeck-verbitsky-2010-conjecture/tree/v5.73/lean}\spacefactor3000\relax}
+\date{\small First version: October 30, 2026. This version: December 6, 2026.}
+\subjclass[2020]{Primary 42A50; Secondary 30H10, 31C10, 32U05, 65G20}
+\keywords{Riesz projection, best constants, plurisubharmonic minorants, computer-assisted proof}
+
+\raggedbottom
+\begin{document}
+\begin{abstract}
+Let $\Pp$ and $\Pm$ be the analytic and co-analytic projections on the unit circle. Hollenbeck and Verbitsky (2010) conjectured that for $1<p<2$ and $0<s<\sec^2(\pi/(2p))$ the
+best constant in $\|(|\Pp f|^s+|\Pm f|^s)^{1/s}\|_p\le C\|f\|_p$ is $2^{1/s}/(2\cos(\pi/(2p)))$. The conjecture was proved
+for $1<p\le4/3$, and for $4/3<p<2$ when $s\le p/(p-1)$. We show that for every $p\in(4/3,2)$ it fails for all $s$ in an
+interval of positive length ending at $\sec^2(\pi/(2p))$. For example, it fails at $p=3/2$, $s=3.98$, inside the
+conjectured range $0<s<4$. Thus, for $1<p<2$, the conjecture holds on its whole range exactly when $p\le4/3$.
+All earlier proofs for $1<p<2$ rest on a pointwise inequality in two variables. Melentijevi\'c observed that it fails at
+$s=\sec^2(\pi/(2p))$ when $p>4/3$, and Jaguzovi\'c found a point where it fails at $p=3/2$, $s=4$. We prove that for $s\le\sec^2(\pi/(2p))$ every failure of this pointwise inequality yields a function $f$ that
+violates the conjectured bound, so that the conjectured constant is the best one if and only if $s\le s_0(p)$, the
+largest $s$ for which the pointwise inequality holds. We give an explicit counterexample and certified bounds for $s_0(p)$ at six values of $p$.
+All these results except the explicit counterexample and the lower bounds for $s_0(p)$ are also verified in Lean~4, assuming five cited results.
+\end{abstract}
+\maketitle
+\enlargethispage{-12pt}
+
+\section{Introduction}
+
+We show that the conjecture of Hollenbeck and Verbitsky \cite{HV2010} on the best constant in an inequality for the
+analytic and co-analytic projections is false for every $p\in(4/3,2)$.
+
+Let $\T$ be the unit circle. For $f\in L^p(\T)$ with Fourier series $\sum_n \hat f(n)e^{in\theta}$, let
+$\Pp f=\sum_{n\ge0}\hat f(n)e^{in\theta}$ and $\Pm f=f-\Pp f$ be its analytic and co-analytic projections. Hollenbeck and Verbitsky proved the conjecture of Gohberg and
+Krupnik \cite{GK1968} that the norm of the Riesz projection $\Pp$ on $L^p(\T)$ is $1/\sin(\pi/p)$ \cite{HV2000}. In \cite{HV2010} they asked for the best constant
+$\Cst$ in
+\begin{equation}\label{eq:HV}
+\big\|(|\Pp f|^s+|\Pm f|^s)^{1/s}\big\|_{L^p(\T)}\le C\,\|f\|_{L^p(\T)}
+\end{equation}
+and conjectured that $\Cst=\CHV$ for $1<p<2$, $0<s<\sec^2\frac{\pi}{2p}$, and for $p>2$, $0<s<\csc^2\frac{\pi}{2p}$, where
+$\CHV=2^{1/s}/(2\cos\frac{\pi}{2p})$ if $p<2$ and $\CHV=2^{1/s}/(2\sin\frac{\pi}{2p})$ if $p>2$. We use these formulas to define $\CHV$ for every $s>0$ (see \cite[(5), (6)]{Mel2023}).
+
+The lower bound $\Cst\ge\CHV$ is proved in \cite[Sec.~2]{MM2022}, and the question is when equality holds. For $s=2$ it
+holds for all $p$, by a theorem of Kalaj \cite{Kalaj2019}, and Melentijevi\'c and Markovi\'c \cite[Thm.~1.1]{MM2022}
+extended it to $p\ge2$, $s\le p$, and to $1<p<2$ with $s\le4$ or $s\le2$ according as $p\le5/4$ or $p>5/4$. In
+\cite[Thm.~1]{Mel2023} Melentijevi\'c settled the case $p\ge2$ on the whole range, found $\Cst$ for $p\ge2$ and
+$s>\csc^2\frac{\pi}{2p}$, where it exceeds $2^{1/s}/(2\sin\frac{\pi}{2p})$ \cite[Thm.~1, (8)]{Mel2023}, and proved
+equality for $1<p\le4/3$ and $s\le\sec^2\frac{\pi}{2p}$ \cite[Thm.~1, (10)]{Mel2023}. For $4/3<p<2$, equality for
+$s\le p/(p-1)$ is due to Jaguzovi\'c \cite[Thm.~1]{Jag2026}, who builds on \cite[Subsec.~4.1]{MM2022}. The conjecture
+thus remained open for $4/3<p<2$, $p/(p-1)<s<\sec^2\frac{\pi}{2p}$, a range we call the \emph{open window}.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \definecolor{openWhite}{RGB}{254,254,254}    %
+  \definecolor{priorGreen}{RGB}{190,224,192}   %
+  \definecolor{newGreen}{RGB}{96,168,106}      %
+  \definecolor{failRed}{RGB}{202,60,60}        %
+
+  \begin{scope}[shift={(0.0, 6.45)}]
+    \draw[black!30, rounded corners=3pt, fill=white] (-0.55, -0.18) rectangle (13.55, 1.32);
+
+    \fill[priorGreen, draw=green!45!black, thin] (-0.30, 0.90) rectangle (0.16, 1.16);
+    \node[right, font=\scriptsize] at (0.24, 1.03) {Holds (prior literature: \cite{Mel2023}, \cite{Jag2026})};
+
+    \fill[newGreen, draw=green!40!black, thick] (6.45, 0.90) rectangle (6.91, 1.16);
+    \node[right, font=\scriptsize] at (6.99, 1.03) {\textbf{NEW:} Certified holds (Prop.~\ref{prop:cells}, 140 cells)};
+
+    \fill[failRed!42, draw=failRed!85!black, thick] (-0.30, 0.44) rectangle (0.16, 0.70);
+    \fill[pattern=north east lines, pattern color=failRed!85!black] (-0.30, 0.44) rectangle (0.16, 0.70);
+    \node[right, font=\scriptsize] at (0.24, 0.57) {\textbf{NEW: FAILS} (Thm.~\ref{thm:A}, Prop.~\ref{prop:falsecells})};
+
+    \fill[openWhite, draw=black!55, dashed] (6.45, 0.44) rectangle (6.91, 0.70);
+    \node[right, font=\scriptsize] at (6.99, 0.57) {Open / narrow $s_0(p)$ band (Thm.~\ref{thm:B})};
+
+    \fill[black] (-0.07, 0.11) circle (1.9pt);
+    \node[right, font=\scriptsize] at (0.24, 0.11) {Certified threshold bracket $s_0(p)$ (Prop.~\ref{prop:bracket})};
+
+    \node[star, star points=5, star point ratio=2.1, fill=failRed!90!black, draw=black, inner sep=1.15pt] at (6.68, 0.11) {};
+    \node[right, font=\scriptsize] at (6.99, 0.11) {Explicit counterexample at $(\frac{3}{2},3.98)$ (Prop.~\ref{prop:explicit})};
+  \end{scope}
+
+  \begin{scope}[shift={(0.0, 0.0)}]
+    \node[above, font=\bfseries\small] at (2.775, 5.730) {BEFORE (Prior Literature)};
+
+    \fill[openWhite] (1.850, 1.200) rectangle (5.550, 4.950);
+
+    \fill[priorGreen] (0, 0) rectangle (1.850, 4.950);
+    \fill[priorGreen] (1.850, 0) rectangle (5.550, 1.200);
+
+    \draw[green!40!black, thick] (1.850, 0) -- (1.850, 4.950);
+    \draw[green!40!black, thick] (1.850, 1.200) -- (5.550, 1.200);
+    \draw[black!55, dashed, thick] (1.850, 1.200) rectangle (5.550, 4.950);
+
+    \node[align=center, font=\scriptsize, text=green!22!black] at (0.925, 2.772) {%
+      \textbf{Holds}\\[2pt]
+      all $s \le$\\[1pt]
+      $\sec^2\!\frac{\pi}{2p}$\\[3pt]
+      \cite{Mel2023}};
+
+    \node[align=center, font=\scriptsize, text=green!22!black] at (3.700, 0.600) {%
+      \textbf{Holds} ($s \le \frac{p}{p-1}$) \cite{Jag2026}};
+
+    \node[align=center, font=\footnotesize, text=black!85] at (3.700, 3.075) {%
+      \textbf{OPEN WINDOW}\\[3pt]
+      $\frac{p}{p-1} < s < \sec^2\!\frac{\pi}{2p}$\\[4pt]
+      {\scriptsize undecided;}\\[-1pt]
+      {\scriptsize expected to hold \cite{Jag2026}}};
+
+    \draw[black!85, thick] (0, 0) rectangle (5.550, 4.950);
+    \draw[black!70, thin] (0.000,0) -- (0.000,-0.11);
+    \node[below, font=\footnotesize] at (0.000,-0.11) {1};
+    \draw[black!70, thin] (1.850,0) -- (1.850,-0.11);
+    \node[below, font=\footnotesize] at (1.850,-0.11) {$\frac{4}{3}$};
+    \draw[black!70, thin] (2.775,0) -- (2.775,-0.11);
+    \node[below, font=\footnotesize] at (2.775,-0.11) {1.5};
+    \draw[black!70, thin] (3.885,0) -- (3.885,-0.11);
+    \node[below, font=\footnotesize] at (3.885,-0.11) {1.7};
+    \draw[black!70, thin] (4.995,0) -- (4.995,-0.11);
+    \node[below, font=\footnotesize] at (4.995,-0.11) {1.9};
+    \draw[black!70, thin] (5.550,0) -- (5.550,-0.11);
+    \node[below, font=\footnotesize] at (5.550,-0.11) {2};
+    \draw[black!70, thin] (0,1.200) -- (-0.11,1.200);
+    \node[left, font=\footnotesize] at (-0.11,1.200) {0};
+    \draw[black!70, thin] (0,2.138) -- (-0.11,2.138);
+    \node[left, font=\footnotesize] at (-0.11,2.138) {0.25};
+    \draw[black!70, thin] (0,3.075) -- (-0.11,3.075);
+    \node[left, font=\footnotesize] at (-0.11,3.075) {0.5};
+    \draw[black!70, thin] (0,4.013) -- (-0.11,4.013);
+    \node[left, font=\footnotesize] at (-0.11,4.013) {0.75};
+    \draw[black!70, thin] (0,4.950) -- (-0.11,4.950);
+    \node[left, font=\footnotesize] at (-0.11,4.950) {1};
+
+    \node[below, font=\small] at (2.775, -0.60) {exponent $p \in (1, 2)$};
+    \node[rotate=90, above, align=center, font=\footnotesize] at (-0.85, 3.075) {%
+      normalized window position $u$\\[-1pt]
+      {\scriptsize $0 = p/(p-1)$,\quad $1 = \sec^2(\pi/(2p))$}};
+    \node[left, font=\scriptsize, text=green!25!black] at (-0.14, 0.600) {$s\!\le\!\frac{p}{p-1}$};
+  \end{scope}
+
+  \draw[->, very thick, black!80] (5.830, 2.475) -- (7.170, 2.475);
+  \node[above, align=center, font=\scriptsize\bfseries] at (6.500, 2.555) {Thms.\ A, B};
+  \node[below, align=center, font=\scriptsize] at (6.500, 2.395) {Props.\ 8--13};
+
+  \begin{scope}[shift={(7.450, 0.0)}]
+    \node[above, font=\bfseries\small] at (2.775, 5.730) {AFTER (This Paper)};
+
+    \begin{scope}
+      \clip (0, 0) rectangle (5.550, 4.950);
+
+      \fill[openWhite] (1.850, 1.200) rectangle (5.550, 4.950);
+
+      \fill[priorGreen] (0, 0) rectangle (1.850, 4.950);
+      \fill[priorGreen] (1.850, 0) rectangle (5.550, 1.200);
+
+      \fill[newGreen] (1.850,1.200) -- (1.850,4.400) -- (1.878,4.575) -- (1.878,4.401) -- (1.905,4.575) -- (1.905,4.402) -- (1.933,4.575) -- (1.933,4.402) -- (1.960,4.575) -- (1.960,4.403) -- (1.988,4.575) -- (1.988,4.404) -- (2.016,4.575) -- (2.016,4.404) -- (2.043,4.575) -- (2.043,4.405) -- (2.071,4.575) -- (2.071,4.405) -- (2.098,4.575) -- (2.098,4.406) -- (2.126,4.575) -- (2.126,4.406) -- (2.153,4.575) -- (2.153,4.407) -- (2.181,4.575) -- (2.181,4.407) -- (2.209,4.575) -- (2.209,4.408) -- (2.236,4.575) -- (2.236,4.408) -- (2.264,4.575) -- (2.264,4.408) -- (2.291,4.575) -- (2.291,4.408) -- (2.319,4.575) -- (2.319,4.409) -- (2.347,4.575) -- (2.347,4.409) -- (2.374,4.575) -- (2.374,4.409) -- (2.402,4.575) -- (2.402,4.409) -- (2.429,4.575) -- (2.429,4.409) -- (2.457,4.575) -- (2.457,4.409) -- (2.485,4.575) -- (2.485,4.409) -- (2.512,4.575) -- (2.512,4.409) -- (2.540,4.575) -- (2.540,4.409) -- (2.567,4.575) -- (2.567,4.409) -- (2.595,4.575) -- (2.595,4.409) -- (2.622,4.575) -- (2.622,4.409) -- (2.650,4.575) -- (2.650,4.409) -- (2.678,4.575) -- (2.678,4.408) -- (2.705,4.575) -- (2.705,4.408) -- (2.733,4.575) -- (2.733,4.408) -- (2.760,4.575) -- (2.760,4.408) -- (2.788,4.575) -- (2.788,4.407) -- (2.816,4.575) -- (2.816,4.407) -- (2.843,4.575) -- (2.843,4.407) -- (2.871,4.575) -- (2.871,4.406) -- (2.898,4.575) -- (2.898,4.406) -- (2.926,4.575) -- (2.926,4.405) -- (2.954,4.575) -- (2.954,4.405) -- (2.981,4.575) -- (2.981,4.404) -- (3.009,4.575) -- (3.009,4.403) -- (3.036,4.575) -- (3.036,4.403) -- (3.064,4.575) -- (3.064,4.402) -- (3.091,4.575) -- (3.091,4.401) -- (3.119,4.575) -- (3.119,4.401) -- (3.147,4.575) -- (3.147,4.400) -- (3.174,4.575) -- (3.174,4.399) -- (3.202,4.575) -- (3.202,4.398) -- (3.229,4.575) -- (3.229,4.397) -- (3.257,4.575) -- (3.257,4.396) -- (3.285,4.575) -- (3.285,4.031) -- (3.312,4.200) -- (3.312,4.030) -- (3.340,4.200) -- (3.340,4.029) -- (3.367,4.200) -- (3.367,4.027) -- (3.395,4.200) -- (3.395,4.026) -- (3.422,4.200) -- (3.422,4.025) -- (3.450,4.200) -- (3.450,4.024) -- (3.478,4.200) -- (3.478,4.023) -- (3.505,4.200) -- (3.505,4.021) -- (3.533,4.200) -- (3.533,4.020) -- (3.560,4.200) -- (3.560,4.018) -- (3.588,4.200) -- (3.588,4.017) -- (3.616,4.200) -- (3.616,4.015) -- (3.643,4.200) -- (3.643,4.014) -- (3.671,4.200) -- (3.671,4.012) -- (3.698,4.200) -- (3.698,4.010) -- (3.726,4.200) -- (3.726,4.008) -- (3.754,4.200) -- (3.754,4.007) -- (3.781,4.200) -- (3.781,4.005) -- (3.809,4.200) -- (3.809,4.003) -- (3.836,4.200) -- (3.836,4.000) -- (3.864,4.200) -- (3.864,3.998) -- (3.891,4.200) -- (3.891,3.996) -- (3.919,4.200) -- (3.919,3.994) -- (3.947,4.200) -- (3.947,3.445) -- (3.974,3.637) -- (3.974,3.443) -- (4.002,3.637) -- (4.002,3.440) -- (4.029,3.637) -- (4.029,3.438) -- (4.057,3.637) -- (4.057,3.435) -- (4.085,3.637) -- (4.085,3.432) -- (4.112,3.637) -- (4.112,3.429) -- (4.140,3.637) -- (4.140,3.426) -- (4.167,3.637) -- (4.167,3.422) -- (4.195,3.637) -- (4.195,3.419) -- (4.223,3.637) -- (4.223,3.415) -- (4.250,3.637) -- (4.250,3.412) -- (4.278,3.637) -- (4.278,3.408) -- (4.305,3.637) -- (4.305,3.404) -- (4.333,3.637) -- (4.333,3.399) -- (4.360,3.637) -- (4.360,3.395) -- (4.388,3.637) -- (4.388,3.390) -- (4.416,3.637) -- (4.416,3.385) -- (4.443,3.637) -- (4.443,3.380) -- (4.471,3.637) -- (4.471,3.374) -- (4.498,3.637) -- (4.498,3.369) -- (4.526,3.637) -- (4.526,3.362) -- (4.554,3.637) -- (4.554,3.356) -- (4.581,3.637) -- (4.581,3.349) -- (4.609,3.637) -- (4.609,3.342) -- (4.636,3.637) -- (4.636,3.334) -- (4.664,3.637) -- (4.664,3.326) -- (4.692,3.637) -- (4.692,3.317) -- (4.719,3.637) -- (4.719,3.308) -- (4.747,3.637) -- (4.747,3.298) -- (4.774,3.637) -- (4.774,3.287) -- (4.802,3.637) -- (4.802,3.275) -- (4.829,3.637) -- (4.829,3.263) -- (4.857,3.637) -- (4.857,3.249) -- (4.885,3.637) -- (4.885,3.235) -- (4.912,3.637) -- (4.912,3.219) -- (4.940,3.637) -- (4.940,3.201) -- (4.967,3.637) -- (4.967,3.182) -- (4.995,3.637) -- (4.995,3.159) -- (5.023,3.637) -- (5.023,3.135) -- (5.050,3.637) -- (5.050,3.109) -- (5.078,3.637) -- (5.078,3.080) -- (5.106,3.637) -- (5.106,3.047) -- (5.134,3.637) -- (5.134,3.010) -- (5.161,3.637) -- (5.161,2.968) -- (5.189,3.637) -- (5.189,2.919) -- (5.217,3.637) -- (5.217,2.861) -- (5.245,3.637) -- (5.245,2.794) -- (5.272,3.637) -- (5.272,2.712) -- (5.300,3.637) -- (5.300,2.613) -- (5.328,3.637) -- (5.328,2.489) -- (5.356,3.637) -- (5.356,2.329) -- (5.383,3.637) -- (5.383,2.116) -- (5.411,3.637) -- (5.411,1.818) -- (5.439,3.637) -- (5.439,3.182) -- (5.445,3.637) -- (5.445,3.158) -- (5.450,3.637) -- (5.450,3.131) -- (5.456,3.637) -- (5.456,3.102) -- (5.461,3.637) -- (5.461,3.069) -- (5.467,3.637) -- (5.467,3.031) -- (5.472,3.637) -- (5.472,2.988) -- (5.478,3.637) -- (5.478,2.939) -- (5.483,3.636) -- (5.483,2.881) -- (5.489,3.636) -- (5.489,2.813) -- (5.494,3.637) -- (5.494,1.200) -- cycle;
+
+      \fill[failRed!42] (2.540,4.950) -- (2.540,4.927) -- (2.567,4.927) -- (2.567,4.925) -- (2.595,4.925) -- (2.595,4.924) -- (2.622,4.923) -- (2.622,4.922) -- (2.650,4.921) -- (2.650,4.889) -- (2.678,4.888) -- (2.678,4.885) -- (2.705,4.884) -- (2.705,4.881) -- (2.733,4.879) -- (2.733,4.877) -- (2.760,4.875) -- (2.760,4.872) -- (2.788,4.870) -- (2.788,4.868) -- (2.816,4.866) -- (2.816,4.863) -- (2.843,4.861) -- (2.843,4.858) -- (2.871,4.856) -- (2.871,4.854) -- (2.898,4.851) -- (2.898,4.849) -- (2.926,4.846) -- (2.926,4.790) -- (2.954,4.786) -- (2.954,4.782) -- (2.981,4.777) -- (2.981,4.774) -- (3.009,4.769) -- (3.009,4.766) -- (3.036,4.761) -- (3.036,4.757) -- (3.064,4.752) -- (3.064,4.749) -- (3.091,4.743) -- (3.091,4.740) -- (3.119,4.734) -- (3.119,4.731) -- (3.147,4.725) -- (3.147,4.722) -- (3.174,4.715) -- (3.174,4.713) -- (3.202,4.706) -- (3.202,4.703) -- (3.229,4.696) -- (3.229,4.693) -- (3.257,4.686) -- (3.257,4.684) -- (3.285,4.676) -- (3.285,4.674) -- (3.312,4.666) -- (3.312,4.663) -- (3.340,4.655) -- (3.340,4.653) -- (3.367,4.645) -- (3.367,4.643) -- (3.395,4.634) -- (3.395,4.632) -- (3.422,4.623) -- (3.422,4.621) -- (3.450,4.612) -- (3.450,4.610) -- (3.478,4.601) -- (3.478,4.529) -- (3.505,4.517) -- (3.505,4.515) -- (3.533,4.503) -- (3.533,4.501) -- (3.560,4.489) -- (3.560,4.487) -- (3.588,4.474) -- (3.588,4.473) -- (3.616,4.460) -- (3.616,4.459) -- (3.643,4.445) -- (3.643,4.444) -- (3.671,4.430) -- (3.671,4.430) -- (3.698,4.415) -- (3.698,4.415) -- (3.726,4.400) -- (3.726,4.400) -- (3.754,4.384) -- (3.754,4.385) -- (3.781,4.369) -- (3.781,4.371) -- (3.809,4.354) -- (3.809,4.357) -- (3.836,4.339) -- (3.836,4.343) -- (3.864,4.325) -- (3.864,4.329) -- (3.891,4.311) -- (3.891,4.316) -- (3.919,4.297) -- (3.919,4.303) -- (3.947,4.284) -- (3.947,4.290) -- (3.974,4.270) -- (3.974,4.278) -- (4.002,4.258) -- (4.002,4.266) -- (4.029,4.245) -- (4.029,4.254) -- (4.057,4.232) -- (4.057,4.242) -- (4.085,4.220) -- (4.085,4.231) -- (4.112,4.208) -- (4.112,4.220) -- (4.140,4.197) -- (4.140,4.209) -- (4.167,4.185) -- (4.167,4.198) -- (4.195,4.174) -- (4.195,4.188) -- (4.223,4.163) -- (4.223,4.178) -- (4.250,4.152) -- (4.250,4.168) -- (4.278,4.141) -- (4.278,4.158) -- (4.305,4.131) -- (4.305,4.148) -- (4.333,4.121) -- (4.333,4.139) -- (4.360,4.111) -- (4.360,4.130) -- (4.388,4.101) -- (4.388,4.121) -- (4.416,4.091) -- (4.416,4.112) -- (4.443,4.081) -- (4.443,4.103) -- (4.471,4.072) -- (4.471,4.095) -- (4.498,4.063) -- (4.498,4.087) -- (4.526,4.053) -- (4.526,4.079) -- (4.554,4.045) -- (4.554,4.071) -- (4.581,4.036) -- (4.581,4.063) -- (4.609,4.027) -- (4.609,4.056) -- (4.636,4.019) -- (4.636,4.048) -- (4.664,4.010) -- (4.664,4.041) -- (4.692,4.002) -- (4.692,4.034) -- (4.719,3.994) -- (4.719,4.028) -- (4.747,3.986) -- (4.747,4.021) -- (4.774,3.978) -- (4.774,4.015) -- (4.802,3.970) -- (4.802,4.009) -- (4.829,3.963) -- (4.829,4.003) -- (4.857,3.955) -- (4.857,3.997) -- (4.885,3.948) -- (4.885,3.992) -- (4.912,3.940) -- (4.912,3.987) -- (4.940,3.933) -- (4.940,3.982) -- (4.967,3.926) -- (4.967,3.977) -- (4.995,3.919) -- (4.995,3.974) -- (5.023,3.912) -- (5.023,3.970) -- (5.050,3.905) -- (5.050,3.966) -- (5.078,3.898) -- (5.078,3.964) -- (5.106,3.892) -- (5.106,4.126) -- (5.134,4.063) -- (5.134,4.125) -- (5.161,4.057) -- (5.161,4.124) -- (5.189,4.052) -- (5.189,4.124) -- (5.217,4.047) -- (5.217,4.126) -- (5.245,4.042) -- (5.245,4.127) -- (5.272,4.036) -- (5.272,4.131) -- (5.300,4.032) -- (5.300,4.136) -- (5.328,4.026) -- (5.328,4.145) -- (5.356,4.022) -- (5.356,4.157) -- (5.383,4.017) -- (5.383,4.434) -- (5.411,4.325) -- (5.411,4.453) -- (5.439,4.323) -- (5.439,3.876) -- (5.445,3.817) -- (5.445,3.877) -- (5.450,3.816) -- (5.450,3.883) -- (5.456,3.818) -- (5.456,3.886) -- (5.461,3.817) -- (5.461,3.889) -- (5.467,3.816) -- (5.467,3.893) -- (5.472,3.815) -- (5.472,3.898) -- (5.478,3.815) -- (5.478,4.076) -- (5.483,4.002) -- (5.483,4.082) -- (5.489,4.001) -- (5.489,4.089) -- (5.494,4.001) -- (5.494,4.950) -- cycle;
+      \fill[pattern=north east lines, pattern color=failRed!85!black] (2.540,4.950) -- (2.540,4.927) -- (2.567,4.927) -- (2.567,4.925) -- (2.595,4.925) -- (2.595,4.924) -- (2.622,4.923) -- (2.622,4.922) -- (2.650,4.921) -- (2.650,4.889) -- (2.678,4.888) -- (2.678,4.885) -- (2.705,4.884) -- (2.705,4.881) -- (2.733,4.879) -- (2.733,4.877) -- (2.760,4.875) -- (2.760,4.872) -- (2.788,4.870) -- (2.788,4.868) -- (2.816,4.866) -- (2.816,4.863) -- (2.843,4.861) -- (2.843,4.858) -- (2.871,4.856) -- (2.871,4.854) -- (2.898,4.851) -- (2.898,4.849) -- (2.926,4.846) -- (2.926,4.790) -- (2.954,4.786) -- (2.954,4.782) -- (2.981,4.777) -- (2.981,4.774) -- (3.009,4.769) -- (3.009,4.766) -- (3.036,4.761) -- (3.036,4.757) -- (3.064,4.752) -- (3.064,4.749) -- (3.091,4.743) -- (3.091,4.740) -- (3.119,4.734) -- (3.119,4.731) -- (3.147,4.725) -- (3.147,4.722) -- (3.174,4.715) -- (3.174,4.713) -- (3.202,4.706) -- (3.202,4.703) -- (3.229,4.696) -- (3.229,4.693) -- (3.257,4.686) -- (3.257,4.684) -- (3.285,4.676) -- (3.285,4.674) -- (3.312,4.666) -- (3.312,4.663) -- (3.340,4.655) -- (3.340,4.653) -- (3.367,4.645) -- (3.367,4.643) -- (3.395,4.634) -- (3.395,4.632) -- (3.422,4.623) -- (3.422,4.621) -- (3.450,4.612) -- (3.450,4.610) -- (3.478,4.601) -- (3.478,4.529) -- (3.505,4.517) -- (3.505,4.515) -- (3.533,4.503) -- (3.533,4.501) -- (3.560,4.489) -- (3.560,4.487) -- (3.588,4.474) -- (3.588,4.473) -- (3.616,4.460) -- (3.616,4.459) -- (3.643,4.445) -- (3.643,4.444) -- (3.671,4.430) -- (3.671,4.430) -- (3.698,4.415) -- (3.698,4.415) -- (3.726,4.400) -- (3.726,4.400) -- (3.754,4.384) -- (3.754,4.385) -- (3.781,4.369) -- (3.781,4.371) -- (3.809,4.354) -- (3.809,4.357) -- (3.836,4.339) -- (3.836,4.343) -- (3.864,4.325) -- (3.864,4.329) -- (3.891,4.311) -- (3.891,4.316) -- (3.919,4.297) -- (3.919,4.303) -- (3.947,4.284) -- (3.947,4.290) -- (3.974,4.270) -- (3.974,4.278) -- (4.002,4.258) -- (4.002,4.266) -- (4.029,4.245) -- (4.029,4.254) -- (4.057,4.232) -- (4.057,4.242) -- (4.085,4.220) -- (4.085,4.231) -- (4.112,4.208) -- (4.112,4.220) -- (4.140,4.197) -- (4.140,4.209) -- (4.167,4.185) -- (4.167,4.198) -- (4.195,4.174) -- (4.195,4.188) -- (4.223,4.163) -- (4.223,4.178) -- (4.250,4.152) -- (4.250,4.168) -- (4.278,4.141) -- (4.278,4.158) -- (4.305,4.131) -- (4.305,4.148) -- (4.333,4.121) -- (4.333,4.139) -- (4.360,4.111) -- (4.360,4.130) -- (4.388,4.101) -- (4.388,4.121) -- (4.416,4.091) -- (4.416,4.112) -- (4.443,4.081) -- (4.443,4.103) -- (4.471,4.072) -- (4.471,4.095) -- (4.498,4.063) -- (4.498,4.087) -- (4.526,4.053) -- (4.526,4.079) -- (4.554,4.045) -- (4.554,4.071) -- (4.581,4.036) -- (4.581,4.063) -- (4.609,4.027) -- (4.609,4.056) -- (4.636,4.019) -- (4.636,4.048) -- (4.664,4.010) -- (4.664,4.041) -- (4.692,4.002) -- (4.692,4.034) -- (4.719,3.994) -- (4.719,4.028) -- (4.747,3.986) -- (4.747,4.021) -- (4.774,3.978) -- (4.774,4.015) -- (4.802,3.970) -- (4.802,4.009) -- (4.829,3.963) -- (4.829,4.003) -- (4.857,3.955) -- (4.857,3.997) -- (4.885,3.948) -- (4.885,3.992) -- (4.912,3.940) -- (4.912,3.987) -- (4.940,3.933) -- (4.940,3.982) -- (4.967,3.926) -- (4.967,3.977) -- (4.995,3.919) -- (4.995,3.974) -- (5.023,3.912) -- (5.023,3.970) -- (5.050,3.905) -- (5.050,3.966) -- (5.078,3.898) -- (5.078,3.964) -- (5.106,3.892) -- (5.106,4.126) -- (5.134,4.063) -- (5.134,4.125) -- (5.161,4.057) -- (5.161,4.124) -- (5.189,4.052) -- (5.189,4.124) -- (5.217,4.047) -- (5.217,4.126) -- (5.245,4.042) -- (5.245,4.127) -- (5.272,4.036) -- (5.272,4.131) -- (5.300,4.032) -- (5.300,4.136) -- (5.328,4.026) -- (5.328,4.145) -- (5.356,4.022) -- (5.356,4.157) -- (5.383,4.017) -- (5.383,4.434) -- (5.411,4.325) -- (5.411,4.453) -- (5.439,4.323) -- (5.439,3.876) -- (5.445,3.817) -- (5.445,3.877) -- (5.450,3.816) -- (5.450,3.883) -- (5.456,3.818) -- (5.456,3.886) -- (5.461,3.817) -- (5.461,3.889) -- (5.467,3.816) -- (5.467,3.893) -- (5.472,3.815) -- (5.472,3.898) -- (5.478,3.815) -- (5.478,4.076) -- (5.483,4.002) -- (5.483,4.082) -- (5.489,4.001) -- (5.489,4.089) -- (5.494,4.001) -- (5.494,4.950) -- cycle;
+
+      \draw[failRed!90!black, line width=2.2pt] (1.850, 4.925) -- (5.550, 4.925);
+
+      \draw[black, densely dashed, semithick] (1.850, 4.950) -- (2.220,4.923) -- (2.775,4.790) -- (3.330,4.559) -- (3.885,4.243) -- (4.440,3.987) -- (4.995,3.803);
+    \end{scope}
+
+    \draw[green!40!black, thick] (1.850, 0) -- (1.850, 4.950);
+    \draw[green!40!black, thick] (1.850, 1.200) -- (5.550, 1.200);
+
+    \fill[black] (2.220,4.923) circle (1.75pt);
+    \fill[black] (2.775,4.790) circle (1.75pt);
+    \fill[black] (3.330,4.559) circle (1.75pt);
+    \fill[black] (3.885,4.243) circle (1.75pt);
+    \fill[black] (4.440,3.987) circle (1.75pt);
+    \fill[black] (4.995,3.803) circle (1.75pt);
+
+    \node[star, star points=5, star point ratio=2.1, fill=failRed!90!black, draw=black, inner sep=1.15pt] (expstar) at (2.775, 4.875) {};
+
+    \node[font=\scriptsize, fill=white, inner sep=1.4pt, draw=black!55, rounded corners=1.2pt, anchor=west] (explbl) at (0.333, 5.350) {$(\frac{3}{2},3.98)$};
+    \draw[->, semithick, black!85] (explbl.south east) -- (expstar.north west);
+
+    \node[font=\scriptsize\bfseries, text=failRed!60!black, fill=white, inner sep=1.4pt, draw=failRed!80!black, rounded corners=1.2pt, anchor=east] (faillbl) at (5.661, 5.350) {FAILS {\normalfont (Thm.~\ref{thm:A}, Prop.~\ref{prop:falsecells})}};
+    \draw[->, semithick, failRed!80!black] (4.607, 5.150) -- (4.607, 4.537);
+
+    \node[align=center, font=\scriptsize, text=green!22!black] at (0.925, 2.772) {%
+      \textbf{Holds}\\[2pt]
+      all $s \le$\\[1pt]
+      $\sec^2\!\frac{\pi}{2p}$\\[3pt]
+      \cite{Mel2023}\\[4pt]
+      \textbf{sharp} at $\frac{4}{3}$};
+
+    \node[align=center, font=\scriptsize, text=green!22!black] at (3.700, 0.600) {%
+      \textbf{Holds} ($s \le \frac{p}{p-1}$) \cite{Jag2026}};
+
+    \node[align=center, font=\footnotesize\bfseries, text=green!14!black] at (3.663, 2.400) {%
+      NEW: Holds\\[-1pt]
+      {\scriptsize\normalfont (Prop.~\ref{prop:cells}, 140 cells)}};
+
+    \draw[black!85, thick] (0, 0) rectangle (5.550, 4.950);
+    \draw[black!70, thin] (0.000,0) -- (0.000,-0.11);
+    \node[below, font=\footnotesize] at (0.000,-0.11) {1};
+    \draw[black!70, thin] (1.850,0) -- (1.850,-0.11);
+    \node[below, font=\footnotesize] at (1.850,-0.11) {$\frac{4}{3}$};
+    \draw[black!70, thin] (2.775,0) -- (2.775,-0.11);
+    \node[below, font=\footnotesize] at (2.775,-0.11) {1.5};
+    \draw[black!70, thin] (3.885,0) -- (3.885,-0.11);
+    \node[below, font=\footnotesize] at (3.885,-0.11) {1.7};
+    \draw[black!70, thin] (4.995,0) -- (4.995,-0.11);
+    \node[below, font=\footnotesize] at (4.995,-0.11) {1.9};
+    \draw[black!70, thin] (5.550,0) -- (5.550,-0.11);
+    \node[below, font=\footnotesize] at (5.550,-0.11) {2};
+    \draw[black!70, thin] (0,1.200) -- (-0.11,1.200);
+    \draw[black!70, thin] (0,2.138) -- (-0.11,2.138);
+    \draw[black!70, thin] (0,3.075) -- (-0.11,3.075);
+    \draw[black!70, thin] (0,4.013) -- (-0.11,4.013);
+    \draw[black!70, thin] (0,4.950) -- (-0.11,4.950);
+
+    \node[below, font=\small] at (2.775, -0.60) {exponent $p \in (1, 2)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Visual summary of our disproof of the Hollenbeck--Verbitsky (2010) conjecture across $1<p<2$, using normalized window coordinates $u=(s-\frac{p}{p-1})/(\sec^2\frac{\pi}{2p}-\frac{p}{p-1})$ for $p>4/3$. \textbf{Left:} Prior literature proved the conjectured constant for $1<p\le 4/3$ (Melentijevi\'c~\cite{Mel2023}) and for $4/3<p<2$ with $s\le p/(p-1)$ (Jaguzovi\'c~\cite{Jag2026}), leaving the entire open window $0<u<1$ undecided. \textbf{Right:} For every $p\in(4/3,2)$ the conjecture fails near $u=1$ (Theorem~\ref{thm:A}, bold top rim), with explicit certified failure bands across 115 cells on $[997/684,1.99]$ (Proposition~\ref{prop:falsecells}, red hatched), six certified threshold brackets $s_-(p)\le s_0(p)<s_+(p)$ (Proposition~\ref{prop:bracket}, black dots; dashed curve joins $(4/3,1)$ and the six certified points), and an explicit closed-form counterexample at $(3/2,3.98)$ (Proposition~\ref{prop:explicit}, star). In the opposite direction, Proposition~\ref{prop:cells} certifies that the conjecture holds throughout the darker green 140-cell region; Theorem~\ref{thm:B} locates the sharp threshold $s_0(p)$ inside the narrow remaining transition band.}
+\label{fig:overview}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{New results, and the best results before this paper.}\label{tab:new}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.436\textwidth}>{\raggedright\arraybackslash}p{0.436\textwidth}@{}}
+\toprule
+New result & Best result before this paper\\
+\midrule
+Conjecture false for every $p\in(4/3,2)$, for $s$ near $\sec^2\frac{\pi}{2p}$ (Theorem~\ref{thm:A}) & Undecided in the open
+window; expected to hold \cite[Sec.~1]{Jag2026}\\ \addlinespace
+Conjectured constant correct $\iff$ pointwise inequality \eqref{eq:two}, for $s\le\sec^2\frac{\pi}{2p}$ (Theorem~\ref{thm:B}) & \eqref{eq:HV} holds if and
+only if a function $G$ on $\C^2$ (defined below) has a plurisubharmonic minorant that is nonnegative on $\{w=0\}$ \cite[Thm.~2.3]{HKV2003}; \eqref{eq:two}
+known to be sufficient \cite{Mel2023,Jag2026}, not known to be necessary\\ \addlinespace
+$3.9572\le s_0(3/2)<3.9575$, and bounds of similar accuracy at five other values of $p$ (Proposition~\ref{prop:bracket}) & $s_0(p)\ge p/(p-1)$ \cite[Thm.~1 and its proof in Sec.~2]{Jag2026};
+$s_0(p)<\sec^2\frac{\pi}{2p}$ for $p>4/3$ stated in \cite[Sec.~8]{Mel2023}; \eqref{eq:two} fails at $(p,s)=(3/2,4)$
+\cite[Sec.~1]{Jag2026}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\needspace{6\baselineskip}
+\begin{theorem}\label{thm:A}
+For every $p\in(4/3,2)$ there is $s_1(p)<\sec^2\frac{\pi}{2p}$ such that \eqref{eq:HV} fails with $C=\CHV$ for all
+$s\in[s_1(p),\sec^2\frac{\pi}{2p}]$.
+\end{theorem}
+\noindent Hence the conjecture of Hollenbeck and Verbitsky \cite{HV2010} is false. Together with
+Melentijevi\'c's theorem \cite[Thm.~1]{Mel2023}, Theorem~\ref{thm:A} shows that for $1<p<2$ the conjecture holds on
+its whole range of $s$ exactly when $p\le4/3$.
+\begin{theorem}\label{thm:B}
+Let $1<p<2$ and $0<s\le\sec^2\frac{\pi}{2p}$. Then \eqref{eq:HV} holds with $C=\CHV$ if and only if the pointwise inequality \eqref{eq:two} below holds,
+that is, if and only if $s\le s_0(p)$, the largest $s$ for which \eqref{eq:two} holds.
+\end{theorem}
+\noindent That \eqref{eq:two} suffices was known \cite{Mel2023,Jag2026}, so what is new in Theorem~\ref{thm:B} is the converse. Figure~\ref{fig:overview} and Table~\ref{tab:new} compare both theorems and the bounds for $s_0(p)$ below with earlier work.
+\begin{itemize}
+\item \textbf{The threshold.} At $p=3/2$ the conjecture fails for $s=3.98<\sec^2\frac{\pi}{3}=4$, as \eqref{eq:two} fails at an explicit point
+  (Corollary~\ref{cor:false}). In fact $3.9572\le s_0(3/2)<3.9575$, and we obtain certified bounds of similar
+  accuracy at five other values of $p$ (Proposition~\ref{prop:bracket}). The part of the open window where the conjecture fails is
+  under $1\%$ of its length at $p=7/5$ and about $31\%$ at $p=19/10$. In the other direction, for all $p\in(4/3,1.99]$
+  we prove, with computer assistance, that the conjectured constant is correct for all $s$ up to an explicit level above
+  Jaguzovi\'c's bound $p/(p-1)$ \cite[Thm.~1]{Jag2026} (Proposition~\ref{prop:cells}).
+\item \textbf{An explicit counterexample.} We write down in closed form a function $f$, built from a conformal map of the unit disc
+  onto the plane minus three radial slits, and certify that it violates \eqref{eq:HV} at $(p,s)=(3/2,3.98)$ (Proposition~\ref{prop:explicit}). The construction is delicate and needs a boundary arc of length $\delta=\exp(-2500)$. The earlier failures \cite[Sec.~8]{Mel2023},
+  \cite[Sec.~1]{Jag2026} are failures of the pointwise inequality \eqref{eq:two}, not of \eqref{eq:HV} for a function $f$.
+\item \textbf{The best constant.} For $1<p<2$ and $s\le\sec^2\frac{\pi}{2p}$, the proof of Theorem~\ref{thm:B}
+  reduces $\Cst$ to a one-variable obstacle problem (Proposition~\ref{prop:truec}). A discretization, solved by linear
+  programming (numerical, not certified), gives $\Cst/\CHV-1\ge1.08\cdot10^{-5}$ at $(p,s)=(3/2,3.98)$ and
+  $\ge3.82\cdot10^{-5}$ at $(3/2,4)$ (Section~\ref{sec:truec}).
+\end{itemize}
+
+All the proofs cited above for $1<p<2$ use the method of plurisubharmonic minorants. Put $z=\Pp f$ and $w=\overline{\Pm f}$. Both extend analytically to the unit disc, and $w(0)=0$. With $C=\CHV$, \eqref{eq:HV} is equivalent to $\int_\T G(z,w)\,\frac{d\theta}{2\pi}\ge0$, where
+$G(z,w)=A^p|z+\bar w|^p-\big(\frac{|z|^s+|w|^s}{2}\big)^{p/s}$ and $A=1/(2\cos\frac{\pi}{2p})$. The proofs show that the plurisubharmonic function $E=\tan\frac{\pi}{2p}\,\mathrm{Re}\,(zw)^{p/2}$ lies below $G$.
+Since $E$ vanishes when $w=0$, the sub-mean-value property then gives $\int_\T G\ge\int_\T E\ge0$. In the variables $y=\log|z/w|$ and $t=\arg(zw)$ one has $G=|zw|^{p/2}\Gamma(y,t)$ and $E=|zw|^{p/2}e(t)$, where
+\[
+\Gamma(y,t)=\frac{(\cosh y+\cos t)^{p/2}}{(1+\cos\frac{\pi}{p})^{p/2}}-\cosh\Big(\frac{sy}{2}\Big)^{p/s},\qquad
+e(t)=\tan\frac{\pi}{2p}\cos\frac{pt}{2}\quad(|t|\le\pi).
+\]
+Thus $E\le G$ becomes the pointwise inequality $\Gamma\ge e$, which is \eqref{eq:two} in Section~2. The reduction goes
+back to \cite{HV2000,HV2010} (see \cite[Sec.~3]{Mel2023}), and \eqref{eq:two} appears in \cite[(20), (22), (37)]{Mel2023}
+and \cite[(2)]{Jag2026}. Melentijevi\'c \cite[Sec.~8]{Mel2023} states that \eqref{eq:two} fails at $s=\sec^2\frac{\pi}{2p}$ for
+$p>4/3$, and Jaguzovi\'c \cite[Sec.~1]{Jag2026} gives an explicit point $(y,t)$ at which it fails for $(p,s)=(3/2,4)$. Both note that this method cannot reach $s=\sec^2\frac{\pi}{2p}$, and the
+conjecture was still expected to hold in the open window \cite[Sec.~1]{Jag2026}.
+
+\medskip\noindent\textbf{Idea of the proof.} On $\T$ the product $g=zw$ and the ratio $|z/w|$ can be prescribed
+independently (Lemma~\ref{lem:lift}). Choosing $|z/w|$ so as to minimize $\Gamma$ pointwise, and putting
+$m(t)=\inf_y\Gamma(y,t)$, we reduce \eqref{eq:HV} to the inequality $\int_\T|g|^{p/2}m(\arg g)\ge0$ for analytic $g$ with
+$g(0)=0$. By Cole's theorem \cite[Thm.~2.1]{HKV2003} and homogeneity, this holds if and only if $|\zeta|^{p/2}m(\arg\zeta)$
+has a subharmonic minorant on $\C$ of the form $|\zeta|^{p/2}\varphi(\arg\zeta)$. Now $\Gamma=e=0$ at the \emph{contact
+points} $(y,t)=(0,\pm\pi/p)$, and $m\le e+O((t\mp\pi/p)^2)$ near $t=\pm\pi/p$ (Lemma~\ref{lem:contact}). Since
+$\varphi''+\frac{p^2}{4}\varphi\ge0$ and $[-\pi/p,\pi/p]$ is exactly a half-period of $\cos\frac{pt}{2}$, it follows that
+every such $\varphi$ equals $e$ on $|t|\le\pi/p$ and lies above $e$ elsewhere (Lemma~\ref{lem:forcing}). As $\varphi\le m$,
+a minorant can exist only if $m\ge e$, which is \eqref{eq:two}. Thus \eqref{eq:two} is necessary as well as sufficient
+(Theorem~\ref{thm:B}), and a single point where it fails, for some $s\le\sec^2\frac{\pi}{2p}$, yields a function $f$ that
+violates \eqref{eq:HV} at that $s$ (Proposition~\ref{prop:fail}).
+
+Near $s=\sec^2\frac{\pi}{2p}$ such a
+point exists for every $p\in(4/3,2)$, because there the contact point $(0,\pi/p)$ becomes a degenerate saddle point of
+$\Gamma-e$ (Proposition~\ref{prop:saddle}): along a curve through it, $\Gamma-e$ has a negative quartic term, and this
+term changes sign at $p=4/3$, the right end point of Melentijevi\'c's range $1<p\le4/3$ (Remark~\ref{rem:H}).
+By continuity in $s$, a strict failure at $s=\sec^2\frac{\pi}{2p}$ persists for slightly smaller $s$, inside the
+conjectured range. In this way Jaguzovi\'c's point \cite[Sec.~1]{Jag2026}, found at $s=4$, already refutes the conjecture
+at $p=3/2$ (Section~5).
+
+The one-variable part of this argument is due to Hollenbeck, Kalton and Verbitsky \cite[Remarks after Thm.~2.1, and
+proofs of Thms.~5.3, 5.5 and Prop.~5.4]{HKV2003}, who use Cole's theorem to obtain a necessary condition on a ray where
+the function to be minorized vanishes, and disprove an inequality by showing that this condition fails. In two
+variables they give the plurisubharmonic criterion \cite[Thm.~2.3]{HKV2003}. The new ingredient is the reduction of the
+two-variable problem to one variable (Lemma~\ref{lem:lift}), which yields Proposition~\ref{prop:fail} and makes their
+criterion explicit.
+
+No computer is used in the proof of Theorem~\ref{thm:B}. The proof of Theorem~\ref{thm:A} needs one only for the sign
+of the function $H$ of Proposition~\ref{prop:saddle}, and even this sign is immediate at $p=3/2$, where $H=1$. This sign is
+certified by interval arithmetic in Arb \cite{Arb}, and so are Propositions~\ref{prop:point}, \ref{prop:explicit},
+\ref{prop:bracket}, \ref{prop:cells} and~\ref{prop:falsecells} and the values at Jaguzovi\'c's point in Section~5. For the sign of
+$H$ and Propositions~\ref{prop:point}, \ref{prop:explicit} and~\ref{prop:bracket} we also certified the results with
+independently written programs, in mpmath \cite{mpmath} or in Arb. The Remark after Proposition~\ref{prop:explicit} and the
+linear programming computations of Section~\ref{sec:truec} are numerical and not certified. The programs and their logs
+are in the repository cited on the first page.
+
+Theorem~\ref{thm:B} is proved in Sections~2--4 and Theorem~\ref{thm:A} in Section~5, where we also treat $p=3/2$
+in closed form. In Section~\ref{sec:bracket} we bracket $s_0(p)$, and in Section~\ref{sec:truec} we study the best constant.
+
+\section{Set-up}
+
+Fix $1<p<2$ and $s>0$, put $q=p/2$ and $\vartheta=\pi/(2p)$, so that $A=1/(2\cos\vartheta)$ and $\CHV=2^{1/s}A$, and let $G$, $E$,
+$\Gamma$ and $e$ be as in Section~1. Integrals over $\T$ written without a measure are taken with respect to $\frac{d\theta}{2\pi}$. For a trigonometric polynomial $f$ the functions $z=\Pp f$ and $w=\overline{\Pm f}$ extend to polynomials in the disc with
+$w(0)=0$ and $f=z+\bar w$ on $\T$, and \eqref{eq:HV} with $C=\CHV$ is equivalent, after raising both sides to the power $p$ and dividing by $2^{p/s}$, to
+$\int_\T G(z,w)\,\frac{d\theta}{2\pi}\ge0$. Conversely, every pair of polynomials $(z,w)$ with $w(0)=0$ arises from
+$f=z+\bar w$. Thus, by density and M.~Riesz's theorem, \eqref{eq:HV} holds with $C=\CHV$ if and only if
+\begin{equation}\label{eq:discs}
+\int_\T G(z,w)\,\frac{d\theta}{2\pi}\ge0\quad\text{for every pair of polynomials } (z,w)\text{ with } w(0)=0.
+\end{equation}
+
+On $\{zw\ne0\}$, with $y=\log(|z|/|w|)$ and $t=\arg(zw)$, we have $|z+\bar w|^2=2|zw|(\cosh y+\cos t)$, and hence,
+as $2A^2=1/(1+\cos\frac{\pi}{p})$, $G(z,w)=|zw|^{q}\,\Gamma(y,t)$. Also $E(z,w)=\tan\vartheta\,\mathrm{Re}\,(zw)^q=|zw|^qe(t)$
+(principal branch), where $e$ is extended $2\pi$-periodically. This $E$ is the plurisubharmonic minorant used in
+\cite{Jag2026,Kalaj2019,Mel2023} and \cite[Lemma~4.1]{MM2022}, and, up to a constant factor, in \cite{HV2000}. As a function of $\zeta=zw$
+it is harmonic off the half-line $(-\infty,0]$, near each point of $(-\infty,0)$ it is the maximum of two harmonic functions, and its
+mean over $|\zeta|=r$ is $r^q\tan\vartheta\,\sin(q\pi)/(q\pi)>0=E(0)$. It is therefore subharmonic in $\zeta$
+\cite[Ch.~I, (4.12), (4.16)]{Dem}, and hence plurisubharmonic in $(z,w)$ \cite[Ch.~I, (5.11)]{Dem}.
+
+Let $m(t)=\inf_{y\in\R}\Gamma(y,t)$. The pointwise inequality, called ``elementary'' in \cite{Mel2023,Jag2026}, is
+\begin{equation}\label{eq:two}
+\Gamma(y,t)\ge e(t)\qquad\text{for all } y\in\R,\ t\in[-\pi,\pi],\qquad\text{i.e. } m\ge e .
+\end{equation}
+With $r=\exp(-|y|)$ we have $\Gamma(y,t)-e(t)=\exp(q|y|)\,\Phi(r,t)$, where
+\[
+\Phi(r,t)=\Big(\frac{1+r^2+2r\cos t}{2(1+\cos2\vartheta)}\Big)^q-\Big(\frac{1+r^s}{2}\Big)^{p/s}-r^qe(t)
+\]
+is the function of the proof of \cite[Lemma~4.1]{MM2022} and of \cite[(2)]{Jag2026}, the left-hand side of \cite[(20)]{Mel2023}. A point $(y,t)$ with $\Gamma(y,t)<e(t)$ is a \emph{failure point} of \eqref{eq:two}.
+
+Since $\cosh(sy/2)^{1/s}$ is a power mean of $\exp(\pm y/2)$, $\Gamma$ decreases in $s$, and it is continuous in $s$. Hence
+the $s>0$ for which \eqref{eq:two} holds form an interval $(0,s_0(p)]$. It is not empty: \eqref{eq:two} holds at
+$s=p/(p-1)$ for $4/3<p<2$ \cite[Thm.~1 and its proof in Sec.~2]{Jag2026} and at $s=\sec^2\vartheta$ for $1<p\le4/3$
+\cite[Sec.~8]{Mel2023}. Moreover $s_0(p)\le\sec^2\vartheta$: as $q\pi/p=\pi/2$ and $1+\cos\frac{\pi}{p}=2/\sec^2\vartheta$, we have $e(\pi/p)=0$ and, for every $1<p<2$ and $s>0$,
+\[
+\Gamma(y,\pi/p)-e(\pi/p)=\Big(1+\frac{\sec^2\vartheta}{2}(\cosh y-1)\Big)^{q}-\cosh(sy/2)^{p/s}=\frac p8(\sec^2\vartheta-s)y^2+O(y^4),
+\]
+which is negative for small $y\ne0$ when $s>\sec^2\vartheta$. This expansion also explains the end point of the
+conjectured range. By \cite[Sec.~2]{MM2022},
+$\Cst\ge2^{1/s}\cosh(sy/2)^{1/s}\,(2\cosh y+2\cos(\pi/p))^{-1/2}$ for every $y\ge0$. The right-hand side equals $\CHV$ at
+$y=0$ and, as one sees by raising both sides to the power $p$, exceeds it exactly when $\Gamma(y,\pi/p)<0$. Hence
+$\Cst>\CHV$ for $s>\sec^2\vartheta$. If, on the other hand,
+$s\le\sec^2\vartheta$, then $\Gamma(y,t)\to+\infty$ as $|y|\to\infty$, uniformly in~$t$,\footnote{Since $\cosh y+\cos t\ge\cosh y-1$, we have
+$\Gamma(y,t)\ge\big((2\cos\vartheta)^{-p}-2^{-p/s}\big)\exp(q|y|)+o(\exp(q|y|))$ uniformly in $t$, and the bracket is positive if and only if
+$x:=2\cos\vartheta<2^{1/s}$. This is clear if $x\le1$. If $x>1$ (note $x<\sqrt2$, as $\vartheta>\pi/4$), it follows from
+$s\le4/x^2<1/\log_2x$, as $x^2-4\log_2x$ decreases on $[1,\sqrt2]$ to $0$.} so $m(t)$ is attained and all minimizers lie in a bounded set.
+
+\begin{lemma}[contact points]\label{lem:contact}
+The function $\psi(t):=\Gamma(0,t)-e(t)$ satisfies $\psi(\pm\pi/p)=\psi'(\pm\pi/p)=0$, for every $s$. Hence $m(\pm\pi/p)\le0$ and
+$m\le e+C_0(t\mp\pi/p)^2$ near $\pm\pi/p$, for some constant $C_0$.
+\end{lemma}
+\begin{proof}
+At $(0,\pm\pi/p)$ both terms of $\Gamma$ equal $1$, so $\Gamma(0,\pm\pi/p)=0=e(\pm\pi/p)$. Since $\sin2\vartheta/(1+\cos2\vartheta)=\tan\vartheta$, we have
+$\psi'(\pi/p)=-q\sin2\vartheta/(1+\cos2\vartheta)+q\tan\vartheta=0$. By symmetry the same holds at $-\pi/p$, and the
+rest follows from $m\le\Gamma(0,\cdot)=e+\psi$, as $\psi$ is smooth near $\pm\pi/p$.
+\end{proof}
+
+\section{Subtrigonometric functions and a lifting lemma}
+
+In this section we prove the two lemmas on which Proposition~\ref{prop:fail} rests.
+
+A $2\pi$-periodic $\varphi:\R\to\R$ is \emph{$q$-subtrigonometric} if $|\zeta|^q\varphi(\arg\zeta)$, with value $0$ at $\zeta=0$, is
+subharmonic on $\C$.
+Formally, $\Delta(r^q\varphi(t))=r^{q-2}(\varphi''+q^2\varphi)$ in polar coordinates $\zeta=re^{it}$. To make this precise, note that $\varphi$ is integrable on $\T$,
+because a subharmonic function that is not $\equiv-\infty$ is locally integrable. Let $0\le a\in C_c^\infty(0,\infty)$ and
+$0\le b\in C^\infty(\T)$. Since $\Delta(|\zeta|^q\varphi(\arg\zeta))\ge0$ as a distribution,
+$\iint r^q\varphi(t)\,\Delta\big(a(r)b(t)\big)\,r\,dr\,dt\ge0$, and two integrations by parts in $r$ turn this into
+$\int r^{q-1}a\,dr\int\varphi\,(b''+q^2b)\,dt\ge0$. Thus $\mu:=\varphi''+q^2\varphi$ is a nonnegative measure, $\varphi''=\mu-q^2\varphi$ is a measure, and $\varphi'$ has
+bounded variation. Since a subharmonic function is the limit of
+its averages over small discs, $\varphi$ equals its continuous representative, which has finite one-sided derivatives everywhere.
+By \cite[Prop.~3.3]{HKV2003}, $x\mapsto\varphi(x/q)$ is then trigonometrically convex, that is, $\varphi$ is
+$q$-trigonometrically convex in the sense of Levin \cite{Levin}.
+
+\begin{lemma}[rigidity; compare {\cite[Lemma~3.1, Prop.~3.4 and proof of Thm.~5.5]{HKV2003}}]\label{lem:forcing}
+If $\varphi$ is $q$-subtrigonometric and $\varphi\le m$, then $\varphi=e$ on $I:=[-\pi/p,\pi/p]$ and $\varphi\ge e$ on the whole circle. In
+particular, if such a $\varphi$ exists, then $e\le m$ everywhere.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: $\varphi=\beta\cos(qt)$ on $I$.} The interval $I$ is a half-period of $c(t)=\cos(qt)$: $c''+q^2c=0$, $c>0$ inside $I$, $c(\pm\pi/p)=0$ and $c'(\pm\pi/p)=\mp q$. Integrating $c\,d\mu$ over
+$\mathrm{int}\,I$ by parts (the boundary terms $c\varphi'$ vanish, as $c(\pm\pi/p)=0$ and $\varphi$ has finite one-sided
+derivatives) gives
+$0\le\int_{\mathrm{int}\,I}c\,d\mu=q\big(\varphi(\pi/p)+\varphi(-\pi/p)\big)\le q\big(m(\pi/p)+m(-\pi/p)\big)\le0$ by
+Lemma~\ref{lem:contact}. Consequently $\varphi(\pm\pi/p)=0$ and $\mu=0$ inside $I$, so that $\varphi=\beta\cos(qt)$ on $I$ for some $\beta\in\R$.
+
+\emph{Step 2: $\varphi\ge\beta\cos(qt)$ on $[-\pi,\pi]$.} Put $\rho=\varphi-\beta\cos(qt)$ and let $\pi/p<t\le\pi$.
+By Step~1, $\rho(\pi/p)=\rho'_-(\pi/p)=0$. Since $\rho''+q^2\rho=\mu\ge0$, we have $\rho'_+(\pi/p)\ge\rho'_-(\pi/p)=0$,
+and integrating by parts as in Step~1 gives
+$q\rho(t)=\sin q(t-\pi/p)\,\rho'_+(\pi/p)+\int_{(\pi/p,t]}\sin q(t-\sigma)\,d\mu(\sigma)$.
+Both terms are nonnegative, because $0\le q(t-\sigma)<\pi$ for $\pi/p\le\sigma\le t$, and hence $\rho(t)\ge0$.
+In the same way $\rho\ge0$ on $[-\pi,-\pi/p]$.
+
+\emph{Step 3: $\beta=\tan\vartheta$.} By Steps~1 and~2 and Lemma~\ref{lem:contact},
+$(\beta-\tan\vartheta)\cos(qt)\le\varphi-e\le m-e\le C_0(t-\pi/p)^2$ for all $t$ near $\pi/p$. As $\cos(qt)$
+changes sign at $\pi/p$, with derivative $-q\ne0$, this forces $\beta=\tan\vartheta$. Hence $\varphi=e$ on $I$, and
+$\varphi\ge e$ on $[-\pi,\pi]$ by Step~2.
+\end{proof}
+
+
+\begin{lemma}[lifting lemma]\label{lem:lift}
+Let $g\not\equiv0$ be a polynomial in the disc variable $\xi$ with $g(0)=0$, and write $g=\xi^kBg_0$ with $k\ge1$, $B$ the
+Blaschke product of the zeros of $g$ in $0<|\xi|<1$, and $g_0$ zero-free in the open disc. Let $y$ be a real trigonometric polynomial, let $Y$ be the
+polynomial with $\mathrm{Re}\,Y=y$ on $\T$ and $\mathrm{Im}\,Y(0)=0$, and put $z=Bg_0^{1/2}e^{Y/2}$,
+$w=\xi^kg_0^{1/2}e^{-Y/2}$. Then $z$ and $w$ are analytic in the disc and continuous on its closure, $w(0)=0$, $zw=g$, and
+$G(z,w)=|g|^q\,\Gamma(y,\arg g)$ on $\T$ outside the finitely many zeros of $g$. At those zeros $z=w=0$ and $G(z,w)=0$.
+\end{lemma}
+\begin{proof}
+Up to a constant factor, $g_0$ is a product of factors $1-\xi/b$ with $|b|\ge1$, each with positive real part in the
+open disc. Their principal square roots are analytic in the open disc and continuous on its closure, and their product
+is a square root $g_0^{1/2}$ of $g_0$, which vanishes at the zeros of $g_0$ on $\T$. Also $e^{\pm Y/2}$ is bounded. On
+$\T$ we have $|B|=1$, so $|z/w|=e^{y}$ there, and as $zw=g$ the formula for $G(z,w)$ follows from the identity
+$G(z,w)=|zw|^q\Gamma(\log|z/w|,\arg zw)$ of Section~2.
+\end{proof}
+
+\section{From a pointwise failure to a counterexample}
+
+\begin{proposition}\label{prop:fail}
+Let $s\le\sec^2\vartheta$. If $\Gamma(y^*,t^*)<e(t^*)$ for some $(y^*,t^*)\in\R^2$, then \eqref{eq:HV} fails at $(p,s)$ with
+$C=\CHV$.
+\end{proposition}
+\begin{proof}
+Since $m(t^*)\le\Gamma(y^*,t^*)<e(t^*)$, Lemma~\ref{lem:forcing} shows that no $q$-subtrigonometric $\varphi\le m$
+exists. We show that this forces \eqref{eq:HV} to fail: by Cole's theorem and homogeneity some polynomial $g$ with $g(0)=0$ has
+$\int_\T|g|^qm(\arg g)<0$, and Lemma~\ref{lem:lift}, applied with a smoothed minimizer $y$, lifts $g$ to a pair $(z,w)$
+with $\int_\T G(z,w)<0$.
+
+Let $M(\zeta)=|\zeta|^qm(\arg\zeta)$ and $M(0)=0$. Since $m(t)=\min_{|y|\le R}\Gamma(y,t)$ for some $R$ independent
+of $t$ (Section~2, as $s\le\sec^2\vartheta$), $M$ is continuous on $\C$. Cole's theorem (sketched in
+\cite{Gam} and proved in \cite[Thm.~2.1]{HKV2003}), applied to polynomials vanishing at $0$, states: \emph{for an upper semicontinuous $F:\C\to[-\infty,\infty)$, $\int_\T F\circ g\,\frac{d\theta}{2\pi}\ge0$ for every
+polynomial $g$ with $g(0)=0$ if and only if some subharmonic $v\le F$ has $v(0)\ge0$.} Hence, if $\int_\T M\circ g\ge0$ for every
+such $g$, then the largest subharmonic minorant $V$ of $M$ (the upper semicontinuous regularization of the supremum of all
+subharmonic minorants of $M$ \cite[Ch.~I, (4.24)]{Dem}, which is $\le M$ as $M$ is continuous) has $V(0)\ge0$.
+Since $M(r\zeta)=r^qM(\zeta)$ for $r>0$, the function $r^{-q}V(r\,\cdot)$ is again a subharmonic minorant of $M$, so that
+$r^{-q}V(r\zeta)\le V(\zeta)$ for every $r>0$. Applying this with $r$ and with $1/r$, we see that $V$ is $q$-homogeneous.
+Moreover, $V$ is finite off $0$: if $V(\zeta_0)=-\infty$ for some $\zeta_0\ne0$, then $V=-\infty$ on the ray through
+$\zeta_0$, which is not polar, so that $V\equiv-\infty$, contrary to $V(0)\ge0$. As $0\le V(0)\le M(0)=0$, $V=|\zeta|^q\varphi(\arg\zeta)$ for the $q$-subtrigonometric function
+$\varphi:=V(e^{i\,\cdot})\le m$, which cannot exist. Therefore some polynomial $g$ with $g(0)=0$ satisfies
+$\int_\T|g|^qm(\arg g)<0$, and $g\not\equiv0$ because $M(0)=0$.
+
+Let $y_{\min}(t)$ be the smallest minimizer of
+$\Gamma(\cdot,t)$. By Section~2 it is bounded. It is also lower semicontinuous, so that
+$\theta\mapsto y_{\min}(\arg g(e^{i\theta}))$ is measurable. Indeed, if $t_n\to t$ and $y_{\min}(t_n)\to\hat y$, then
+$\Gamma(\hat y,t)=\lim m(t_n)=m(t)$ by joint continuity of $\Gamma$ and continuity of $m$, so $\hat y$ is a minimizer
+and $\hat y\ge y_{\min}(t)$. Let $y_n$ be the $n$th Fej\'er mean of $\theta\mapsto y_{\min}(\arg g(e^{i\theta}))$. The $y_n$ are real
+trigonometric polynomials, uniformly bounded and converging almost everywhere. By dominated convergence
+$\int_\T|g|^q\Gamma(y_n,\arg g)\to\int_\T|g|^qm(\arg g)<0$. We fix $n$ with a negative integral and take $z,w$ from
+Lemma~\ref{lem:lift} with $y=y_n$. Then $f=z+\bar w\in C(\T)$, $\Pp f=z$ and $\Pm f=\bar w$ (as $w(0)=0$), and
+$\int_\T G(z,w)\frac{d\theta}{2\pi}<0$, so $f$ violates \eqref{eq:HV}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+If \eqref{eq:two} holds, then $E\le G$ on $\{zw\ne0\}$, hence everywhere by continuity. For every pair $(z,w)$ in
+\eqref{eq:discs} the sub-mean-value property of the plurisubharmonic function $E$ then gives
+$\int_\T G(z,w)\ge\int_\T E(z,w)\ge E(z(0),0)=0$, so \eqref{eq:HV} holds with $C=\CHV$. If \eqref{eq:two} fails, then Proposition~\ref{prop:fail} gives a function $f$ that violates \eqref{eq:HV}
+with $C=\CHV$. Finally, \eqref{eq:two} holds exactly for $s\in(0,s_0(p)]$ (Section~2).
+\end{proof}
+
+\section{The conjecture fails near \texorpdfstring{$s=\sec^2(\pi/(2p))$}{s = sec\^{}2(pi/(2p))}}
+
+By Proposition~\ref{prop:fail} it suffices to find one failure point of \eqref{eq:two}.
+
+\begin{proposition}[a degenerate saddle at $s=\sec^2\vartheta$]\label{prop:saddle}
+Let $p\in(4/3,2)$ and $s=S:=\sec^2\vartheta$, and put $u=S-1$, $K=(p-1)u-1$ and
+\[
+H=-2(p-1)u^2+\big(3(2-p)^2+2p\big)u+3(2-p)^2-2 .
+\]
+Then $K>0$ and $H>0$ (the sign of $H$ is certified by interval arithmetic). Along the curve
+$t=\pi/p-\frac{a_{21}}{2a_{02}}y^2$, where $a_{02}=pK/8$ and $a_{21}=p(2-p)\tan\vartheta\,S/16>0$,
+\[
+\Gamma-e=Q_4(p)\,y^4+O(y^6),\qquad Q_4(p)=-\frac{pSuH}{384K}<0,
+\]
+so $\Gamma<e$ on this curve for small $y\ne0$. At $p=3/2$ one has $u=3$, $K=\frac12$, $H=1$ and $Q_4=-\frac3{32}$. Moreover,
+$H$, as a function of $p\in(1,2)$, vanishes at $p=4/3$.
+\end{proposition}
+\begin{proof}
+Write $\Psi=\Gamma-e$ and $\tau=t-\pi/p$. As the $y^2$-term of $\Psi$ vanishes at $s=S$ (Section~2), we
+expand to weight $4$ ($y$ of weight $1$, $\tau$ of weight $2$) and complete the square in $\tau$. Near $(0,\pi/p)$ we have $\cosh y+\cos t>0$, so $\Psi$ is real-analytic there. It is even in $y$, so $\partial_y\Psi=0$ at $(0,\pi/p)$, and $\Psi=\partial_t\Psi=0$ there by Lemma~\ref{lem:contact}. Hence
+\begin{equation}\label{eq:taylor}
+\Psi(y,\pi/p+\tau)=a_{20}y^2+a_{02}\tau^2+a_{21}y^2\tau+a_{40}y^4+O\big(|\tau|^3+y^2\tau^2+y^4|\tau|+y^6\big).
+\end{equation}
+Put $D=1+\cos2\vartheta=2\cos^2\vartheta=2/S$, $X=\cosh y-1=\tfrac{y^2}{2}+\tfrac{y^4}{24}+O(y^6)$ and
+$\chi(\tau)=1+\cos(\pi/p+\tau)$, so that $\chi(0)=D$, $\tan^2\vartheta=S-1=u$ and $\Gamma=\big((\chi(\tau)+X)/D\big)^q-\cosh(sy/2)^{p/s}$.
+
+At $\tau=0$, from $\log\cosh v=\tfrac{v^2}{2}-\tfrac{v^4}{12}+O(v^6)$ we get
+\[
+\cosh(sy/2)^{p/s}=1+\frac{ps}{8}\,y^2+\Big(\frac{p^2s^2}{128}-\frac{ps^3}{192}\Big)y^4+O(y^6),
+\]
+while
+$(1+X/D)^q=1+qX/D+\tfrac{q(q-1)}{2}X^2/D^2+O(X^3)$ has $y^2$-coefficient $\tfrac{pS}{8}$ and $y^4$-coefficient
+$\tfrac{pS}{96}+\tfrac{p(p-2)S^2}{128}$. This gives $a_{20}=\tfrac p8(S-s)$, which vanishes at $s=S$, and then
+\[
+a_{40}=\tfrac{pS^3}{192}-\tfrac{p^2S^2}{128}+\tfrac{pS}{96}+\tfrac{p(p-2)S^2}{128}=\tfrac{pS(S-1)(S-2)}{192}.
+\]
+Next, the $y^2$-coefficient of $((\chi(\tau)+X)/D)^q$ is $\tfrac{q}{2D}(\chi(\tau)/D)^{q-1}$. Since $\chi'(0)/D=-\tan\vartheta$ (as $\sin2\vartheta/(2\cos^2\vartheta)=\tan\vartheta$), we get
+$a_{21}=\tfrac{q(1-q)}{2D}\tan\vartheta=\tfrac{p(2-p)}{16}\tan\vartheta\,S$.
+
+At $y=0$ we use $\chi(\tau)/D=1-\tan\vartheta\,\tau-\tfrac12(1-\tfrac S2)\tau^2+O(\tau^3)$ and
+$-e(\pi/p+\tau)=\tan\vartheta\sin(q\tau)=q\tan\vartheta\,\tau+O(\tau^3)$. The linear terms cancel, and
+$a_{02}=-\tfrac q2(1-\tfrac S2)+\tfrac{q(q-1)}{2}u=\tfrac q4\big((2q-1)u-1\big)=\tfrac p8K$.
+
+Here $K>0$: with $x=\frac\pi2-\frac{\pi}{2p}\in(0,\frac\pi4)$ we have $p-1=\frac{2x}{\pi-2x}$ and $u=\cot^2x$, so
+$K>0$ if and only if $\sin^2x<\frac{2x}{\pi}$, and $\frac{2x}{\pi}-\sin^2x$ vanishes at $x=0$ and $x=\frac\pi4$ and is strictly concave
+(its second derivative~$-2\cos2x$ is negative), hence positive in between. Thus $a_{02}>0$. On the parabola $\tau=-\tfrac{a_{21}}{2a_{02}}y^2$,
+where $a_{02}\tau^2+a_{21}y^2\tau$ is smallest for fixed $y$, every remainder term in \eqref{eq:taylor} is $O(y^6)$ (each has weight at least $6$), so
+$\Psi=Q_4y^4+O(y^6)$ with
+\[
+Q_4=a_{40}-\frac{a_{21}^2}{4a_{02}}=\frac{pSu\,\big(2K(S-2)-3(2-p)^2S\big)}{384K}=-\frac{pSu\,H}{384K},
+\]
+using $a_{21}^2=p^2(2-p)^2uS^2/256$ and, with $S=u+1$, $2K(S-2)-3(2-p)^2S=-H$.
+
+It remains to show that $H>0$ on $(4/3,2)$. Regard $H=H(p,u)$ as a polynomial and put $u=u(p)=\tan^2\frac{\pi}{2p}$. We compute
+$\frac{d}{dp}H$ and $\frac{d^2}{dp^2}H$ by the chain rule, with $u'(p)=-\frac{\pi}{p^2}\sqrt u\,(1+u)$ and
+$u''(p)=\frac{2\pi}{p^3}\sqrt u\,(1+u)+\frac{\pi^2}{2p^4}(1+u)(1+3u)$.
+(i) $u(4/3)=\tan^2\frac{3\pi}{8}=(1+\sqrt2)^2=3+2\sqrt2$ is a root of $u^2-6u+1$, and $H(4/3,u)=-\tfrac23(u^2-6u+1)$; so
+$H=0$ at $p=4/3$.
+(ii) $u(2)=1$, $H(2,1)=0$, and both partial derivatives $\partial_pH=-2u^2+(6p-10)u-6(2-p)$ and
+$\partial_uH=-4(p-1)u+3(2-p)^2+2p$ vanish at $(2,1)$. With $u'(2)=-\pi/2$ this gives $\frac{d}{dp}H(2)=0$ and
+$\frac{d^2}{dp^2}H(2)=\partial_p^2H+2\partial_p\partial_uH\,u'+\partial_u^2H\,u'^2=12+2\pi-\pi^2>0$, since at $(2,1)$ we have $\partial_p^2H=6u+6=12$, $\partial_p\partial_uH=-4u+6p-10=-2$ and
+$\partial_u^2H=-4(p-1)=-4$ (the term $\partial_uH\,u''$ vanishes). Evaluating
+$H$ and these derivatives in interval arithmetic (Arb \cite{Arb}, 100 bits) on
+intervals with rational end points, bisected until the sign is decided, we obtain
+$\frac{d}{dp}H>0$ on $[\frac43,\frac{403}{300}]$, $H>0$ on $[\frac{403}{300},\frac{199}{100}]$ and
+$\frac{d^2}{dp^2}H>0$ on $[\frac{199}{100},2]$. By (i), (ii), the mean value theorem and Taylor's formula with Lagrange
+remainder, $H>0$ on $(4/3,2)$.
+\end{proof}
+
+\begin{remark}\label{rem:H}
+By the proof above, $H=0$ and $\frac{d}{dp}H>0$ at $p=4/3$, so $H<0$ on an interval $(4/3-\varepsilon,4/3)$.
+Thus $H$ changes sign at $p=4/3$, where Melentijevi\'c's range $1<p\le4/3$ ends, and Proposition~\ref{prop:saddle} proves
+his observation \cite[Sec.~8]{Mel2023} that \eqref{eq:two} fails at $s=\sec^2\vartheta$ for $p>4/3$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+By Proposition~\ref{prop:saddle}, at $s=\sec^2\vartheta$ there is a point $(y^*,t^*)$ with $\Gamma(y^*,t^*)<e(t^*)$. By continuity
+in $s$ the strict inequality persists for $s\in[s_1,\sec^2\vartheta]$ with some $s_1<\sec^2\vartheta$, and Proposition~\ref{prop:fail} gives the theorem.
+\end{proof}
+
+The failure can be made explicit at $p=3/2$. Jaguzovi\'c's point $(y,t)=(\log2,\pi/2)$ \cite[Sec.~1]{Jag2026} (his
+$r=1/2$) has $\Gamma-e=-1.3102\cdot10^{-3}$ for $s=4$ and $\Gamma-e<0$ for every $s>3.9777$ (certified with Arb), so by
+Proposition~\ref{prop:fail} it gives counterexamples strictly inside the conjectured range. For $s=3.98$, the value used
+in Proposition~\ref{prop:explicit} below, it gives only $\Gamma-e=-1.398\cdot10^{-4}$, also certified. The point of the
+next proposition, on the same line $t=\pi/2$, gives a value about three times as large in absolute value.
+\begin{proposition}\label{prop:point}
+For $p=3/2$, $s=3.98$, $y=\log\frac95$ and $t=\frac\pi2$,
+\begin{gather*}
+\Gamma(y,t)-e(t)=\Big(\frac{106}{45}\Big)^{3/4}-X_0^{75/199}-\frac{\sqrt3\,\sqrt{2-\sqrt2}}{2},\qquad
+X_0=\frac{(9/5)^{199/100}+(5/9)^{199/100}}{2},\\
+\Gamma(y,t)-e(t)\in-4.17314647396549\cdot10^{-4}+[-10^{-18},10^{-18}].
+\end{gather*}
+\end{proposition}
+\begin{proof}
+Here $\cosh y=\frac12(\frac95+\frac59)=\frac{53}{45}$, $\cos t=0$ and $1+\cos2\vartheta=1+\cos\frac{2\pi}{3}=\frac12$, so
+the first term of $\Gamma$ is $(\frac{106}{45})^{3/4}$. As $\frac s2=\frac{199}{100}$ and $\frac ps=\frac{75}{199}$, the second
+term is $X_0^{75/199}$, and $e(\frac\pi2)=\tan\frac\pi3\cos\frac{3\pi}{8}=\frac{\sqrt3\,\sqrt{2-\sqrt2}}{2}$. We compute the
+enclosure in Arb at 200 bits.
+\end{proof}
+
+Propositions~\ref{prop:fail} and~\ref{prop:point} already show that \eqref{eq:HV} fails with
+$C=\CHV$ at $(p,s)=(3/2,3.98)$ (Corollary~\ref{cor:false} below). That argument rests on Cole's theorem and is not
+constructive. We now give a counterexample in closed form. We look for $g=zw$ with $\arg g$ constant on each of three arcs of $\T$. On a short arc of
+length $\delta$ the pair $(\log|z/w|,\arg zw)$ is a failure point $(y_2,t_2)$ of \eqref{eq:two}. On the two long arcs
+$|z|=|w|$, and $\arg zw$ is either $-\pi/p=-\frac{2\pi}{3}$, so that the pair is the contact point $(0,-\pi/p)$, where
+$\Gamma=e=0$, or an angle $t_3$ slightly
+larger than $\pi/p$. Such a $g$ maps the disc conformally onto $\C$ minus three radial slits. Heuristically, the weight $|zw|^q$ has a power singularity at each end point of an arc, with exponent $q/\pi$ times
+the jump of $\arg g$ there. At the two end points of the short arc the jumps add up to $t_3+\pi/p>2\pi/p$, so the
+exponents add up to more than $2q/p=1$, and the integral is dominated by the part near the short arc as $\delta\to0$. The leading term of that part would vanish if $\Gamma$ were replaced by $e$, so its sign is decided by $\Gamma-e$, which is negative on the short arc and small and
+positive just past $t=\pi/p$ (see the Remark after Proposition~\ref{prop:explicit}).
+
+\begin{proposition}[an explicit counterexample]\label{prop:explicit}
+Let $p=\frac32$ and, as exact decimals, $s=3.98$, $t_2=1.79$, $t_3=\frac{2\pi}{3}+0.0136$, $y_2=0.4865$; let
+$\delta=\exp(-2500)$, $\alpha_-=\frac{t_2}{\pi}+\frac23$, $\alpha_+=\frac{t_3-t_2}{\pi}$, $\alpha_\pi=2-\alpha_--\alpha_+$,
+$\gamma=t_3-\frac\pi2(\alpha_-+\alpha_+)-\frac\delta4(\alpha_+-\alpha_-)$, and, with principal branches,
+\[
+\Pi(\xi)=\frac{(1+\xi)^{-\alpha_\pi/2}}{(1-\xi e^{i\delta/2})^{\alpha_-/2}(1-\xi e^{-i\delta/2})^{\alpha_+/2}},\qquad
+Y(\xi)=y_2\Big[\frac{\delta}{2\pi}+\frac{1}{\pi i}\log\frac{1-\xi e^{-i\delta/2}}{1-\xi e^{i\delta/2}}\Big].
+\]
+Let $z=e^{i\gamma/2}\,\Pi\,e^{Y/2}$, $w=\xi e^{i\gamma/2}\,\Pi\,e^{-Y/2}$ and $f=z+\bar w$ on $\T$. Then $z$ and $w$ lie in
+the Hardy space $H^p$, $w(0)=0$, and
+\[
+\int_\T G(z,w)\,\frac{d\theta}{2\pi}\in-1.391990813+[-2.6\cdot10^{-10},\,2.6\cdot10^{-10}],
+\]
+so $f$ violates \eqref{eq:HV} with $C=\CHV$ at $(p,s)$.
+\end{proposition}
+\begin{proof}[Computer-assisted proof]
+Put $g=zw=e^{i\gamma}\xi\Pi^2$, and let $\xi_k=e^{-i\delta/2},e^{i\delta/2},-1$ be the singular points of $\Pi$, with
+exponents $\alpha_k=\alpha_-,\alpha_+,\alpha_\pi$. For $\theta$ in the arcs $(-\pi,-\frac\delta2)$, $(-\frac\delta2,\frac\delta2)$,
+$(\frac\delta2,\pi)$ one has $(\log|z/w|,\arg zw)=(y_j,t_j)$ with $(y_1,t_1)=(0,-\frac{2\pi}{3})$, $(y_2,t_2)$ and
+$(y_3,t_3)=(0,t_3)$. Indeed, on $\T$ we have $|z/w|=e^{\mathrm{Re}\,Y}$, and $\mathrm{Re}\,Y$ is $y_2$ times the harmonic
+measure of the arc $(-\frac\delta2,\frac\delta2)$, namely
+$\frac{\delta}{2\pi}+\frac1\pi\arg\frac{1-\xi e^{-i\delta/2}}{1-\xi e^{i\delta/2}}$. It follows that $0\le\mathrm{Re}\,Y\le y_2$ in the disc, with $\mathrm{Re}\,Y=y_2$ on that arc and $\mathrm{Re}\,Y=0$
+on the other two. To compute $\arg g$ on $\T$, let
+$\theta_k=-\frac\delta2,\frac\delta2,\pi$ be the arguments of the $\xi_k$, and for $\xi=e^{i\theta}$ let $\phi_k\in(0,2\pi)$
+be $\theta-\theta_k$ modulo $2\pi$. Since $1-e^{i\phi}=2\sin\frac\phi2\,e^{i(\phi-\pi)/2}$ for $0<\phi<2\pi$, we get
+$\arg g(e^{i\theta})=\gamma+\theta-\sum_k\alpha_k(\phi_k-\pi)/2$. This is constant on each arc, as $\sum_k\alpha_k=2$, and it
+increases by $\pi\alpha_k$ when $\theta$ increases through $\theta_k$. On $(\frac\delta2,\pi)$ the choice of $\gamma$ gives the
+value $t_3$. Hence the value is $t_3-\pi\alpha_+=t_2$ on $(-\frac\delta2,\frac\delta2)$, and $t_2-\pi\alpha_-=-\frac{2\pi}{3}$
+on $(-\pi,-\frac\delta2)$.
+
+Since the three singular points of $\Pi$ are distinct, near each of them only one factor of $\Pi$ is
+unbounded. As $q\alpha_-\approx0.927$, $q\alpha_+\approx0.076$ and $q\alpha_\pi\approx0.497$ are less than $1$ (and $(1-\xi\overline{\xi_k})^{-\sigma}\in H^p$ when $\sigma p<1$) and
+$0\le\mathrm{Re}\,Y\le y_2$, we have $z,w\in H^p$ for every $\delta\in(0,2\pi)$. Thus $f\in L^p(\T)$. Since $w(0)=0$, the Fourier coefficients of $z$ vanish for $n<0$ and those of $\bar w$ for
+$n\ge0$, so that $\Pp f=z$, $\Pm f=\bar w$ and, as in Section~2, $f$ violates \eqref{eq:HV} with $C=\CHV$ if and only if $\int_\T G(z,w)\frac{d\theta}{2\pi}<0$.
+
+By Section~2 and the values found above, the integral is
+$\sum_j\Gamma(y_j,t_j)\int_{{\rm arc}_j}|zw|^q\frac{d\theta}{2\pi}$. On $\T$ we have $|zw|=|\Pi|^2$, so
+$|zw|^q=\prod_k|2\sin\frac{\theta-\theta_k}{2}|^{-q\alpha_k}$. Each arc integral is therefore the integral of an explicit positive function with integrable power
+singularities at the two end points of the arc. We split each arc at its midpoint and, on each half, write the distance to the
+end point as $x=e^v$. Over $x\ge x_0$, where $x_0=\delta\exp(-1500)$ at the end points $\pm\frac\delta2$ and $x_0=\exp(-1500)$ at
+$\pi$, the integral is enclosed by the rigorous numerical integration of Arb \cite{ArbInt} at 128 bits. Over $0<x<x_0$ it lies between $0$ and
+$C_k\,(0.99)^{-a}x_0^{1-a}/(2\pi(1-a))$, since $2\sin\frac x2\ge0.99\,x$ there. Here $a=q\alpha_k$ is the exponent at that end
+point, and $C_k$ is an Arb upper bound for the product of the other two factors on $[0,x_0]$. An independent Arb program
+writes each arc integral as an exact term with Euler's beta function $\mathrm B$ (from the two end-point factors near
+$\pm\frac\delta2$), plus two integrals that do not depend on $\delta$ (enclosed in Arb at 320 bits), plus remainders of order
+$\delta$ with explicit bounds. Its enclosure lies inside the one above.
+\end{proof}
+
+Although the proof does not use it, $g$ is univalent, as claimed before Proposition~\ref{prop:explicit}.
+With $\omega_k=\xi\,\overline{\xi_k}$ we
+have $\mathrm{Re}\,(\xi g'/g)=1+\sum_k\alpha_k\,\mathrm{Re}\frac{\omega_k}{1-\omega_k}>1-\frac12\sum_k\alpha_k=0$, since
+$\mathrm{Re}\frac{\omega}{1-\omega}>-\frac12$ for $|\omega|<1$ and $\sum_k\alpha_k=2$. Hence $g$ is starlike, and therefore univalent.
+As $\arg g$ is constant on each of the three arcs and $|g|\to\infty$ at the three singular points, $g$ maps the disc onto
+$\C$ minus three radial slits.
+
+\begin{remark*}[the size of $\delta$]
+This remark is heuristic, and its numbers are not certified. Put $a_\pm=q\alpha_\pm$, $a_\pi=q\alpha_\pi$ and
+$\eta=a_-+a_+-1=q(t_3-\pi/p)/\pi=0.0102/\pi\approx0.00325$. Near $\theta=\pm\frac\delta2$ the weight $|zw|^q$ behaves like
+$2^{-a_\pi}|\theta+\frac\delta2|^{-a_-}|\theta-\frac\delta2|^{-a_+}$, which suggests that, for small $\delta$,
+$\int_\T G(z,w)\,\frac{d\theta}{2\pi}\approx\frac{1}{2\pi}\big(2^{-a_\pi}W_1\,\delta^{-\eta}+W_0\big)$, with $W_0\approx3.82$ independent of
+$\delta$ and $W_1=\Gamma(y_2,t_2)\,\mathrm{B}(1-a_-,1-a_+)+\Gamma(0,t_3)\,\mathrm{B}(1-a_+,\eta)$. As $qt_2=\pi a_--\frac\pi2$ and
+$qt_3=\frac\pi2+\pi\eta$, the reflection formula for Euler's Gamma function shows that this expression vanishes when $\Gamma$ is
+replaced by $e$. Hence $W_1$ is the same expression with $\Gamma-e$ in place of $\Gamma$: its first term is negative, as
+$(\Gamma-e)(y_2,t_2)\approx-7.7\cdot10^{-4}$, its second is positive, as
+$(\Gamma-e)(0,t_3)\approx1.7\cdot10^{-5}$, and $W_1\approx-0.0053$. The integral is therefore negative only when
+$\delta^{-\eta}$ exceeds about $10^3$, that is, when $\log(1/\delta)>2133$ approximately, and we take $\log(1/\delta)=2500$.
+\end{remark*}
+
+\begin{corollary}\label{cor:false}
+For $p=3/2$, \eqref{eq:HV} with $C=\CHV$ fails for every $s\in[3.98,4]$.
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{prop:point}, $\Gamma(y,t)<e(t)$ at $(y,t)=(\log\frac95,\frac\pi2)$ for $(p,s)=(3/2,3.98)$. Since
+$\Gamma$ decreases in $s$ and $e$ does not depend on $s$, the same strict inequality holds at this point for every
+$s\in[3.98,4]$, and Proposition~\ref{prop:fail}, which applies as $s\le4=\sec^2\frac\pi3$, shows that \eqref{eq:HV} with
+$C=\CHV$ fails for each such $s$.
+\end{proof}
+
+\section{The threshold \texorpdfstring{$s_0(p)$}{s0(p)}}\label{sec:bracket}
+
+We bracket $s_0(p)$ from both sides by certified computations.
+
+\emph{Upper bounds} $s_0(p)<s_+$ need only a failure point: if $\Gamma(y^*,t^*)<e(t^*)$ at $s=s_+$, then \eqref{eq:HV} fails for every
+$s\in[s_+,\sec^2\vartheta]$ (Proposition~\ref{prop:fail} and monotonicity in $s$). We evaluate $\Gamma-e$ at rational
+$(y^*,t^*)$ in Arb at 100 bits.
+
+\emph{Lower bounds} $s_-\le s_0(p)$ need $\Psi=\Gamma-e\ge0$ on $\R\times[-\pi,\pi]$. By evenness it suffices to take $y\ge0$,
+$t\in[0,\pi]$. The certificate has three parts, each checked rigorously in Arb at 80 bits with rational box end points:
+\begin{enumerate}
+\item[(i)] The box $\mathcal N=\{0\le y\le\varepsilon_y,\ |t-\pi/p|\le\varepsilon_t\}$ is split into sub-boxes, and on each
+  sub-box the enclosures of $\Psi_{yy}$, $\Psi_{tt}$ and $\Psi_{yy}\Psi_{tt}-\Psi_{yt}^2$, computed in interval
+  arithmetic from explicit formulas for the second derivatives, are positive, so the Hessian
+  of $\Psi$ is positive definite there. By evenness in $y$, $\Psi$ is then convex on
+  $\{|y|\le\varepsilon_y,\ |t-\pi/p|\le\varepsilon_t\}$, and since $\Psi$ and $\nabla\Psi$ vanish at $(0,\pi/p)$, $\Psi\ge0$
+  on $\mathcal N$. This needs $a_{20}=\frac p8(\sec^2\vartheta-s)$, the coefficient of $y^2$ in the expansion of Section~2, to
+  be positive; the box shrinks as $s\to\sec^2\vartheta$.
+\item[(ii)] On $([0,3]\times[0,\pi])\setminus\mathcal N$ the domain is bisected adaptively until a lower bound for $\Psi$ is
+  positive on every box. The bound is the larger of the interval evaluation of $\Psi$ on the box and its mean-value form, with the gradient
+  enclosed by forward-mode automatic differentiation in Arb.
+\item[(iii)] For $y\ge3$ we use the variable $r=\exp(-y)$ and the function $\Phi=\exp(-qy)\Psi$ of Section~2,
+  which is continuous on $[0,R]\times[0,\pi]$ for a rational $R\ge\exp(-3)$ and is shown to be positive there by
+  adaptive bisection, with the interval evaluation on each box.
+\end{enumerate}
+
+\begin{proposition}\label{prop:bracket}
+For the six values of $p$ below, $s_-(p)\le s_0(p)<s_+(p)$, where $s_\pm(p)$ are the numbers in the table (exact, not
+rounded). Equivalently, \eqref{eq:HV}
+holds with $C=\CHV$ for $s\le s_-(p)$ and fails for $s_+(p)\le s\le\sec^2\frac{\pi}{2p}$.
+\end{proposition}
+
+\begin{center}\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$p$ & open window & $s_-$ (holds) & $s_+$ (fails) & failure point $(y^*,t^*)$ & failing fraction\\
+\midrule
+$7/5$   & $(3.5000,\ 5.3119)$ & $5.2986$ & $5.2989$ & $(0.2218,\ 2.1445)$ & $0.7\%$\\
+$3/2$   & $(3.0000,\ 4.0000)$ & $3.9572$ & $3.9575$ & $(0.4918,\ 1.7686)$ & $4.3\%$\\
+$8/5$   & $(2.6667,\ 3.2398)$ & $3.1799$ & $3.1802$ & $(0.8370,\ 1.2263)$ & $10.4\%$\\
+$17/10$ & $(2.4286,\ 2.7535)$ & $2.6921$ & $2.6925$ & $(1.1936,\ 0)$ & $18.8\%$\\
+$9/5$   & $(2.2500,\ 2.4203)$ & $2.3764$ & $2.3767$ & $(1.2277,\ 0)$ & $25.7\%$\\
+$19/10$ & $(2.1111,\ 2.1800)$ & $2.1588$ & $2.1591$ & $(1.2507,\ 0)$ & $30.6\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallskip\noindent The last column gives $(\sec^2\vartheta-\bar s)/(\sec^2\vartheta-\frac{p}{p-1})$, rounded, where
+$\bar s=(s_-+s_+)/2$. The failure points, rounded in the table, are the rationals
+$(y^*,t^*)=(\frac{110877}{500000},\frac{2144519}{1000000})$,
+$(\frac{49177}{100000},\frac{1768641}{1000000})$, $(\frac{837049}{1000000},\frac{613161}{500000})$, $(\frac{298409}{250000},0)$,
+$(\frac{613873}{500000},0)$ and $(\frac{625363}{500000},0)$. Certified upper bounds for $\Gamma-e$ at these points range from $-1.15\cdot10^{-6}$ ($p=7/5$) to $-5.7\cdot10^{-5}$ ($p=9/5$).
+We also certify the lower bounds $s_-$ with a separately written mpmath program, which works in the variables
+$(r,t)$ of part (iii) on all of $[0,1]\times[0,\pi]$, with its own box $\mathcal N$ and with gradients derived by hand.
+Run with $p$ in short intervals instead of at single values, the certificate (i)--(iii) gives lower bounds for $s_0$ on all
+of $[\frac43,1.99]$.
+
+\begin{proposition}\label{prop:cells}
+Let $[\frac43,1.99]$ be divided into 140 cells $[p_a,p_b]$, namely 114, 16 and 10 cells of equal length in
+$[\frac43,\frac{19}{10}]$, $[\frac{19}{10},\frac{99}{50}]$ and $[\frac{99}{50},\frac{199}{100}]$. For each cell there is a rational $s_{\rm cell}>p_a/(p_a-1)$, hence $s_{\rm cell}>p/(p-1)$ on the whole cell, such that
+\eqref{eq:HV} holds with $C=\CHV$ for every $p\in[p_a,p_b]$ and every $s\in(0,s_{\rm cell}]$. Moreover
+$s_{\rm cell}\le L(p_b)<s_{\rm cell}+2\cdot10^{-6}$, where
+$L(p)=\frac{p}{p-1}+\kappa\big(\sec^2\frac{\pi}{2p}-\frac{p}{p-1}\big)$, with $\kappa=\frac9{10}$ on the first 52 cells (up to $\frac{1361}{855}=1.5918\ldots$), $\kappa=\frac45$ on the
+next 24 (up to $\frac{77}{45}=1.7111\ldots$) and $\kappa=\frac{13}{20}$ on the last 64.
+\end{proposition}
+\begin{proof}
+We run parts (i)--(iii) of the lower-bound certificate at $s=s_{\rm cell}$ on boxes in $(p,y,t)$, with $p$ ranging over the
+whole cell (the box $\mathcal N$ of (i) contains $(0,\pi/p)$ for every $p$ of the cell). Both ends of the window decrease in $p$,
+so $s_{\rm cell}\le L(p_b)\le L(p)<\sec^2\frac{\pi}{2p}$ on the cell, and in particular $a_{20}>0$, as part (i) needs. Therefore \eqref{eq:two} holds at $s=s_{\rm cell}$ for every $p$ of the cell. As $\Gamma$ decreases in $s$, it holds for every
+$s\le s_{\rm cell}$, and \eqref{eq:HV} follows by Theorem~\ref{thm:B}.
+\end{proof}
+
+\begin{remark}
+The gain over the range $s\le p/(p-1)$ of \cite[Thm.~1]{Jag2026} (proved analytically on all of $(\frac43,2)$) is largest
+near $p=\frac43$: on the first cell, $[\frac43,\frac{4577}{3420}]$, Proposition~\ref{prop:cells} gives \eqref{eq:HV} with
+$C=\CHV$ for all $s\le6.413$, while $p/(p-1)\le4$ there. At the right end of a cell the certified part of the window,
+$(s_{\rm cell}-\frac{p}{p-1})/(\sec^2\frac{\pi}{2p}-\frac{p}{p-1})$, is about $\kappa$. Inside the cell it is smaller, and its
+minimum over $[\frac43,1.99]$ is about $16\%$ (at $p=1.975$).  As Melentijevi\'c notes
+\cite[Subsec.~1.2]{Mel2023}, $p/(p-1)$ is the largest $s$ for which his method of stationary points, used in
+\cite[Subsec.~4.1]{MM2022} and \cite{Jag2026}, can be applied.
+\end{remark}
+
+\begin{proposition}\label{prop:falsecells}
+For each of the 115 cells of Proposition~\ref{prop:cells} contained in $[\frac{997}{684},1.99]$ there is $\Delta_{\rm cell}$
+between $0.00147$ and $0.0564$ (about $0.021$ at $p=3/2$) such that \eqref{eq:HV} with $C=\CHV$ fails for every $p$ of the cell
+and every $s\in[\sec^2\frac{\pi}{2p}-\Delta_{\rm cell},\sec^2\frac{\pi}{2p}]$.
+\end{proposition}
+\begin{proof}
+We split each cell into sub-cells $[p_c,p_d]$ and, for each, certify in Arb that $\Gamma(y^*,t^*)<e(t^*)$ at a rational
+$(y^*,t^*)$, simultaneously for all $p\in[p_c,p_d]$, with $s=\sec^2\frac{\pi}{2p}-\Delta_{\rm cell}$. Since $\Gamma$ decreases in $s$, the same holds for every larger
+$s$, and Proposition~\ref{prop:fail} gives the assertion.
+\end{proof}
+\noindent We found no $\Delta_{\rm cell}$ on the remaining 25 cells, in $[\frac43,\frac{997}{684}]$, because the failure is slight near $p=\frac43$ (see the table after
+Proposition~\ref{prop:bracket}). On the first cell no $\Delta_{\rm cell}>0$ can exist, since it contains $p=\frac43$, where
+\eqref{eq:two} holds for every $s\le\sec^2\frac{\pi}{2p}$ \cite[Sec.~8]{Mel2023}. Theorem~\ref{thm:A} nevertheless gives an
+interval of failure for each $p>\frac43$ in these cells.
+
+\needspace{5\baselineskip}
+\section{The best constant}\label{sec:truec}
+
+For $\lambda\ge1$, let $G_\lambda$, $\Gamma_\lambda$, $m_\lambda$ be $G$, $\Gamma$, $m$ with $A$ replaced by $\lambda^{1/p}A$.
+
+\begin{proposition}\label{prop:truec}
+Let $1<p<2$ and $0<s\le\sec^2\frac{\pi}{2p}$. The best constant in \eqref{eq:HV} is $\Cst=\lambda_*^{1/p}\,\CHV$, where
+$\lambda_*\ge1$ is the infimum of the $\lambda\ge1$ for which a $q$-subtrigonometric $\varphi\le m_\lambda$ exists.
+\end{proposition}
+\begin{proof}
+For $\lambda\ge1$ the function $\Gamma_\lambda\ge\Gamma$ tends to $+\infty$ as $|y|\to\infty$, uniformly in $t$, as in Section~2, and the proof of Proposition~\ref{prop:fail}, with
+$\Gamma_\lambda,m_\lambda$ in place of $\Gamma,m$, shows: if no $q$-subtrigonometric $\varphi\le m_\lambda$ exists, then \eqref{eq:HV}
+fails with $C=\lambda^{1/p}\CHV$. Conversely, if such a $\varphi$ exists, then $U(z,w)=|zw|^q\varphi(\arg zw)$ is plurisubharmonic
+(it is $v(zw)$ with $v=|\zeta|^q\varphi(\arg\zeta)$ subharmonic \cite[Ch.~I, (5.11)]{Dem}), $U\le G_\lambda$ on $\{zw\ne0\}$, hence everywhere by
+continuity, and $U(\cdot,0)=0$. Therefore $\int_\T G_\lambda(z,w)\ge U(z(0),w(0))=0$ for every pair $(z,w)$ in \eqref{eq:discs}. As $m_\lambda$ increases with $\lambda$, the $\lambda\ge1$ for which such a $\varphi$ exists form an interval,
+unbounded above. It is nonempty, because by the first part such a $\varphi$ exists whenever $\lambda^{1/p}\CHV>\Cst$, and
+$\Cst<\infty$ by M.~Riesz's theorem. Hence
+\eqref{eq:HV} holds with $C=\lambda^{1/p}\CHV$ for every $\lambda>\lambda_*$ and fails for every $\lambda\in[1,\lambda_*)$.
+Since $\Cst\ge\CHV$ \cite[Sec.~2]{MM2022}, it follows that $\Cst=\lambda_*^{1/p}\CHV$.
+\end{proof}
+
+The number $\lambda_*$ is the value of a one-variable obstacle problem, which we discretize. Let $N$ be even with $N/(2p)$
+an integer, and put $h=2\pi/N$ and $\nu_j=-\pi+jh$, so that $0$ and $\pm\pi/p$ are nodes. A vector $(\varphi_j)$ is
+\emph{feasible for $\lambda$} if $\varphi_{j+1}+\varphi_{j-1}-2\cos(qh)\,\varphi_j\ge0$ and $\varphi_j\le m_\lambda(\nu_j)$ for
+every $j$ (indices modulo $N$). Let $\lambda_{*,N}$ be the infimum of the $\lambda\ge1$ for which a feasible vector exists.
+
+We have $\lambda_{*,N}\le\lambda_*$ and $\lambda_{*,N}\le\lambda_{*,2N}$. For the first, let
+$\varphi\le m_\lambda$ be $q$-subtrigonometric. By Section~3, $x\mapsto\varphi(x/q)$ is trigonometrically convex, and its defining inequality \cite[(3.1)]{HKV2003}, at the midpoint of an interval of length $2qh<\pi$,
+reads $\varphi(\nu_{j+1})+\varphi(\nu_{j-1})-2\cos(qh)\,\varphi(\nu_j)\ge0$. The node values of $\varphi$ are therefore feasible for $\lambda$, and $\lambda_{*,N}\le\lambda_*$. For the second, the
+interpolant of a vector $(\varphi_j)$
+by solutions of $\varphi''+q^2\varphi=0$ between the nodes has at $\nu_j$ the derivative jump
+$q(\varphi_{j+1}+\varphi_{j-1}-2\cos(qh)\varphi_j)/\sin(qh)$. If these jumps are nonnegative, then $\mu=\varphi''+q^2\varphi$
+is a sum of nonnegative point masses at the nodes, and $\varphi$ is $q$-subtrigonometric: off $0$,
+$\Delta(|\zeta|^q\varphi(\arg\zeta))=|\zeta|^{q-2}\mu\ge0$, and the mean of $|\zeta|^q\varphi(\arg\zeta)$ over $|\zeta|=r$ is
+$r^q\mu(\T)/(2\pi q^2)\ge0$, its value at $0$. If a vector is feasible for $\lambda$ on $2N$ nodes, its interpolant (with step $h/2$) is therefore
+$q$-subtrigonometric, so, by the first part, its values at the $N$ nodes $\nu_j$ satisfy the inequalities with step
+$h$, and they lie below $m_\lambda$. Hence they form a vector feasible for $\lambda$ on $N$ nodes, and
+$\lambda_{*,N}\le\lambda_{*,2N}$.
+
+To compute $\lambda_{*,N}$ we work in double precision. We compute $m_\lambda$ by minimizing over a grid in $y$ and
+refining by golden-section search. This can only overestimate $m_\lambda$, which enlarges the feasible set and so can
+only lower the computed $\lambda_{*,N}$. For fixed $\lambda$, feasibility is then a linear program, which we solve
+with HiGHS \cite{HiGHS}, and we find $\lambda_{*,N}$ by bisection in $\lambda$.
+
+\begin{samepage}
+At $p=3/2$ we get the following values of $10^5(\lambda_{*,N}-1)$:
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$N$ & $1200$ & $2400$ & $4800$ & $9600$ & $19200$\\
+\midrule
+$s=4$ & $5.70748$ & $5.72982$ & $5.73377$ & $5.73562$ & $5.73502$\\
+$s=3.98$ & $1.57232$ & $1.63379$ & $1.63382$ & $1.63385$ & $1.63319$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{samepage}
+\noindent Digits are truncated and the solver tolerance is
+applied in the direction that lowers $\lambda_{*,N}$, so, up to floating-point error, each printed value is a lower bound for $\lambda_{*,N}$, and hence
+for $\lambda_*$. The small decrease from $N=9600$ to $N=19200$, impossible in exact arithmetic, is consistent with rounding error: there
+$h^2\approx1.1\cdot10^{-7}$, and the second differences in the constraints reach the limit of double precision. It
+is too small to affect the two bounds below. An independent implementation of the linear program reproduces every $\lambda_{*,N}$ with $N\le9600$ to within $8\cdot10^{-10}$. Hence, numerically,
+$\Cst/\CHV=\lambda_*^{2/3}$ is at least $1+3.82\cdot10^{-5}$ at $(3/2,4)$ and $1+1.08\cdot10^{-5}$ at $(3/2,3.98)$.
+
+\subsection*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+
+\begin{footnotesize}
+\begin{thebibliography}{99}
+\bibitem{Dem} J.-P.~Demailly, Complex Analytic and Differential Geometry, online book, Institut Fourier, Grenoble, version
+  of June 21, 2012, \url{https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/agbook.pdf}
+\bibitem{Gam} T.~W.~Gamelin, Uniform Algebras and Jensen Measures, London Math. Soc. Lecture Note Ser. 32, Cambridge Univ.
+  Press, Cambridge, 1978.
+\bibitem{GK1968} I.~Gohberg and N.~Krupnik, Norm of the Hilbert transformation in the $L_p$ space, Funktsional. Anal. i
+  Prilozhen. 2 (1968), no.~2, 91--92 (in Russian); English transl.: Functional Anal. Appl. 2 (1968), 180--181.
+\bibitem{HKV2003} B.~Hollenbeck, N.~J.~Kalton and I.~E.~Verbitsky, Best constants for some operators associated with the Fourier
+  and Hilbert transforms, Studia Math. 157 (2003), no.~3, 237--278.
+\bibitem{HV2000} B.~Hollenbeck and I.~E.~Verbitsky, Best constants for the Riesz projection, J. Funct. Anal. 175 (2000), no.~2,
+  370--392.
+\bibitem{HV2010} B.~Hollenbeck and I.~E.~Verbitsky, Best constant inequalities involving the analytic and co-analytic projection,
+  in: Topics in Operator Theory, Vol.~1: Operators, Matrices and Analytic Functions, Oper. Theory Adv. Appl. 202, Birkh\"auser, Basel,
+  2010, 285--295.
+\bibitem{HiGHS} Q.~Huangfu and J.~A.~J.~Hall, Parallelizing the dual revised simplex method, Math. Program. Comput. 10 (2018),
+  no.~1, 119--142.
+\bibitem{Jag2026} V.~Jaguzovi\'c, On Hollenbeck--Verbitsky conjecture for $4/3<p<2$ and reverse Riesz-type inequalities for
+  $2<p<4$, Izv. Math. 90 (2026), no.~4, 796--812; arXiv:2408.17093v2 (we cite its numbering).
+\bibitem{Arb} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans. Comput. 66
+  (2017), no.~8, 1281--1292.
+\bibitem{ArbInt} F.~Johansson, Numerical integration in arbitrary-precision ball arithmetic, in: Mathematical Software
+  -- ICMS~2018, Lecture Notes in Comput. Sci. 10931, Springer, Cham, 2018, 255--263.
+\bibitem{Kalaj2019} D.~Kalaj, On Riesz type inequalities for harmonic mappings on the unit disk, Trans. Amer. Math. Soc. 372
+  (2019), no.~6, 4031--4051.
+\bibitem{Levin} B.~Ya.~Levin, Distribution of Zeros of Entire Functions, Transl. Math. Monogr. 5, Amer. Math. Soc.,
+  Providence, RI, 1964.
+\bibitem{Mel2023} P.~Melentijevi\'c, Hollenbeck--Verbitsky conjecture on best constant inequalities for analytic and
+  co-analytic projections, Math. Ann. 388 (2024), no.~4, 4405--4448; arXiv:2203.14364v2 (we cite its numbering).
+\bibitem{MM2022} P.~Melentijevi\'c and M.~Markovi\'c, Best constants in inequalities involving analytic and co-analytic
+  projections and Riesz's theorem in various function spaces, Potential Anal. 59 (2023), no.~4, 1599--1620;
+  arXiv:1912.08944v4 (we cite its numbering).
+\bibitem{mpmath} The mpmath development team, mpmath, arbitrary-precision arithmetic in Python, \url{https://mpmath.org}
+\end{thebibliography}
+\end{footnotesize}
+\end{document}
