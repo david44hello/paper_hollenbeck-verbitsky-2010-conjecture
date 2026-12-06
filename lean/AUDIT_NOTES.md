@@ -1,5 +1,5 @@
 ## Route differences (where the Lean proof does not follow the paper word for word)
-<!-- AUDIT_NOTES.md - hand-written; scripts/audit.py appends it to AUDIT.md. Copyright (C) Dave Goel 2026--now. All rights reserved. -->
+<!-- AUDIT_NOTES.md - hand-written; scripts/audit.py appends it to AUDIT.md. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -->
 
 (R1) **(HV) on L^p via trigonometric polynomials** (C01b-d). The analysis is done on trigonometric polynomials (Defs/HV.lean), then
 transported to all of L^p(T) (Proofs/DensityLp*.lean): density of trigonometric polynomials, uniqueness of Fourier
@@ -48,17 +48,17 @@ with Lemma 1. Lean proves the same statement from the three-point (trigonometric
 (Proofs/Forcing.lean: a discrete Green formula and comparisons inside and outside I), with no measure, no one-sided
 derivatives and no axiom.
 
-## Cited results (the only axioms; HVFalse/Cited/, each with its source quoted verbatim)
+## Cited results (explicit `Prop` hypotheses in `HVFalse/Cited/`, zero custom Lean axioms; each with its source quoted verbatim)
 
-- `hkv_thm21`: Cole's theorem, [HKV2003, Thm 2.1] (Studia Math. 157 (2003), REFEREED), the direction from (2.1) for every
+- `Cited.HKVThm21`: Cole's theorem, [HKV2003, Thm 2.1] (Studia Math. 157 (2003), DOI 10.4064/sm157-3-2, REFEREED), the direction from (2.1) for every
   polynomial with f(0) ∈ E to a subharmonic minorant, as the paper quotes it (l.300-302, E = {0}).
-- `hv2000_riesz`: the bound ‖max(|P₊f|, |P₋f|)‖_p ≤ (1/sin(π/p))‖f‖_p of [HV2000] (J. Funct. Anal. 175 (2000), REFEREED),
+- `Cited.HV2000Riesz`: the bound ‖max(|P₊f|, |P₋f|)‖_p ≤ (1/sin(π/p))‖f‖_p of [HV2000] (J. Funct. Anal. 175 (2000), DOI 10.1006/jfan.2000.3616, REFEREED),
   quoted from [Mel2023, (2)]; 1 < p ≤ 2, trigonometric polynomials. The paper cites [HV2000] at l.58; see (R9).
-- `mel_eq37`: (eq:two) at s = sec²ϑ for 1 < p ≤ 4/3, [Mel2023, Sec. 8, (37)] (Math. Ann. 388 (2024), REFEREED); paper
+- `Cited.MelEq37`: (eq:two) at s = sec²ϑ for 1 < p ≤ 4/3, [Mel2023, Sec. 8, (37)] (Math. Ann. 388 (2024), DOI 10.1007/s00208-023-02639-1, REFEREED); paper
   l.206-207 and l.131.
-- `jag_eq2`: (eq:two) at s = p/(p-1) for 4/3 < p < 2, [Jag2026, (2)] (Izv. Math. 90 (2026), REFEREED); paper l.205-206
+- `Cited.JagEq2`: (eq:two) at s = p/(p-1) for 4/3 < p < 2, [Jag2026, (2)] (Izv. Math. 90 (2026), DOI 10.4213/im9742e, REFEREED); paper l.205-206
   and l.131.
-- `mm2022_lower_bound`: [MM2022, Sec. 2] (Potential Anal. 59 (2023), REFEREED; open version read: arXiv:1912.08944v4):
+- `Cited.MM2022LowerBound`: [MM2022, Sec. 2] (Potential Anal. 59 (2023), DOI 10.1007/s11118-022-10021-0, REFEREED; open version read: arXiv:1912.08944v4):
   for 1 < p < 2, s > 0 and every t in MM's own range [0, 1], every constant C for which (HV) holds on L^p satisfies
   C ≥ (1 + t^s)^{1/s}/√(1 + t² + 2t cos(π/p)). At t = 0 Lean's value is 1 (0^s = 0 for s > 0, √1 = 1), as in MM; at
   t = 1 it is C_HV (lemma mm2022_lower_bound_one); on [0, 1] the radicand is ≥ (1 - t)² + 2t(1 + cos(π/p)) > 0. The paper

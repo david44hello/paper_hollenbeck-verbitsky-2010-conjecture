@@ -1,6 +1,6 @@
 /-
   HVFalse/Proofs/Threshold.lean - the threshold s₀(p) of (eq:two) (the paper): C04b
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   Route. (A) Γ decreases in s, so (eq:two) at s gives it at every smaller s. (B) Γ is continuous in s > 0, so the set where
   (eq:two) holds is closed. (C) (eq:two) fails for every s > sec²ϑ: at t = π/p, e = 0 and, for small y > 0,
@@ -10,9 +10,13 @@
   by [Jag2026, (2)] with r = e^{-|y|}, using r^q (Γ - e) = Jaguzović's Φ(r,t). (E) s₀ = sup of that set.
   CITED (axioms, HVFalse/Cited/MelJag.lean): P18.Cited.mel_eq37, P18.Cited.jag_eq2.
 -/
-import HVFalse.Proofs.Coercive
-import HVFalse.Proofs.Small
-import HVFalse.Cited.MelJag
+module
+
+public import HVFalse.Proofs.Coercive
+public import HVFalse.Proofs.Small
+public import HVFalse.Cited.MelJag
+
+@[expose] public section
 
 open Real Filter Topology Set
 
@@ -133,10 +137,10 @@ theorem twoVar_fails_above {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hsS : Ssec p
 /-! ### (D): (eq:two) holds at some s > 0 (cited) -/
 
 /-- For `p ≤ 4/3`: (eq:two) at `s = sec²ϑ`, from [Mel2023, (37)] and evenness. -/
-theorem twoVar_mel {p : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 4 / 3) : TwoVar p (Ssec p) := by
+theorem twoVar_mel (hMel : Cited.MelEq37) {p : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 4 / 3) : TwoVar p (Ssec p) := by
   intro y t ht
   have hp : 0 < p := by linarith
-  have hm := Cited.mel_eq37 p hp1 hp2 |y| |t| (abs_nonneg y) (abs_nonneg t) (abs_le.mpr ⟨by linarith [ht.1], ht.2⟩)
+  have hm := hMel p hp1 hp2 |y| |t| (abs_nonneg y) (abs_nonneg t) (abs_le.mpr ⟨by linarith [ht.1], ht.2⟩)
   have hpa := psi_abs p (Ssec p) y t
   have e1 : 2 * (π / (2 * p)) = π / p := by field_simp
   unfold Gam ee at hpa ⊢
@@ -175,11 +179,11 @@ theorem jag_phi_eq {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (y t : �
       (2 ^ (p / 2) * (2 * cos (π / (2 * p)) ^ 2) ^ (p / 2)) - ((1 + exp (-y) ^ s) / 2) ^ (p / s)) * hrq
 
 /-- For `p > 4/3`: (eq:two) at `s = p/(p-1)`, from [Jag2026, (2)] with `r = e^{-|y|}`. -/
-theorem twoVar_jag {p : ℝ} (hp1 : 4 / 3 < p) (hp2 : p < 2) : TwoVar p (p / (p - 1)) := by
+theorem twoVar_jag (hJag : Cited.JagEq2) {p : ℝ} (hp1 : 4 / 3 < p) (hp2 : p < 2) : TwoVar p (p / (p - 1)) := by
   intro y t ht
   have hp1' : 1 < p := by linarith
   have hs : 0 < p / (p - 1) := div_pos (by linarith) (by linarith)
-  have hj := Cited.jag_eq2 p hp1 hp2 (exp (-|y|)) t (exp_pos _).le
+  have hj := hJag p hp1 hp2 (exp (-|y|)) t (exp_pos _).le
     (exp_le_one_iff.mpr (by linarith [abs_nonneg y])) ht.1 ht.2
   rw [← jag_phi_eq hp1' hp2 hs |y| t] at hj
   have hpos : 0 < exp (-|y|) ^ (p / 2) := by positivity
@@ -188,18 +192,18 @@ theorem twoVar_jag {p : ℝ} (hp1 : 4 / 3 < p) (hp2 : p < 2) : TwoVar p (p / (p 
     rcases abs_choice y with h | h <;> rw [h]; exact gam_even_y _ _ _ _
   linarith
 
-theorem twoVar_exists {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) : ∃ s, 0 < s ∧ TwoVar p s := by
+theorem twoVar_exists (hMel : Cited.MelEq37) (hJag : Cited.JagEq2) {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) : ∃ s, 0 < s ∧ TwoVar p s := by
   rcases le_or_gt p (4 / 3) with h | h
-  · exact ⟨Ssec p, Ssec_pos hp1, twoVar_mel hp1 h⟩
-  · exact ⟨p / (p - 1), div_pos (by linarith) (by linarith), twoVar_jag h hp2⟩
+  · exact ⟨Ssec p, Ssec_pos hp1, twoVar_mel hMel hp1 h⟩
+  · exact ⟨p / (p - 1), div_pos (by linarith) (by linarith), twoVar_jag hJag h hp2⟩
 
 /-! ### (E): the threshold -/
 
 /-- C04b, l.204-205: (eq:two) holds exactly for `s ∈ (0, s₀(p)]`, for some `s₀(p) > 0`. -/
-theorem twoVar_threshold {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
+theorem twoVar_threshold (hMel : Cited.MelEq37) (hJag : Cited.JagEq2) {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
     ∃ s0 : ℝ, 0 < s0 ∧ ∀ s : ℝ, 0 < s → (TwoVar p s ↔ s ≤ s0) := by
   have hp : 0 < p := by linarith
-  obtain ⟨s1, hs1, h1⟩ := twoVar_exists hp1 hp2
+  obtain ⟨s1, hs1, h1⟩ := twoVar_exists hMel hJag hp1 hp2
   set A := {s : ℝ | 0 < s ∧ TwoVar p s}
   have hne : A.Nonempty := ⟨s1, hs1, h1⟩
   have hbdd : BddAbove A := ⟨Ssec p, fun s ⟨_, h⟩ => by

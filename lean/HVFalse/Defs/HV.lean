@@ -1,8 +1,8 @@
 /-
   HVFalse/Defs/HV.lean - the Hollenbeck-Verbitsky inequality (eq:HV) and the functions G, E, Γ_λ of the paper
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
-  SCOPE NOTE (for every reader and reviewer). The paper states (eq:HV) for f ∈ L^p(T). Here `HVIneq` quantifies over
+  SCOPE NOTE (for every reader). The paper states (eq:HV) for f ∈ L^p(T). Here `HVIneq` quantifies over
   trigonometric polynomials f = Σ_n c_n e^{inθ} (finitely many c_n ≠ 0), where P₊ and P₋ are exact finite sums.
   * A FAILURE (`¬ HVIneq`) exhibits a trigonometric polynomial violating (eq:HV): at least as strong as the paper's failure.
   * A VALIDITY (`HVIneq`) is the paper's statement on the dense class of trigonometric polynomials; the step to all of L^p
@@ -10,8 +10,12 @@
     is `HVIneqLp` (Defs/HVLp.lean), and Paper row C01b proves HVIneqLp ↔ HVIneq (density + [HV2000]).
   Both sides of (eq:HV) are raised to the power p and the normalization dθ/2π is dropped (it cancels).
 -/
-import Mathlib
-import HVFalse.Defs.Basic
+module
+
+public import Mathlib
+public import HVFalse.Defs.Basic
+
+@[expose] public section
 
 open Real
 

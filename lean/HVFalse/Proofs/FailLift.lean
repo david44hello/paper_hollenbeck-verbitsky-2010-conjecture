@@ -1,6 +1,6 @@
 /-
   HVFalse/Proofs/FailLift.lean - L1 of Prop. fail (the paper): a bad disc g gives a bad polynomial pair
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   Route (differs from the paper's Fejér means + Lemma lift with a Blaschke product; AUDIT route difference):
   (a) FailLiftA: rescale g(ρζ) so g ≠ 0 on T, keeping ∫ M(g) < 0 (M continuous).
@@ -9,9 +9,13 @@
   (d) z_N = g₁·Σ_{k<N}(Y/2)^k/k!, w_N = X·Σ_{k<N}(-Y/2)^k/k! are polynomials with w_N(0) = 0; dominated convergence gives
       ∫ G(z_N, w_N) → ∫ G(z, w) < 0, contradicting `DiscIneq`.
 -/
-import HVFalse.Proofs.FailLiftA
-import HVFalse.Proofs.Minorant
-import HVFalse.Proofs.Select
+module
+
+public import HVFalse.Proofs.FailLiftA
+public import HVFalse.Proofs.Minorant
+public import HVFalse.Proofs.Select
+
+@[expose] public section
 
 open Real Set Filter Topology
 

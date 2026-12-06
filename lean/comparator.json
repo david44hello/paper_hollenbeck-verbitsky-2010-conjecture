@@ -1,0 +1,22 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "HVFalseRegistry.lemma_2_rigidity",
+    "HVFalseRegistry.proposition_5_saddle_valley",
+    "HVFalseRegistry.proposition_7_explicit_point_failure",
+    "HVFalseRegistry.proposition_4_failure_criterion",
+    "HVFalseRegistry.theorem_A_conjecture_false",
+    "HVFalseRegistry.corollary_9_failure_interval",
+    "HVFalseRegistry.proposition_8_explicit_counterexample",
+    "HVFalseRegistry.theorem_B_and_exact_range_dichotomy",
+    "HVFalseRegistry.proposition_14_best_constant"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

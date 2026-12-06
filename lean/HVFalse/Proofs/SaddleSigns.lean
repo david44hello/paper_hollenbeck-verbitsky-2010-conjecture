@@ -1,6 +1,6 @@
 /-
   HVFalse/Proofs/SaddleSigns.lean - Prop. saddle: K > 0 and H > 0 for 4/3 < p < 2, by hand, no interval arithmetic
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   Route (the paper, l.391-396, certifies the signs with interval arithmetic, Arb and mpmath). Put c = cos(π/p) and x = π/p - π/2, so
   x ∈ (0, π/4) and sin x = -c. Then
@@ -10,9 +10,13 @@
   and Φ(x, sin x) > 0 on (0, π/4): for x ≤ 1/2 from x - x³/6 < sin x < x; for x > 1/2 from Taylor bounds of cos and sin
   at h = π/4 - x and the concavity of Φ in σ.
 -/
-import HVFalse.Defs.Saddle
-import HVFalse.Proofs.Bridges
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+
+public import HVFalse.Defs.Saddle
+public import HVFalse.Proofs.Bridges
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+@[expose] public section
 
 open Real
 

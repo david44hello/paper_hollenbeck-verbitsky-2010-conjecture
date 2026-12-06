@@ -1,17 +1,21 @@
 /-
   HVFalse/Proofs/SaddleValley.lean - Prop. saddle: Γ - e = A(p) y⁴ + O(y⁶) along the valley, and a failure point
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   Method (the paper's: Taylor expansion at (0, π/p)). All remainders are `=O[𝓝 0]` statements:
     exp w = 1 + w + w²/2 + O(w³),  log(1+z) = z - z²/2 + O(z³),  so (1+z)^r = 1 + rz + r(r-1)/2 z² + O(z³);
     cosh(ky) = 1 + k²y²/2 + k⁴y⁴/24 + O(y⁶);  cos τ = 1 - τ²/2 + O(τ⁴);  sin τ = τ + O(τ³).
   `rpow_expand`: if ξ = αy² + βy⁴ + O(y⁶) then (1+ξ)^r = 1 + rαy² + (rβ + r(r-1)/2 α²) y⁴ + O(y⁶).
 -/
-import HVFalse.Defs.Saddle
-import HVFalse.Proofs.SaddleSigns
-import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+
+public import HVFalse.Defs.Saddle
+public import HVFalse.Proofs.SaddleSigns
+public import Mathlib.Analysis.Asymptotics.Lemmas
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+@[expose] public section
 
 open Real Asymptotics Filter Topology
 

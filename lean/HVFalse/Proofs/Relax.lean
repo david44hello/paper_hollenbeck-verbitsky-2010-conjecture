@@ -1,6 +1,6 @@
 /-
   HVFalse/Proofs/Relax.lean - Sec. 7, the discrete relaxation (the paper): C23a, C23b, C23d, C23e
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   Routes.
   C23b: Sector.qsubtrig_trigConvex + discrete_of_trigConvex. Needs 1/2 < q (paper: q = p/2, 1 < p < 2).
@@ -16,12 +16,16 @@
         a nonnegative sum of continuous functions with the sub-mean-value inequality has it too. (The paper, l.646-647: "If these
         jumps are nonnegative, then μ ... is a sum of nonnegative point masses at the nodes, and φ is q-subtrigonometric".)
 -/
-import HVFalse.Proofs.Bridges
-import HVFalse.Proofs.Sector
-import HVFalse.Proofs.ThmBIf
-import HVFalse.Proofs.LocGlob
-import HVFalse.Defs.Cells
-import HVFalse.Defs.Extra
+module
+
+public import HVFalse.Proofs.Bridges
+public import HVFalse.Proofs.Sector
+public import HVFalse.Proofs.ThmBIf
+public import HVFalse.Proofs.LocGlob
+public import HVFalse.Defs.Cells
+public import HVFalse.Defs.Extra
+
+@[expose] public section
 
 open Real Set Metric
 

@@ -1,10 +1,14 @@
 /-
   HVFalse/Proofs/R2d.lean - the converse of C06a - a continuous 2π-periodic
   q-trigonometrically convex function is q-subtrigonometric (Levin's description, Sec. 3)
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import HVFalse.Proofs.VComp
-import HVFalse.Proofs.LocGlob
+module
+
+public import HVFalse.Proofs.VComp
+public import HVFalse.Proofs.LocGlob
+
+@[expose] public section
 
 open Real MeasureTheory
 

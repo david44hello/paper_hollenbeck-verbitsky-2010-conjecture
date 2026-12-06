@@ -1,6 +1,6 @@
 /-
   HVFalse/Proofs/Forcing.lean - Lemma rigidity (paper l.247-269), from trig convexity alone
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   Notation: q = p/2, a = π/p (so q a = π/2), k = tan ϑ, e(t) = k cos(qt). Hypothesis: φ is q-trig-convex (`TrigConvex`)
   and φ ≤ e + C (t ∓ a)^2 for all t (this follows from φ ≤ m ≤ Γ(0,·) and Contact.lean).
@@ -11,8 +11,12 @@
   Steps 5-6: φ ≥ e on [a, π] and [-π, -a] (points a/2 < a < t, and t < -a < -a/2).
   The paper's route (measure μ = φ'' + q²φ, Green's formula, one-sided derivatives) is replaced by these steps.
 -/
-import HVFalse.Proofs.Contact
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+
+public import HVFalse.Proofs.Contact
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+@[expose] public section
 
 open Real
 

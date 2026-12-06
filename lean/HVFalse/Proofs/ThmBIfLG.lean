@@ -1,13 +1,17 @@
 /-
   HVFalse/Proofs/ThmBIfLG.lean - Theorem B "if" and C16a with NO textbook axiom, given the local⇒global principle
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   With LocGlobStmt (continuous + locally sub-mean ⇒ subharmonic) and UComp.Ufun_comp_local, U∘h is subharmonic for every
   entire h. That replaces Demailly (5.11) in C16a (h = product along a complex line) and in C16 (h = z·w along a disc), and
   Demailly (4.12) in U itself (h = id). When the theorem lands, instantiate `hLG` with it.
   integral_U_nonneg' and theoremB_if' are ThmBIf's proofs verbatim with the subharmonicity of U∘h taken from here.
 -/
-import HVFalse.Proofs.UComp
+module
+
+public import HVFalse.Proofs.UComp
+
+@[expose] public section
 
 open Real Metric Set Filter Topology MeasureTheory
 

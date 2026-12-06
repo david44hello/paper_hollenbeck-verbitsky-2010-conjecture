@@ -1,6 +1,6 @@
 /-
   HVFalse/Proofs/NewRows12b.lean - R5: μ = φ'' + q²φ ≥ 0 as a measure (Sec. 3 of the paper)
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   Sec. 3, "so μ := φ'' + q²φ ≥ 0 as a measure", i.e. ∫ φ (b'' + q²b) ≥ 0 over one period for every 2π-periodic C² test
   function b ≥ 0.
@@ -10,8 +10,12 @@
       twice), and |2 - 2cos(qh) - q²h²| ≤ h⁴ (Real.cos_bound). So |J(h) - h² ∫ φ(b'' + q²b)| ≤ 2π M (2ω + B h²) h².
   (3) If ∫ φ(b'' + q²b) = -η < 0: uniform continuity of b'' on [-π-1, π+1] makes ω and B h² small, a contradiction.
 -/
-import HVFalse.Proofs.Relax
-import HVFalse.Proofs.TrigCont
+module
+
+public import HVFalse.Proofs.Relax
+public import HVFalse.Proofs.TrigCont
+
+@[expose] public section
 
 open Real Set Filter Topology MeasureTheory
 

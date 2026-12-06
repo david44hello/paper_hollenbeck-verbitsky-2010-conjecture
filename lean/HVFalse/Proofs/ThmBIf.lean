@@ -1,6 +1,6 @@
 /-
   HVFalse/Proofs/ThmBIf.lean - Theorem B "if" (the paper) and E plurisubharmonic (C16a)
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   The three local cases for U(ζ) = tanϑ Re(ζ^q) (principal power, q = p/2 ∈ (1/2,1)):
   (a) ζ ∉ (-∞, 0]: U is the real part of an analytic function, so it has the mean-value property on small circles;
@@ -9,12 +9,16 @@
   Local ⇒ global (LocGlob.subharmonic_of_continuous_local) and the rest of Theorem B "if" are in ThmBIfLG / LocGlob
 ; no textbook axiom is used here.
 -/
-import HVFalse.Defs.HV
-import HVFalse.Defs.PotentialOn
-import HVFalse.Proofs.Minorant
-import HVFalse.Proofs.Discs
-import HVFalse.Proofs.Sector
-import HVFalse.Proofs.FailCole
+module
+
+public import HVFalse.Defs.HV
+public import HVFalse.Defs.PotentialOn
+public import HVFalse.Proofs.Minorant
+public import HVFalse.Proofs.Discs
+public import HVFalse.Proofs.Sector
+public import HVFalse.Proofs.FailCole
+
+@[expose] public section
 
 open Real Metric Set Filter Topology MeasureTheory
 

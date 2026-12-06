@@ -1,6 +1,6 @@
 /-
   HVFalse/Proofs/LamIf.lean - Prop. 14 (C22a): (HV) with λ^{1/p} C_{s,p} ⇔ a q-subtrigonometric φ ≤ m_λ exists
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   "if": φ q-subtrigonometric means V_φ(ζ) = |ζ|^q φ(arg ζ) is subharmonic (the definition). φ is continuous (C06b), so V_φ
   is continuous (on the negative axis φ(arg ζ) = φ(arg(-ζ) + π)). Take a polynomial disc (z, w) with w(0) = 0. Then
@@ -8,10 +8,14 @@
   where zw ≠ 0, the ε-limit where zw = 0). Hence ∫ G_λ∘h ≥ 0, i.e. (HV) with λ^{1/p} C (discs_lam).
   "only if" and the assembled C22a: ColeHom.truec_iff' (Cole's Thm 2.1 + the paper's homogeneity proof).
 -/
-import HVFalse.Proofs.LamLift
-import HVFalse.Proofs.ThmBIf
-import HVFalse.Proofs.TrigCont
-import HVFalse.Proofs.VComp
+module
+
+public import HVFalse.Proofs.LamLift
+public import HVFalse.Proofs.ThmBIf
+public import HVFalse.Proofs.TrigCont
+public import HVFalse.Proofs.VComp
+
+@[expose] public section
 
 open Real Metric Set Filter Topology MeasureTheory
 

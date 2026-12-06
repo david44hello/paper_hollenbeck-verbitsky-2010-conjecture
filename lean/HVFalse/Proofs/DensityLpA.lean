@@ -1,6 +1,6 @@
 /-
   HVFalse/Proofs/DensityLpA.lean - tools for the step to all of L^p(T) (the paper, l.181 "by density")
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   T = AddCircle (2π) with Lebesgue measure `volume = 2π • haarAddCircle`; Mathlib's `fourierCoeff` integrates against the
   probability measure `haarAddCircle`.
@@ -9,8 +9,12 @@
   every closed F (thickened indicators of F are continuous, ≤ 1, and tend to 1_F; dominated convergence) ⇒ w = 0 a.e.
   (`ae_eq_zero_of_forall_setIntegral_isClosed_eq_zero`).
 -/
-import HVFalse.Defs.HVLp
-import HVFalse.Cited.Riesz
+module
+
+public import HVFalse.Defs.HVLp
+public import HVFalse.Cited.Riesz
+
+@[expose] public section
 
 open Real MeasureTheory Filter Topology Set AddCircle
 open scoped ENNReal NNReal
@@ -294,7 +298,7 @@ theorem rpow_ineq_iff {p A B K : ℝ} (hp : 0 < p) (hA : 0 ≤ A) (hB : 0 ≤ B)
     rwa [← rpow_mul hA, ← rpow_mul (by positivity), one_div_mul_cancel hp.ne', rpow_one, rpow_one] at h'
 
 /-- The Riesz bound [HV2000] (cited) in `L^p(T)` form, for trigonometric polynomials: `‖P₊f‖_p, ‖P₋f‖_p ≤ ‖f‖_p/sin(π/p)`. -/
-theorem riesz_lp {p : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) (c : ℤ →₀ ℂ) :
+theorem riesz_lp (hRiesz : Cited.HV2000Riesz) {p : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) (c : ℤ →₀ ℂ) :
     eLpNorm (⇑(pC c)) (ENNReal.ofReal p) volume ≤
         ENNReal.ofReal (1 / sin (π / p)) * eLpNorm (⇑(tC c)) (ENNReal.ofReal p) volume ∧
       eLpNorm (⇑(mC c)) (ENNReal.ofReal p) volume ≤
@@ -304,7 +308,7 @@ theorem riesz_lp {p : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) (c : ℤ →₀ ℂ) :
     apply sin_pos_of_pos_of_lt_pi (by positivity)
     rw [div_lt_iff₀ hp]; nlinarith [pi_pos]
   have hK : 0 ≤ 1 / sin (π / p) := by positivity
-  have hR := Cited.hv2000_riesz p hp1 hp2 c
+  have hR := hRiesz p hp1 hp2 c
   have hcP : Continuous fun θ : ℝ => Pplus c θ := by
     have h := (map_continuous (pC c)).comp (AddCircle.continuous_mk' (2 * π))
     exact h.congr fun θ => pC_coe c θ

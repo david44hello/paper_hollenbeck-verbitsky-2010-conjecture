@@ -1,6 +1,6 @@
 /-
   HVFalse/Proofs/Truec.lean - Prop. 14 of the paper: the best constant is C* = λ*^{1/p} C_{s,p} (C22c)
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   Notation: C0 = hvConst p s > 0, g(λ) = λ^{1/p} C0, F = {λ | 1 ≤ λ ∧ LamFeasible p s λ}, S = {C | 0 < C ∧ HVIneqLp p s C}.
   Route. C22a in L^p form (DensityLp.hvIneq_iff_lp + ColeHom.truec_iff'): for λ ≥ 1, HVIneqLp p s (g λ) ↔ LamFeasible p s λ.
@@ -11,11 +11,15 @@
   polynomials with C = 2^{1/s}/sin(π/p); DensityLp.hvIneq_iff_lp moves it to L^p. With R572.mm2022_lower_bound_one (the
   cited [MM2022, Sec. 2] bound at t = 1) this removes both hypotheses of C22c (truec_formula').
 -/
-import HVFalse.Proofs.DensityLp
-import HVFalse.Proofs.ColeHom
-import HVFalse.Proofs.Discs
-import HVFalse.Cited.MM2022
-import HVFalse.Proofs.R572
+module
+
+public import HVFalse.Proofs.DensityLp
+public import HVFalse.Proofs.ColeHom
+public import HVFalse.Proofs.Discs
+public import HVFalse.Cited.MM2022
+public import HVFalse.Proofs.R572
+
+@[expose] public section
 
 open Real Set Filter Topology
 
@@ -37,11 +41,11 @@ theorem hvConst_pos {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) : 0 < hvConst p s :=
     nlinarith
 
 /-- C22a on all of `L^p`: for `λ ≥ 1`, (HV) with constant `λ^{1/p} C_{s,p}` holds iff `λ` is feasible. -/
-theorem truec_iff_lp {p s lam : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) (hlam : 1 ≤ lam) :
+theorem truec_iff_lp (hCole : Cited.HKVThm21) (hRiesz : Cited.HV2000Riesz) {p s lam : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) (hlam : 1 ≤ lam) :
     HVIneqLp p s (lam ^ (1 / p) * hvConst p s) ↔ LamFeasible p s lam :=
-  (DensityLp.hvIneq_iff_lp hp1 hp2 hs
+  (DensityLp.hvIneq_iff_lp hRiesz hp1 hp2 hs
       (mul_pos (Real.rpow_pos_of_pos (by linarith) _) (hvConst_pos hp1 hp2))).symm.trans
-    (ColeHom.truec_iff' hp1 hp2 hs hsS hlam)
+    (ColeHom.truec_iff' hCole hp1 hp2 hs hsS hlam)
 
 /-- `g(λ(C)) = C` for `λ(C) = (C/C0)^p`. -/
 theorem lam_of_const {p C C0 : ℝ} (hp : 0 < p) (hC : 0 < C) (hC0 : 0 < C0) :
@@ -49,7 +53,7 @@ theorem lam_of_const {p C C0 : ℝ} (hp : 0 < p) (hC : 0 < C) (hC0 : 0 < C0) :
   rw [one_div, Real.rpow_rpow_inv (div_pos hC hC0).le hp.ne', div_mul_cancel₀ C hC0.ne']
 
 /-- Step (1): the constants for which (HV) holds on `L^p` are exactly `g '' F`. -/
-theorem consts_eq_image {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p)
+theorem consts_eq_image (hCole : Cited.HKVThm21) (hRiesz : Cited.HV2000Riesz) {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p)
     (hMM : ∀ C : ℝ, 0 < C → HVIneqLp p s C → hvConst p s ≤ C) :
     {C : ℝ | 0 < C ∧ HVIneqLp p s C} =
       (fun lam => lam ^ (1 / p) * hvConst p s) '' {lam : ℝ | 1 ≤ lam ∧ LamFeasible p s lam} := by
@@ -60,20 +64,20 @@ theorem consts_eq_image {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hs
   · rintro ⟨hC, hHV⟩
     have hge : 1 ≤ (C / hvConst p s) ^ p :=
       Real.one_le_rpow ((one_le_div hC0).mpr (hMM C hC hHV)) hp.le
-    refine ⟨(C / hvConst p s) ^ p, ⟨hge, (truec_iff_lp hp1 hp2 hs hsS hge).mp ?_⟩, lam_of_const hp hC hC0⟩
+    refine ⟨(C / hvConst p s) ^ p, ⟨hge, (truec_iff_lp hCole hRiesz hp1 hp2 hs hsS hge).mp ?_⟩, lam_of_const hp hC hC0⟩
     rw [lam_of_const hp hC hC0]
     exact hHV
   · rintro ⟨lam, ⟨hlam, hf⟩, rfl⟩
-    exact ⟨mul_pos (Real.rpow_pos_of_pos (by linarith) _) hC0, (truec_iff_lp hp1 hp2 hs hsS hlam).mpr hf⟩
+    exact ⟨mul_pos (Real.rpow_pos_of_pos (by linarith) _) hC0, (truec_iff_lp hCole hRiesz hp1 hp2 hs hsS hlam).mpr hf⟩
 
 /-- C22c, Prop. 14, exactly as Statements states it (CONDITIONAL on `hfin` and `hMM`). -/
-theorem truec_formula {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p)
+theorem truec_formula (hCole : Cited.HKVThm21) (hRiesz : Cited.HV2000Riesz) {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p)
     (hfin : ∃ C : ℝ, 0 < C ∧ HVIneqLp p s C) (hMM : ∀ C : ℝ, 0 < C → HVIneqLp p s C → hvConst p s ≤ C) :
     ∃ lamStar : ℝ, 1 ≤ lamStar ∧ IsGLB {lam : ℝ | 1 ≤ lam ∧ LamFeasible p s lam} lamStar ∧
       IsGLB {C : ℝ | 0 < C ∧ HVIneqLp p s C} (lamStar ^ (1 / p) * hvConst p s) := by
   have hp : 0 < p := by linarith
   have hC0 := hvConst_pos (s := s) hp1 hp2
-  have himg := consts_eq_image hp1 hp2 hs hsS hMM
+  have himg := consts_eq_image hCole hRiesz hp1 hp2 hs hsS hMM
   set F := {lam : ℝ | 1 ≤ lam ∧ LamFeasible p s lam} with hF
   have hne : F.Nonempty := by
     obtain ⟨C, hC⟩ := hfin
@@ -116,7 +120,7 @@ theorem sin_pi_div_pos {p : ℝ} (hp1 : 1 < p) : 0 < sin (π / p) :=
   Real.sin_pos_of_pos_of_lt_pi (div_pos Real.pi_pos (by linarith)) (div_lt_self Real.pi_pos hp1)
 
 /-- (HV) on trigonometric polynomials with the constant `2^{1/s} / sin(π/p)`, from [HV2000]. -/
-theorem hvIneq_finite {p s : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) (hs : 0 < s) :
+theorem hvIneq_finite (hRiesz : Cited.HV2000Riesz) {p s : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) (hs : 0 < s) :
     HVIneq p s (2 ^ (1 / s) * (1 / sin (π / p))) := by
   have hp : 0 < p := by linarith
   have hsin := sin_pi_div_pos hp1
@@ -136,22 +140,23 @@ theorem hvIneq_finite {p s : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) (hs : 0 < s) :
     _ = (2 ^ (1 / s)) ^ p * ∫ θ in (0 : ℝ)..(2 * π), (max ‖Pplus c θ‖ ‖Pminus c θ‖) ^ p :=
         intervalIntegral.integral_const_mul _ _
     _ ≤ (2 ^ (1 / s)) ^ p * ((1 / sin (π / p)) ^ p * ∫ θ in (0 : ℝ)..(2 * π), ‖trig c θ‖ ^ p) :=
-        mul_le_mul_of_nonneg_left (Cited.hv2000_riesz p hp1 hp2 c) (by positivity)
+        mul_le_mul_of_nonneg_left (hRiesz p hp1 hp2 c) (by positivity)
     _ = (2 ^ (1 / s) * (1 / sin (π / p))) ^ p * ∫ θ in (0 : ℝ)..(2 * π), ‖trig c θ‖ ^ p := by
         rw [Real.mul_rpow (by positivity) (by positivity), mul_assoc]
 
 /-- hv_finite: for `1 < p < 2`, `s > 0`, (HV) holds on all of `L^p` with some finite constant. -/
-theorem hv_finite {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) : ∃ C : ℝ, 0 < C ∧ HVIneqLp p s C := by
+theorem hv_finite (hRiesz : Cited.HV2000Riesz) {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) : ∃ C : ℝ, 0 < C ∧ HVIneqLp p s C := by
   have hC : 0 < 2 ^ (1 / s) * (1 / sin (π / p)) :=
     mul_pos (Real.rpow_pos_of_pos two_pos _) (one_div_pos.mpr (sin_pi_div_pos hp1))
-  exact ⟨_, hC, (DensityLp.hvIneq_iff_lp hp1 hp2 hs hC).mp (hvIneq_finite hp1 hp2.le hs)⟩
+  exact ⟨_, hC, (DensityLp.hvIneq_iff_lp hRiesz hp1 hp2 hs hC).mp (hvIneq_finite hRiesz hp1 hp2.le hs)⟩
 
-/-- C22c with no hypothesis: `hfin` from `hv_finite`, `hMM` from [MM2022] (R572.mm2022_lower_bound_one). -/
-theorem truec_formula' {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) :
+/-- C22c with explicit cited hypotheses: `hfin` from `hv_finite`, `hMM` from [MM2022] (R572.mm2022_lower_bound_one). -/
+theorem truec_formula' (hCole : Cited.HKVThm21) (hRiesz : Cited.HV2000Riesz) (hMM : Cited.MM2022LowerBound)
+    {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) :
     ∃ lamStar : ℝ, 1 ≤ lamStar ∧ IsGLB {lam : ℝ | 1 ≤ lam ∧ LamFeasible p s lam} lamStar ∧
       IsGLB {C : ℝ | 0 < C ∧ HVIneqLp p s C} (lamStar ^ (1 / p) * hvConst p s) :=
-  truec_formula hp1 hp2 hs hsS (hv_finite hp1 hp2 hs)
-    fun C hC hHV => R572.mm2022_lower_bound_one p s hp1 hp2 hs C hC hHV
+  truec_formula hCole hRiesz hp1 hp2 hs hsS (hv_finite hRiesz hp1 hp2 hs)
+    fun C hC hHV => R572.mm2022_lower_bound_one hMM p s hp1 hp2 hs C hC hHV
 
 end Truec
 

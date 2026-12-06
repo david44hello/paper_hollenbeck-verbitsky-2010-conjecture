@@ -1,6 +1,6 @@
 /-
   HVFalse/Proofs/LocGlobCore.lean - continuous + locally sub-mean ⇒ sub-mean on every circle, axiom-free
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   Fix a circle |z - c| = R and ε > 0. `exists_trig_approx` gives a trigonometric polynomial T with
   |T - u| < ε/2 on the circle. Its harmonic extension is P(z) = Re Y((z-c)/R), with Y = toZ + toW a polynomial
@@ -8,8 +8,12 @@
   f = u - P is continuous and locally sub-mean. `center_le` (max principle: f + δ|z|² has no interior maximum, since
   avg |z|² = |a|² + r²) gives f(c) ≤ max_circle f ≤ ε/2. Hence u(c) ≤ P(c) + ε/2 = mean P + ε/2 ≤ mean u + ε.
 -/
-import HVFalse.Proofs.FailLift
-import HVFalse.Proofs.Sector
+module
+
+public import HVFalse.Proofs.FailLift
+public import HVFalse.Proofs.Sector
+
+@[expose] public section
 
 open Real Metric Set Filter Topology MeasureTheory
 

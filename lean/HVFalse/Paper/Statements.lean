@@ -1,7 +1,7 @@
 /-
   HVFalse/Paper/Statements.lean - one theorem per claim of the paper "The Hollenbeck-Verbitsky (2010) conjecture is false"
 
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   Source: the paper, version 5.72 (29 October 2026); "l.N" = line N of the LaTeX source of the posted paper (version 5.72).
   Claim ids C01-C24 were assigned first; C25+ were added later.
@@ -9,69 +9,73 @@
   Every (HV) row is stated on all of L^p(T) (`HVIneqLp`, HVFalse/Defs/HVLp.lean). Proved rows keep their
   trigonometric-polynomial form as a private `*_trig` lemma; C01b (density + [HV2000]) links the two.
 -/
-import HVFalse.Defs.Basic
-import HVFalse.Defs.Saddle
-import HVFalse.Defs.HV
-import HVFalse.Defs.Potential
-import HVFalse.Defs.Extra
-import HVFalse.Proofs.Bridges
-import HVFalse.Proofs.SaddleSigns
-import HVFalse.Proofs.Contact
-import HVFalse.Proofs.Forcing
-import HVFalse.Proofs.Coercive
-import HVFalse.Proofs.Discs
-import HVFalse.Proofs.Small
-import HVFalse.Proofs.SaddleValley
-import HVFalse.Proofs.Minorant
-import HVFalse.Proofs.PointJag
-import HVFalse.Proofs.FromFail
-import HVFalse.Proofs.Threshold
-import HVFalse.Proofs.Sector
-import HVFalse.Proofs.SmallB
-import HVFalse.Proofs.FailCole
-import HVFalse.Proofs.FailLift
-import HVFalse.Proofs.TheoremA
-import HVFalse.Proofs.TrigCont
-import HVFalse.Proofs.ThmBIf
-import HVFalse.Proofs.ThresholdB
-import HVFalse.Proofs.Relax
-import HVFalse.Proofs.Bracket
-import HVFalse.Proofs.SaddleTaylor
-import HVFalse.Proofs.CellMono
-import HVFalse.Proofs.Numeric2
-import HVFalse.Defs.HVLp
-import HVFalse.Proofs.DensityLp
-import HVFalse.Proofs.Arcs
-import HVFalse.Proofs.LamIf
-import HVFalse.Proofs.Lift
-import HVFalse.Proofs.ColeHom
-import HVFalse.Proofs.IntervalH
-import HVFalse.Proofs.Truec
-import HVFalse.Proofs.LocGlob
-import HVFalse.Proofs.BoxReductions
-import HVFalse.Proofs.NewRows11
-import HVFalse.Proofs.NewRows11b
-import HVFalse.Proofs.NewRows12
-import HVFalse.Proofs.NewRows11c
-import HVFalse.Proofs.UMean
-import HVFalse.Proofs.NewRows12b
-import HVFalse.Proofs.RemarkH
-import HVFalse.Paper.ComputerChecked
-import HVFalse.Proofs.FinalRows
-import HVFalse.Proofs.Prop8Steps
-import HVFalse.Proofs.Prop8StepE
-import HVFalse.Proofs.RemarkDelta
-import HVFalse.Proofs.R2
-import HVFalse.Proofs.R2Mine
-import HVFalse.Proofs.R2b
-import HVFalse.Proofs.R2c
-import HVFalse.Proofs.R2d
-import HVFalse.Proofs.R2e
-import HVFalse.Defs.Explicit
-import HVFalse.Defs.Cells
-import HVFalse.Proofs.HandStep
-import HVFalse.Proofs.R572
-import HVFalse.Proofs.R572Iff
+module
+
+public import HVFalse.Defs.Basic
+public import HVFalse.Defs.Saddle
+public import HVFalse.Defs.HV
+public import HVFalse.Defs.Potential
+public import HVFalse.Defs.Extra
+public import HVFalse.Proofs.Bridges
+public import HVFalse.Proofs.SaddleSigns
+public import HVFalse.Proofs.Contact
+public import HVFalse.Proofs.Forcing
+public import HVFalse.Proofs.Coercive
+public import HVFalse.Proofs.Discs
+public import HVFalse.Proofs.Small
+public import HVFalse.Proofs.SaddleValley
+public import HVFalse.Proofs.Minorant
+public import HVFalse.Proofs.PointJag
+public import HVFalse.Proofs.FromFail
+public import HVFalse.Proofs.Threshold
+public import HVFalse.Proofs.Sector
+public import HVFalse.Proofs.SmallB
+public import HVFalse.Proofs.FailCole
+public import HVFalse.Proofs.FailLift
+public import HVFalse.Proofs.TheoremA
+public import HVFalse.Proofs.TrigCont
+public import HVFalse.Proofs.ThmBIf
+public import HVFalse.Proofs.ThresholdB
+public import HVFalse.Proofs.Relax
+public import HVFalse.Proofs.Bracket
+public import HVFalse.Proofs.SaddleTaylor
+public import HVFalse.Proofs.CellMono
+public import HVFalse.Proofs.Numeric2
+public import HVFalse.Defs.HVLp
+public import HVFalse.Proofs.DensityLp
+public import HVFalse.Proofs.Arcs
+public import HVFalse.Proofs.LamIf
+public import HVFalse.Proofs.Lift
+public import HVFalse.Proofs.ColeHom
+public import HVFalse.Proofs.IntervalH
+public import HVFalse.Proofs.Truec
+public import HVFalse.Proofs.LocGlob
+public import HVFalse.Proofs.BoxReductions
+public import HVFalse.Proofs.NewRows11
+public import HVFalse.Proofs.NewRows11b
+public import HVFalse.Proofs.NewRows12
+public import HVFalse.Proofs.NewRows11c
+public import HVFalse.Proofs.UMean
+public import HVFalse.Proofs.NewRows12b
+public import HVFalse.Proofs.RemarkH
+public import HVFalse.Paper.ComputerChecked
+public import HVFalse.Proofs.FinalRows
+public import HVFalse.Proofs.Prop8Steps
+public import HVFalse.Proofs.Prop8StepE
+public import HVFalse.Proofs.RemarkDelta
+public import HVFalse.Proofs.R2
+public import HVFalse.Proofs.R2Mine
+public import HVFalse.Proofs.R2b
+public import HVFalse.Proofs.R2c
+public import HVFalse.Proofs.R2d
+public import HVFalse.Proofs.R2e
+public import HVFalse.Defs.Explicit
+public import HVFalse.Defs.Cells
+public import HVFalse.Proofs.HandStep
+public import HVFalse.Proofs.R572
+public import HVFalse.Proofs.R572Iff
+
+public section
 
 open Real Set
 
@@ -92,9 +96,13 @@ private theorem hvConst_pos {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) : 0 < hvCons
   · rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
     nlinarith
 
-private theorem lp_iff {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) :
+private theorem lp_iff (hRiesz : Cited.HV2000Riesz) {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) :
     HVIneqLp p s (hvConst p s) ↔ HVIneq p s (hvConst p s) :=
-  (P18.DensityLp.hvIneq_iff_lp hp1 hp2 hs (hvConst_pos hp1 hp2)).symm
+  (P18.DensityLp.hvIneq_iff_lp hRiesz hp1 hp2 hs (hvConst_pos hp1 hp2)).symm
+
+private theorem not_lp_of_not_trig {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s)
+    (h : ¬ HVIneq p s (hvConst p s)) : ¬ HVIneqLp p s (hvConst p s) :=
+  fun hLp => h (P18.DensityLp.hvIneq_of_lp hp1 hs (hvConst_pos hp1 hp2) hLp)
 
 /-! ## Sec. 2 (set-up) and Lemma 1 (l.175-229) -/
 
@@ -105,23 +113,23 @@ private theorem C01_discs_equiv_trig {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs
 
 /-- C01, l.177-184 (eq:discs): (HV) at `(p,s)` with the conjectured constant ⇔ `∫_T G∘h ≥ 0` for every polynomial disc
 `h = (z, w)`, `w(0) = 0` (on trigonometric polynomials the correspondence `f = z + w̄` is exact). -/
-theorem C01_discs_equiv {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) :
+theorem C01_discs_equiv (hRiesz : Cited.HV2000Riesz) {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) :
     HVIneqLp p s (hvConst p s) ↔ DiscIneq p s :=
-  by rw [lp_iff hp1 hp2 hs]; exact C01_discs_equiv_trig hp1 hp2 hs
+  by rw [lp_iff hRiesz hp1 hp2 hs]; exact C01_discs_equiv_trig hp1 hp2 hs
 
 /-- C01b, Sec. 2 (l.181, "by density and M. Riesz's theorem"; Lean uses the cited [HV2000] bound, l.58, which implies
 M. Riesz's theorem for `1 < p ≤ 2`): (HV) on all trigonometric polynomials ⇔ (HV) on all of `L^p(T)`, for any constant
 `C > 0`; so every failure of (HV) is witnessed by a trigonometric polynomial. -/
-theorem C01b_density {p s C : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hC : 0 < C) :
+theorem C01b_density (hRiesz : Cited.HV2000Riesz) {p s C : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hC : 0 < C) :
     HVIneq p s C ↔ HVIneqLp p s C :=
-  P18.DensityLp.hvIneq_iff_lp hp1 hp2 hs hC
+  P18.DensityLp.hvIneq_iff_lp hRiesz hp1 hp2 hs hC
 
 /-- C01c, Sec. 1 (l.56-61) and Sec. 2 (l.181, M. Riesz's theorem; here through the cited [HV2000] bound, l.58): for `f ∈ L^p(T)`, `1 < p ≤ 2`, the functions `P₊f`,
 `P₋f` of (eq:HV) exist in `L^p(T)` (named by their Fourier coefficients, as in `HVIneqLp`). -/
-theorem C01c_riesz_exists {p : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) (f : LpT p) :
+theorem C01c_riesz_exists (hRiesz : Cited.HV2000Riesz) {p : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) (f : LpT p) :
     ∃ g h : LpT p, (∀ n : ℤ, fourierCoeff (⇑g) n = if 0 ≤ n then fourierCoeff (⇑f) n else 0) ∧
       (∀ n : ℤ, fourierCoeff (⇑h) n = if n < 0 then fourierCoeff (⇑f) n else 0) :=
-  P18.DensityLp.riesz_exists hp1 hp2 f
+  P18.DensityLp.riesz_exists hRiesz hp1 hp2 f
 
 /-- C01d, Sec. 1 (l.56-57, implicit in "P₊f = Σ_{n ≥ 0} f̂(n) e^{inθ}"): a function in `L^p(T)`, `p ≥ 1`, is determined by its Fourier
 coefficients, so the `g`, `h` of `HVIneqLp` are exactly `P₊f`, `P₋f`. -/
@@ -167,15 +175,15 @@ theorem C04a_gam_antitone_s {p r s : ℝ} (hp : 0 < p) (hr : 0 < r) (hrs : r ≤
   gam_antitone_s p r s y t hp hr hrs
 
 /-- C04b, l.204-205: (eq:two) holds exactly for `s ∈ (0, s₀(p)]`, for some `s₀(p) > 0`. -/
-theorem C04b_twoVar_threshold {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
+theorem C04b_twoVar_threshold (hMel : Cited.MelEq37) (hJag : Cited.JagEq2) {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
     ∃ s0 : ℝ, 0 < s0 ∧ ∀ s : ℝ, 0 < s → (TwoVar p s ↔ s ≤ s0) :=
-  P18.twoVar_threshold hp1 hp2
+  P18.twoVar_threshold hMel hJag hp1 hp2
 
 /-- C04d, l.205-211: `s₀(p) ≤ sec²ϑ` always (via `Γ(y,π/p) - e(π/p) = (p/8)(sec²ϑ - s)y² + O(y⁴)`), `s₀(p) ≥ p/(p-1)`
 for `4/3 < p < 2` [Jag2026], and `s₀(p) = sec²ϑ` for `1 < p ≤ 4/3` [Mel2023, (37)]. -/
-theorem C04d_threshold_bounds {p s0 : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs0 : ∀ s : ℝ, 0 < s → (TwoVar p s ↔ s ≤ s0)) :
+theorem C04d_threshold_bounds (hMel : Cited.MelEq37) (hJag : Cited.JagEq2) {p s0 : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs0 : ∀ s : ℝ, 0 < s → (TwoVar p s ↔ s ≤ s0)) :
     s0 ≤ Ssec p ∧ (4 / 3 < p → p / (p - 1) ≤ s0) ∧ (p ≤ 4 / 3 → s0 = Ssec p) :=
-  P18.threshold_bounds hp1 hp2 hs0
+  P18.threshold_bounds hMel hJag hp1 hp2 hs0
 
 /-- C04c, l.207: `qπ/p = π/2`, so `e(±π/p) = 0`. -/
 theorem C04c_ee_contact_zero {p : ℝ} (hp : 0 < p) : ee p (π / p) = 0 ∧ ee p (-(π / p)) = 0 :=
@@ -273,22 +281,22 @@ theorem C08_lift {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s)
 /-! ## Secs. 4-5 — From a pointwise failure to a counterexample; the conjecture fails near s = sec² (l.287-517) -/
 
 -- Trigonometric-polynomial form of C09_prop_fail (used by the proofs; the paper's L^p row follows).
-private theorem C09_prop_fail_trig {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p)
+private theorem C09_prop_fail_trig (hCole : Cited.HKVThm21) {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p)
     (hpt : ∃ y t : ℝ, t ∈ Icc (-π) π ∧ Gam p s y t < ee p t) : ¬ HVIneq p s (hvConst p s) :=
-  P18.ColeHom.prop_fail' hp1 hp2 hs hsS hpt
+  P18.ColeHom.prop_fail' hCole hp1 hp2 hs hsS hpt
 
 /-- C09, Prop. 4 (l.289-292): for `s ≤ sec²ϑ`, one failure point `Γ(y*,t*) < e(t*)` ANYWHERE (`t* ∈ [-π, π]`; `Γ` and the
 periodic `e` are `2π`-periodic) makes (HV) fail with the conjectured constant. -/
-theorem C09_prop_fail {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p)
+theorem C09_prop_fail (hCole : Cited.HKVThm21) {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p)
     (hpt : ∃ y t : ℝ, t ∈ Icc (-π) π ∧ Gam p s y t < ee p t) : ¬ HVIneqLp p s (hvConst p s) :=
-  by rw [lp_iff hp1 hp2 hs]; exact C09_prop_fail_trig hp1 hp2 hs hsS hpt
+  not_lp_of_not_trig hp1 hp2 hs (C09_prop_fail_trig hCole hp1 hp2 hs hsS hpt)
 
 /-- Glue (not a paper claim): Prop. 4 (failure point anywhere in `[-π, π]`) implies the interior form
 (`t ∈ int I`) used by HVFalse/Proofs/FromFail.lean, since `π/p ≤ π`. -/
-private theorem propFail_old : P18.PropFailStmt := fun {p s} hp1 hp2 hs hsS hpt => by
+private theorem propFail_old (hCole : Cited.HKVThm21) : P18.PropFailStmt := fun {p s} hp1 hp2 hs hsS hpt => by
   obtain ⟨y, t, ⟨h1, h2⟩, hlt⟩ := hpt
   have hle : π / p ≤ π := div_le_self Real.pi_pos.le (by linarith)
-  exact C09_prop_fail_trig hp1 hp2 hs hsS ⟨y, t, ⟨by linarith, by linarith⟩, hlt⟩
+  exact C09_prop_fail_trig hCole hp1 hp2 hs hsS ⟨y, t, ⟨by linarith, by linarith⟩, hlt⟩
 
 /-- C10a1, Prop. 5 saddle proof (l.381): `2K(S-2) - 3(2-p)²S = -H` with `S = u + 1`. -/
 theorem C10a1_saddle_identity (p u : ℝ) : 2 * K p u * ((u + 1) - 2) - 3 * (2 - p) ^ 2 * (u + 1) = -H p u :=
@@ -384,17 +392,17 @@ theorem C24_three_halves_values :
   P18.three_halves_values
 
 -- Trigonometric-polynomial form of C11_theoremA (used by the proofs; the paper's L^p row follows).
-private theorem C11_theoremA_trig {p : ℝ} (hp1 : 4 / 3 < p) (hp2 : p < 2) :
+private theorem C11_theoremA_trig (hCole : Cited.HKVThm21) {p : ℝ} (hp1 : 4 / 3 < p) (hp2 : p < 2) :
     ∃ s1 : ℝ, 0 < s1 ∧ s1 < Ssec p ∧ ∀ s ∈ Icc s1 (Ssec p), ¬ HVIneq p s (hvConst p s) :=
-  P18.theoremA hp1 hp2
+  P18.theoremA hCole hp1 hp2
 
 /-- C11, Theorem A (l.95-98): for every `p ∈ (4/3, 2)` there is `s₁(p) < sec²(π/2p)` such that (HV) fails with the
 conjectured constant for every `s ∈ [s₁(p), sec²(π/2p)]`. (`s₁ > 0`: the conjectured range is `0 < s`.) -/
-theorem C11_theoremA {p : ℝ} (hp1 : 4 / 3 < p) (hp2 : p < 2) :
+theorem C11_theoremA (hCole : Cited.HKVThm21) {p : ℝ} (hp1 : 4 / 3 < p) (hp2 : p < 2) :
     ∃ s1 : ℝ, 0 < s1 ∧ s1 < Ssec p ∧ ∀ s ∈ Icc s1 (Ssec p), ¬ HVIneqLp p s (hvConst p s) :=
   by
-  obtain ⟨s1, h0, h1, h⟩ := C11_theoremA_trig hp1 hp2
-  exact ⟨s1, h0, h1, fun s hs => by rw [lp_iff (by linarith) hp2 (by linarith [hs.1])]; exact h s hs⟩
+  obtain ⟨s1, h0, h1, h⟩ := C11_theoremA_trig hCole hp1 hp2
+  exact ⟨s1, h0, h1, fun s hs => not_lp_of_not_trig (by linarith) hp2 (by linarith [hs.1]) (h s hs)⟩
 
 /-- C12a, Prop. 7 (l.415-419): the closed form of `Γ - e` at `p = 3/2, s = 3.98, y = log(9/5), t = π/2`. -/
 theorem C12a_point_closed_form :
@@ -418,12 +426,12 @@ theorem C12d_point_location : π / 2 ∈ Ioo (-(π / (3 / 2))) (π / (3 / 2)) �
   P18.point_location
 
 -- Trigonometric-polynomial form of C14_cor_false (used by the proofs; the paper's L^p row follows).
-private theorem C14_cor_false_trig : ∀ s ∈ Icc (398 / 100 : ℝ) 4, ¬ HVIneq (3 / 2) s (hvConst (3 / 2) s) :=
-  P18.cor_false_of_fail propFail_old
+private theorem C14_cor_false_trig (hCole : Cited.HKVThm21) : ∀ s ∈ Icc (398 / 100 : ℝ) 4, ¬ HVIneq (3 / 2) s (hvConst (3 / 2) s) :=
+  P18.cor_false_of_fail (propFail_old hCole)
 
 /-- C14, Corollary 9 (l.509-511): for `p = 3/2` the conjectured inequality fails for every `s ∈ [3.98, 4]`. -/
-theorem C14_cor_false : ∀ s ∈ Icc (398 / 100 : ℝ) 4, ¬ HVIneqLp (3 / 2) s (hvConst (3 / 2) s) :=
-  fun s hs => by rw [lp_iff (by norm_num) (by norm_num) (by linarith [hs.1])]; exact C14_cor_false_trig s hs
+theorem C14_cor_false (hCole : Cited.HKVThm21) : ∀ s ∈ Icc (398 / 100 : ℝ) 4, ¬ HVIneqLp (3 / 2) s (hvConst (3 / 2) s) :=
+  fun s hs => not_lp_of_not_trig (by norm_num) (by norm_num) (by linarith [hs.1]) (C14_cor_false_trig hCole s hs)
 
 /-- C15a, l.410-411: Jaguzović's point `(y,t) = (log 2, π/2)` gives `Γ - e = -1.3102·10⁻³` at `(p,s) = (3/2, 4)`
 (four significant digits: within `5·10⁻⁸`). -/
@@ -431,33 +439,33 @@ theorem C15a_jaguzovic_point : |Gam (3 / 2) 4 (log 2) (π / 2) - ee (3 / 2) (π 
   P18.jaguzovic_point
 
 -- Trigonometric-polynomial form of C15b_fails_at_cutoff (used by the proofs; the paper's L^p row follows).
-private theorem C15b_fails_at_cutoff_trig : ¬ HVIneq (3 / 2) 4 (hvConst (3 / 2) 4) :=
-  P18.fails_at_cutoff_of_fail propFail_old
+private theorem C15b_fails_at_cutoff_trig (hCole : Cited.HKVThm21) : ¬ HVIneq (3 / 2) 4 (hvConst (3 / 2) 4) :=
+  P18.fails_at_cutoff_of_fail (propFail_old hCole)
 
 /-- C15b, l.410-412 (and Cor. 9, l.510): so (HV) fails at the end point `s = sec²(π/3) = 4`. -/
-theorem C15b_fails_at_cutoff : ¬ HVIneqLp (3 / 2) 4 (hvConst (3 / 2) 4) :=
-  by rw [lp_iff (by norm_num) (by norm_num) (by norm_num)]; exact C15b_fails_at_cutoff_trig
+theorem C15b_fails_at_cutoff (hCole : Cited.HKVThm21) : ¬ HVIneqLp (3 / 2) 4 (hvConst (3 / 2) 4) :=
+  not_lp_of_not_trig (by norm_num) (by norm_num) (by norm_num) (C15b_fails_at_cutoff_trig hCole)
 
 /-! ## Jaguzović's point (Sec. 5, l.410-414); the minorant `E` and Theorem B (l.102-105, l.123-130, l.186-192,
 l.323-328); the threshold s₀(p) -/
 
 -- Trigonometric-polynomial form of C15c_jaguzovic_range (used by the proofs; the paper's L^p row follows).
-private theorem C15c_jaguzovic_range_trig :
+private theorem C15c_jaguzovic_range_trig (hCole : Cited.HKVThm21) :
     (∀ s : ℝ, 39777 / 10000 < s → s ≤ 4 → Gam (3 / 2) s (log 2) (π / 2) < ee (3 / 2) (π / 2)) ∧
       |Gam (3 / 2) (398 / 100) (log 2) (π / 2) - ee (3 / 2) (π / 2) - (-1398 / 10 ^ 7)| ≤ 5 / 10 ^ 8 ∧
       ∀ s ∈ Icc (3978 / 1000 : ℝ) 4, ¬ HVIneq (3 / 2) s (hvConst (3 / 2) s) :=
-  P18.jaguzovic_range_of_fail (fun {p s} hp1 hp2 hs hsS hpt => C09_prop_fail_trig hp1 hp2 hs hsS hpt)
+  P18.jaguzovic_range_of_fail (fun {p s} hp1 hp2 hs hsS hpt => C09_prop_fail_trig hCole hp1 hp2 hs hsS hpt)
 
 /-- C15c, l.411-413: at Jaguzović's point, `Γ - e < 0` for every `s > 3.9777` (up to `s = 4`), and `-1.398·10⁻⁴` at
 `s = 3.98` (4 digits); "so by Proposition 4 it gives counterexamples strictly inside the conjectured range": (HV) fails
 for every `s ∈ [3.978, 4]`. -/
-theorem C15c_jaguzovic_range :
+theorem C15c_jaguzovic_range (hCole : Cited.HKVThm21) :
     (∀ s : ℝ, 39777 / 10000 < s → s ≤ 4 → Gam (3 / 2) s (log 2) (π / 2) < ee (3 / 2) (π / 2)) ∧
       |Gam (3 / 2) (398 / 100) (log 2) (π / 2) - ee (3 / 2) (π / 2) - (-1398 / 10 ^ 7)| ≤ 5 / 10 ^ 8 ∧
       ∀ s ∈ Icc (3978 / 1000 : ℝ) 4, ¬ HVIneqLp (3 / 2) s (hvConst (3 / 2) s) :=
   by
-  obtain ⟨h1, h2, h3⟩ := C15c_jaguzovic_range_trig
-  exact ⟨h1, h2, fun s hs => by rw [lp_iff (by norm_num) (by norm_num) (by linarith [hs.1])]; exact h3 s hs⟩
+  obtain ⟨h1, h2, h3⟩ := C15c_jaguzovic_range_trig hCole
+  exact ⟨h1, h2, fun s hs => not_lp_of_not_trig (by norm_num) (by norm_num) (by linarith [hs.1]) (h3 s hs)⟩
 
 /-- C16a, l.124 and l.187-192: `E = |zw|^q e(arg zw)` is plurisubharmonic. -/
 theorem C16a_E_psh {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
@@ -480,98 +488,103 @@ private theorem C16_theoremB_if_trig {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs
   P18.LocGlob.theoremB_if hp1 hp2 hs h2
 
 /-- C16, Theorem B "if" (l.102-105; proof l.324-326): (eq:two) ⇒ (HV) with the conjectured constant. -/
-theorem C16_theoremB_if {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) (h2 : TwoVar p s) :
+theorem C16_theoremB_if (hRiesz : Cited.HV2000Riesz) {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) (h2 : TwoVar p s) :
     HVIneqLp p s (hvConst p s) :=
-  by rw [lp_iff hp1 hp2 hs]; exact C16_theoremB_if_trig hp1 hp2 hs hsS h2
+  by rw [lp_iff hRiesz hp1 hp2 hs]; exact C16_theoremB_if_trig hp1 hp2 hs hsS h2
 
 -- Trigonometric-polynomial form of C17_theoremB_onlyif (used by the proofs; the paper's L^p row follows).
-private theorem C17_theoremB_onlyif_trig {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p)
+private theorem C17_theoremB_onlyif_trig (hCole : Cited.HKVThm21) {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p)
     (hHV : HVIneq p s (hvConst p s)) : TwoVar p s := by
   by_contra h
   simp only [TwoVar, not_forall, not_le, exists_prop] at h
   obtain ⟨y, t, ht, hlt⟩ := h
-  exact C09_prop_fail_trig hp1 hp2 hs hsS ⟨y, t, ht, hlt⟩ hHV
+  exact C09_prop_fail_trig hCole hp1 hp2 hs hsS ⟨y, t, ht, hlt⟩ hHV
 
 /-- C17, Theorem B "only if" (l.102-105; proof l.326-327): (HV) with the conjectured constant ⇒ (eq:two) (by Prop. 4). -/
-theorem C17_theoremB_onlyif {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p)
+theorem C17_theoremB_onlyif (hCole : Cited.HKVThm21) {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p)
     (hHV : HVIneqLp p s (hvConst p s)) : TwoVar p s :=
-  C17_theoremB_onlyif_trig hp1 hp2 hs hsS ((lp_iff hp1 hp2 hs).mp hHV)
+  C17_theoremB_onlyif_trig hCole hp1 hp2 hs hsS (P18.DensityLp.hvIneq_of_lp hp1 hs (hvConst_pos hp1 hp2) hHV)
 
 -- Trigonometric-polynomial form of C17c_HV_iff_threshold (used by the proofs; the paper's L^p row follows).
-private theorem C17c_HV_iff_threshold_trig {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
+private theorem C17c_HV_iff_threshold_trig (hCole : Cited.HKVThm21) (hMel : Cited.MelEq37) (hJag : Cited.JagEq2)
+    {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
     ∃ s0 : ℝ, 0 < s0 ∧ ∀ s : ℝ, 0 < s → s ≤ Ssec p → (HVIneq p s (hvConst p s) ↔ s ≤ s0) :=
-  P18.ThresholdB.hv_iff_threshold hp1 hp2
+  P18.ThresholdB.hv_iff_threshold hCole hMel hJag hp1 hp2
 
 /-- C17c, Theorem B (l.103-104): "that is, if and only if `s ≤ s₀(p)`, the largest `s` for which (eq:two) holds". -/
-theorem C17c_HV_iff_threshold {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
+theorem C17c_HV_iff_threshold (hCole : Cited.HKVThm21) (hRiesz : Cited.HV2000Riesz) (hMel : Cited.MelEq37) (hJag : Cited.JagEq2)
+    {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
     ∃ s0 : ℝ, 0 < s0 ∧ ∀ s : ℝ, 0 < s → s ≤ Ssec p → (HVIneqLp p s (hvConst p s) ↔ s ≤ s0) :=
   by
-  obtain ⟨s0, h0, h⟩ := C17c_HV_iff_threshold_trig hp1 hp2
-  exact ⟨s0, h0, fun s hs hsS => by rw [lp_iff hp1 hp2 hs]; exact h s hs hsS⟩
+  obtain ⟨s0, h0, h⟩ := C17c_HV_iff_threshold_trig hCole hMel hJag hp1 hp2
+  exact ⟨s0, h0, fun s hs hsS => by rw [lp_iff hRiesz hp1 hp2 hs]; exact h s hs hsS⟩
 
 /-- C17d, Sec. 2 (l.205-207: (eq:two) holds at `s = sec²ϑ` for `1 < p ≤ 4/3` [Mel], and `s₀(p) ≤ sec²ϑ`) with Remark 6
 (l.401-402: (eq:two) fails at `s = sec²ϑ` for `p > 4/3`): `s₀(p) = sec²(π/2p)` iff `p ≤ 4/3`. -/
-theorem C17d_s0_eq_sec_iff {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) {s0 : ℝ} (hs0 : ∀ s : ℝ, 0 < s → (TwoVar p s ↔ s ≤ s0)) :
+theorem C17d_s0_eq_sec_iff (hMel : Cited.MelEq37) {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) {s0 : ℝ} (hs0 : ∀ s : ℝ, 0 < s → (TwoVar p s ↔ s ≤ s0)) :
     s0 = Ssec p ↔ p ≤ 4 / 3 :=
-  P18.ThresholdB.s0_eq_sec_iff hp1 hp2 hs0
+  P18.ThresholdB.s0_eq_sec_iff hMel hp1 hp2 hs0
 
 -- Trigonometric-polynomial form of C25_range_correct_iff (used by the proofs; the paper's L^p row follows).
-private theorem C25_range_correct_iff_trig {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
+private theorem C25_range_correct_iff_trig (hCole : Cited.HKVThm21) (hMel : Cited.MelEq37) {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
     (∀ s : ℝ, 0 < s → s < Ssec p → HVIneq p s (hvConst p s)) ↔ p ≤ 4 / 3 :=
-  P18.ThresholdB.range_correct_iff hp1 hp2
+  P18.ThresholdB.range_correct_iff hCole hMel hp1 hp2
 
 /-- C25, Abstract (l.40-41) and Introduction (l.53-54, l.99-101): the conjectured range is correct exactly for `p ≤ 4/3`
 (the case `p ≤ 4/3` is Melentijević's theorem, a cited result). -/
-theorem C25_range_correct_iff {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
+theorem C25_range_correct_iff (hCole : Cited.HKVThm21) (hRiesz : Cited.HV2000Riesz) (hMel : Cited.MelEq37)
+    {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
     (∀ s : ℝ, 0 < s → s < Ssec p → HVIneqLp p s (hvConst p s)) ↔ p ≤ 4 / 3 :=
   by
   constructor
   · intro h
-    exact (C25_range_correct_iff_trig hp1 hp2).mp fun s hs hsS => (lp_iff hp1 hp2 hs).mp (h s hs hsS)
+    exact (C25_range_correct_iff_trig hCole hMel hp1 hp2).mp fun s hs hsS => (lp_iff hRiesz hp1 hp2 hs).mp (h s hs hsS)
   · intro h s hs hsS
-    rw [lp_iff hp1 hp2 hs]
-    exact (C25_range_correct_iff_trig hp1 hp2).mpr h s hs hsS
+    rw [lp_iff hRiesz hp1 hp2 hs]
+    exact (C25_range_correct_iff_trig hCole hMel hp1 hp2).mpr h s hs hsS
 
 /-- C17f, Abstract (l.43-45: "the conjectured constant is the best one if and only if `s ≤ s₀(p)`, the largest `s` for
 which the pointwise inequality holds"; with C04b, iff (eq:two) holds) and Thm B: for `0 < s ≤ sec²(π/2p)`, `C_HV` is the LEAST constant in (HV) iff (eq:two) holds. "If": Thm B (C16) and the cited
 lower bound [MM2022] (`mm2022_lower_bound_one`, the cited bound at t = 1); "only if": C17. -/
-theorem C17f_best_iff {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) :
+theorem C17f_best_iff (hCole : Cited.HKVThm21) (hRiesz : Cited.HV2000Riesz) (hMM : Cited.MM2022LowerBound)
+    {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) :
     IsLeast {C : ℝ | 0 < C ∧ HVIneqLp p s C} (hvConst p s) ↔ TwoVar p s := by
   constructor
   · intro h
-    exact C17_theoremB_onlyif hp1 hp2 hs hsS h.1.2
+    exact C17_theoremB_onlyif hCole hp1 hp2 hs hsS h.1.2
   · intro h2
-    exact ⟨⟨hvConst_pos hp1 hp2, C16_theoremB_if hp1 hp2 hs hsS h2⟩,
-      fun C hC => P18.R572.mm2022_lower_bound_one p s hp1 hp2 hs C hC.1 hC.2⟩
+    exact ⟨⟨hvConst_pos hp1 hp2, C16_theoremB_if hRiesz hp1 hp2 hs hsS h2⟩,
+      fun C hC => P18.R572.mm2022_lower_bound_one hMM p s hp1 hp2 hs C hC.1 hC.2⟩
 
 /-- C25b, Abstract (l.41: "the conjecture holds on its whole range exactly when `p ≤ 4/3`"), in the conjecture's own
 words: `C_HV` is the least constant in (HV) for every `s ∈ (0, sec²(π/2p))` iff `p ≤ 4/3` (C25 + [MM2022]). -/
-theorem C25b_best_range_iff {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
+theorem C25b_best_range_iff (hCole : Cited.HKVThm21) (hRiesz : Cited.HV2000Riesz) (hMel : Cited.MelEq37)
+    (hMM : Cited.MM2022LowerBound) {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
     (∀ s : ℝ, 0 < s → s < Ssec p → IsLeast {C : ℝ | 0 < C ∧ HVIneqLp p s C} (hvConst p s)) ↔ p ≤ 4 / 3 := by
   constructor
   · intro h
-    exact (C25_range_correct_iff hp1 hp2).mp fun s hs hsS => (h s hs hsS).1.2
+    exact (C25_range_correct_iff hCole hRiesz hMel hp1 hp2).mp fun s hs hsS => (h s hs hsS).1.2
   · intro hp s hs hsS
-    exact ⟨⟨hvConst_pos hp1 hp2, (C25_range_correct_iff hp1 hp2).mpr hp s hs hsS⟩,
-      fun C hC => P18.R572.mm2022_lower_bound_one p s hp1 hp2 hs C hC.1 hC.2⟩
+    exact ⟨⟨hvConst_pos hp1 hp2, (C25_range_correct_iff hCole hRiesz hMel hp1 hp2).mpr hp s hs hsS⟩,
+      fun C hC => P18.R572.mm2022_lower_bound_one hMM p s hp1 hp2 hs C hC.1 hC.2⟩
 
 /-! ## Sec. 6 — A failure point is enough (l.523-536) -/
 
 -- Trigonometric-polynomial form of C18_upper_by_point (used by the proofs; the paper's L^p row follows).
-private theorem C18_upper_by_point_trig {p sp : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hsp : 0 < sp) (hspS : sp ≤ Ssec p)
+private theorem C18_upper_by_point_trig (hCole : Cited.HKVThm21) {p sp : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hsp : 0 < sp) (hspS : sp ≤ Ssec p)
     (hpt : ∃ y t : ℝ, t ∈ Icc (-π) π ∧ Gam p sp y t < ee p t) :
     ∀ s ∈ Icc sp (Ssec p), ¬ HVIneq p s (hvConst p s) := by
   intro s hs
   obtain ⟨y, t, ht, hlt⟩ := hpt
-  exact C09_prop_fail_trig hp1 hp2 (by linarith [hs.1]) hs.2
+  exact C09_prop_fail_trig hCole hp1 hp2 (by linarith [hs.1]) hs.2
     ⟨y, t, ht, lt_of_le_of_lt (gam_antitone_s p sp s y t (by linarith) hsp hs.1) hlt⟩
 
 /-- C18, l.523-525: an upper bound needs one point: a failure point at `s₊ ≤ sec²ϑ` gives failure of (HV)
 for every `s ∈ [s₊, sec²ϑ]` (Prop. fail + monotonicity in `s`). -/
-theorem C18_upper_by_point {p sp : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hsp : 0 < sp) (hspS : sp ≤ Ssec p)
+theorem C18_upper_by_point (hCole : Cited.HKVThm21) {p sp : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hsp : 0 < sp) (hspS : sp ≤ Ssec p)
     (hpt : ∃ y t : ℝ, t ∈ Icc (-π) π ∧ Gam p sp y t < ee p t) :
     ∀ s ∈ Icc sp (Ssec p), ¬ HVIneqLp p s (hvConst p s) :=
-  fun s hs => by rw [lp_iff hp1 hp2 (by linarith [hs.1])]; exact C18_upper_by_point_trig hp1 hp2 hsp hspS hpt s hs
+  fun s hs => not_lp_of_not_trig hp1 hp2 (by linarith [hs.1]) (C18_upper_by_point_trig hCole hp1 hp2 hsp hspS hpt s hs)
 
 /-- C27, l.527-528: lower bounds need `Ψ ≥ 0` on the whole cylinder; by evenness `y ≥ 0`, `t ∈ [0, π]` suffice. -/
 theorem C27_psi_abs (p s y t : ℝ) : Gam p s y t - ee p t = Gam p s |y| |t| - ee p |t| :=
@@ -580,11 +593,11 @@ theorem C27_psi_abs (p s y t : ℝ) : Gam p s y t - ee p t = Gam p s |y| |t| - e
 /-! ## Sec. 7 — The best constant, Prop. 14 (l.616-677) -/
 
 /-- C22a, Prop. 14 (l.620-634): for `λ ≥ 1` and `s ≤ sec²ϑ`, (HV) holds with `λ^{1/p} C_{s,p}` iff a q-subtrigonometric `φ ≤ m_λ` exists. -/
-theorem C22a_truec_iff {p s lam : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) (hlam : 1 ≤ lam) :
+theorem C22a_truec_iff (hCole : Cited.HKVThm21) (hRiesz : Cited.HV2000Riesz) {p s lam : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) (hlam : 1 ≤ lam) :
     HVIneqLp p s (lam ^ (1 / p) * hvConst p s) ↔ LamFeasible p s lam :=
-  (P18.DensityLp.hvIneq_iff_lp hp1 hp2 hs
+  (P18.DensityLp.hvIneq_iff_lp hRiesz hp1 hp2 hs
       (mul_pos (Real.rpow_pos_of_pos (by linarith) _) (hvConst_pos hp1 hp2))).symm.trans
-    (P18.ColeHom.truec_iff' hp1 hp2 hs hsS hlam)
+    (P18.ColeHom.truec_iff' hCole hp1 hp2 hs hsS hlam)
 
 /-- C22b, Prop. 14 proof (l.629-630): "As `m_λ` increases with `λ`, the `λ ≥ 1` for which such a `φ` exists form an
 interval, unbounded above" (an up-set). -/
@@ -595,11 +608,12 @@ theorem C22b_feasible_upset {p s lam lam' : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs
 /-- C22c, Prop. 14 (l.620-623): the best constant is `C* = λ*^{1/p} C_{s,p}`, with `λ* ≥ 1` the infimum of the
 `λ ≥ 1` for which a q-subtrigonometric `φ ≤ m_λ` exists. The proof uses two results of other papers: "`C* < ∞` by
 M. Riesz's theorem" (l.631; Lean: from the cited [HV2000] bound, which implies it, Truec.hv_finite) and "`C* ≥ C^HV`
-[MM, Sec. 2]" (l.633; the cited axiom mm2022_lower_bound, MM's bound at t = 1). (Best constant = greatest lower bound of the valid constants `C > 0` on all of `L^p`.) -/
-theorem C22c_truec_formula {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) :
+[MM, Sec. 2]" (l.633; the cited hypothesis MM2022LowerBound at t = 1). (Best constant = greatest lower bound of the valid constants `C > 0` on all of `L^p`.) -/
+theorem C22c_truec_formula (hCole : Cited.HKVThm21) (hRiesz : Cited.HV2000Riesz) (hMM : Cited.MM2022LowerBound)
+    {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) :
     ∃ lamStar : ℝ, 1 ≤ lamStar ∧ IsGLB {lam : ℝ | 1 ≤ lam ∧ LamFeasible p s lam} lamStar ∧
       IsGLB {C : ℝ | 0 < C ∧ HVIneqLp p s C} (lamStar ^ (1 / p) * hvConst p s) :=
-  P18.Truec.truec_formula' hp1 hp2 hs hsS
+  P18.Truec.truec_formula' hCole hRiesz hMM hp1 hp2 hs hsS
 
 /-- C23b, Sec. 7 (l.641-643): a q-subtrigonometric function satisfies the discrete inequality at every step `h`, `2qh < π`
 (so the discrete values do not decrease along nested grids). The paper's q is p/2 ∈ (1/2, 1), as in C06a. The paper
@@ -657,14 +671,14 @@ theorem C13g_explicit_e1 :
 /-! ## Props 10, 11, 13 — brackets, cells, the false width (l.545-609) -/
 
 -- Trigonometric-polynomial form of C19a_bracket_fails (used by the proofs; the paper's L^p row follows).
-private theorem C19a_bracket_fails_trig :
+private theorem C19a_bracket_fails_trig (hCole : Cited.HKVThm21) :
     ∀ r ∈ ([(7 / 5, 52989 / 10000), (3 / 2, 39575 / 10000), (8 / 5, 31802 / 10000), (17 / 10, 26925 / 10000),
             (9 / 5, 23767 / 10000), (19 / 10, 21591 / 10000)] : List (ℝ × ℝ)),
       ∀ s ∈ Icc r.2 (Ssec r.1), ¬ HVIneq r.1 s (hvConst r.1 s) :=
-  P18.bracket_fails
+  P18.bracket_fails hCole
 
 /-- C19a, Prop. 10 (l.545-548 and table l.556-561, the `s₊` side): (HV) fails for `s₊(p) ≤ s ≤ sec²(π/2p)` at the six `(p, s₊)` of the table. -/
-theorem C19a_bracket_fails :
+theorem C19a_bracket_fails (hCole : Cited.HKVThm21) :
     ∀ r ∈ ([(7 / 5, 52989 / 10000), (3 / 2, 39575 / 10000), (8 / 5, 31802 / 10000), (17 / 10, 26925 / 10000),
             (9 / 5, 23767 / 10000), (19 / 10, 21591 / 10000)] : List (ℝ × ℝ)),
       ∀ s ∈ Icc r.2 (Ssec r.1), ¬ HVIneqLp r.1 s (hvConst r.1 s) :=
@@ -674,8 +688,7 @@ theorem C19a_bracket_fails :
     have hr' := hr
     simp only [List.mem_cons, List.mem_nil_iff, or_false] at hr'
     rcases hr' with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
-  rw [lp_iff hb.1 hb.2.1 (by linarith [hs.1, hb.2.2])]
-  exact C19a_bracket_fails_trig r hr s hs
+  exact not_lp_of_not_trig hb.1 hb.2.1 (by linarith [hs.1, hb.2.2]) (C19a_bracket_fails_trig hCole r hr s hs)
 
 /-- C19c, Prop. 10 (l.566-569): at the six exact rational failure points `(y*, t*)` printed there (also in
 logs/bracket_upper_arb.log, rows `(p, s₊, y*, t*)`), `Γ - e < -1.15·10⁻⁶` at `s = s₊`,
@@ -694,7 +707,7 @@ theorem C19c_bracket_points :
 /-- C19b_reduction, Prop. 10 (the s₋ side): the box inequalities of the certificate (`C19b_boxes`, (eq:two) at the
 six `(p, s₋)`) imply the paper's claim C19b on all of `L^p` (Theorem B "if" + monotonicity in `s`). So C19b rests on the
 computer only through its box inequalities. CONDITIONAL: on `C19b_boxes` (checked by computer; NOT proved in Lean). -/
-theorem C19b_reduction : C19b_boxes → C19b_bracket_holds := by
+theorem C19b_reduction (hRiesz : Cited.HV2000Riesz) : C19b_boxes → C19b_bracket_holds := by
   intro hb
   unfold C19b_bracket_holds
   intro r hr s hs hsr
@@ -702,18 +715,18 @@ theorem C19b_reduction : C19b_boxes → C19b_bracket_holds := by
     have hr' := hr
     simp only [List.mem_cons, List.mem_nil_iff, or_false] at hr'
     rcases hr' with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
-  rw [lp_iff hp.1 hp.2 hs]
+  rw [lp_iff hRiesz hp.1 hp.2 hs]
   exact P18.LocGlob.theoremB_if hp.1 hp.2 hs (P18.twoVar_mono (by linarith [hp.1]) (hb r hr) hs hsr)
 
 /-- C20a_reduction, Prop. 11: the box inequalities of the certificate (`C20a_boxes`, (eq:two) at each cell's
 `s_cell`) imply the paper's claim C20a on all of `L^p` (Theorem B "if" + monotonicity in `s`). CONDITIONAL: on `C20a_boxes`
 (checked by computer; NOT proved in Lean). -/
-theorem C20a_reduction : C20a_boxes → C20a_cells := P18.BoxReductions.C20a_reduction
+theorem C20a_reduction (hRiesz : Cited.HV2000Riesz) : C20a_boxes → C20a_cells := P18.BoxReductions.C20a_reduction hRiesz
 
 /-- C21_reduction, Prop. 13: the box inequalities of the certificate (`C21_boxes`, a failure point at
 `sec²(π/2p) - Δ_cell` on each cell) imply the paper's claim C21 on all of `L^p` (Prop. 4 + `Γ` decreasing in `s`).
 CONDITIONAL: on `C21_boxes` (checked by computer; NOT proved in Lean). -/
-theorem C21_reduction : C21_boxes → C21_false_width := P18.BoxReductions.C21_reduction
+theorem C21_reduction (hCole : Cited.HKVThm21) : C21_boxes → C21_false_width := P18.BoxReductions.C21_reduction hCole
 
 /-- C20b, Introduction (l.111-113: "up to an explicit level above p/(p-1)") and Remark (l.591-593): every
 cell's level (minus `2·10⁻⁶`) is at least `p/(p-1)` on the whole cell (largest at the left end). -/
@@ -814,14 +827,14 @@ theorem C16d_E_zero {p : ℝ} (hp : 0 < p) (z : ℂ) : Efun p z 0 = 0 := by
 
 /-- C17e, Theorem B (l.103-104) with the `s₀` of (eq:two) (l.104 names it): for the threshold `s₀(p)` of C04b,
 (HV) holds on `L^p` for `0 < s ≤ sec²(π/2p)` exactly when `s ≤ s₀(p)` (C17c with its `s₀` tied to (eq:two)). -/
-theorem C17e_HV_iff_s0 {p s0 : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs0 : ∀ s : ℝ, 0 < s → (TwoVar p s ↔ s ≤ s0)) :
+theorem C17e_HV_iff_s0 (hCole : Cited.HKVThm21) (hRiesz : Cited.HV2000Riesz) {p s0 : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs0 : ∀ s : ℝ, 0 < s → (TwoVar p s ↔ s ≤ s0)) :
     ∀ s : ℝ, 0 < s → s ≤ Ssec p → (HVIneqLp p s (hvConst p s) ↔ s ≤ s0) := by
   intro s hs hsS
   constructor
   · intro hHV
-    exact (hs0 s hs).mp (C17_theoremB_onlyif hp1 hp2 hs hsS hHV)
+    exact (hs0 s hs).mp (C17_theoremB_onlyif hCole hp1 hp2 hs hsS hHV)
   · intro hle
-    rw [lp_iff hp1 hp2 hs]
+    rw [lp_iff hRiesz hp1 hp2 hs]
     exact P18.LocGlob.theoremB_if hp1 hp2 hs ((hs0 s hs).mpr hle)
 
 /-- C15d, Sec. 5 (l.410-411): at Jaguzović's point `(log 2, π/2)`, "`Γ - e < 0` for every `s > 3.9777`" (C15c gives
@@ -830,9 +843,9 @@ theorem C15d_jag_point_all_s :
     ∀ s : ℝ, 39777 / 10000 < s → Gam (3 / 2) s (log 2) (π / 2) < ee (3 / 2) (π / 2) := by
   intro s hs
   rcases le_or_gt s 4 with h | h
-  · exact C15c_jaguzovic_range.1 s hs h
+  · exact P18.jaguzovic_range_lt s hs h
   · exact lt_of_le_of_lt (C04a_gam_antitone_s (by norm_num) (by norm_num) h.le (log 2) (π / 2))
-      (C15c_jaguzovic_range.1 4 (by norm_num) le_rfl)
+      (P18.jaguzovic_range_lt 4 (by norm_num) le_rfl)
 
 /-- C08b, Lemma 3, the lifting lemma (l.276): "`w(0) = 0`" for the `w = ξ^k r e^{-Y/2}` of C08 (`k ≥ 1`). -/
 theorem C08b_lift_w_zero (k : ℕ) (hk : 1 ≤ k) (r : ℂ → ℂ) (Y : Polynomial ℂ) :
@@ -911,8 +924,8 @@ theorem C30d_frac_ge : ∀ i : ℕ, i < 140 → ∀ p ∈ Set.Icc (cellLeft i) (
     cellLevel i - 2 / 10 ^ 6 < sc → sc ≤ cellLevel i → 16 / 100 ≤ (sc - p / (p - 1)) / (Ssec p - p / (p - 1)) :=
   P18.NewRows11b.frac_ge
 
-/-- C04f, Remark 6 (l.401-402: "Proposition 5 proves his observation [Mel, Sec. 8] that (eq:two) fails at `s = sec²ϑ`
-for `p > 4/3`"): (eq:two) fails at `s = sec²ϑ` for every `p ∈ (4/3, 2)`, from Prop. 5 alone (the curve of C10b3), with
+/-- C04f, Remark 6 (l.401-402: Proposition 5 proves Melentijević's observation [Mel, Sec. 8] that (eq:two) fails at `s = sec²ϑ`
+for `p > 4/3`): (eq:two) fails at `s = sec²ϑ` for every `p ∈ (4/3, 2)`, from Prop. 5 alone (the curve of C10b3), with
 no cited result. -/
 theorem C04f_two_fails_at_sec {p : ℝ} (hp1 : 4 / 3 < p) (hp2 : p < 2) : ¬ TwoVar p (Ssec p) :=
   P18.R2.C04f_two_fails_at_sec hp1 hp2
@@ -1070,11 +1083,11 @@ theorem C13s_remark_delta :
 
 /-- C21d, after Prop. 13 (l.611-612): "On the first cell no `Δ_cell > 0` can exist, since it contains `p = 4/3`, where
 (eq:two) holds for every `s ≤ sec²(π/2p)` [Mel, Sec. 8]" (the first cell; same shape as C21). -/
-theorem C21d_no_width_first_cell :
+theorem C21d_no_width_first_cell (hMel : Cited.MelEq37) (hRiesz : Cited.HV2000Riesz) :
     (4 / 3 : ℝ) ∈ Set.Icc (cellLeft 0) (cellRight 0) ∧
       ∀ Δ > 0, ¬ ∀ p ∈ Set.Icc (cellLeft 0) (cellRight 0), ∀ s ∈ Set.Icc (Ssec p - Δ) (Ssec p),
         ¬ HVIneqLp p s (hvConst p s) :=
-  P18.R2.C21d_no_width_first_cell
+  P18.R2.C21d_no_width_first_cell hMel hRiesz
 
 /-- C30g, Remark after Prop. 11 (l.593-594): "At the right end of a cell the certified part of the window ... is
 about `κ`": within `4·10⁻⁴`, for every certified `s_cell`. -/
@@ -1085,17 +1098,19 @@ theorem C30g_right_end_kappa : ∀ i : ℕ, i < 140 → ∀ sc : ℝ, cellLevel 
 
 /-- C17g, Abstract and Thm B (l.43-45): C17f with the paper's own definition of "the best constant" (the greatest
 lower bound `C*` of the valid constants, as in C22c): `C* = C_HV` iff (eq:two). -/
-theorem C17g_best_glb_iff {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) :
+theorem C17g_best_glb_iff (hCole : Cited.HKVThm21) (hRiesz : Cited.HV2000Riesz) (hMM : Cited.MM2022LowerBound)
+    {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) :
     IsGLB {C : ℝ | 0 < C ∧ HVIneqLp p s C} (hvConst p s) ↔ TwoVar p s :=
-  ⟨fun h => C17_theoremB_onlyif hp1 hp2 hs hsS (P18.R2.isGLB_valid_mem h),
-   fun h => ((C17f_best_iff hp1 hp2 hs hsS).mpr h).isGLB⟩
+  ⟨fun h => C17_theoremB_onlyif hCole hp1 hp2 hs hsS (P18.R2.isGLB_valid_mem h),
+   fun h => ((C17f_best_iff hCole hRiesz hMM hp1 hp2 hs hsS).mpr h).isGLB⟩
 
 /-- C25c, Abstract (l.40-41): C25b with "best" read as the greatest lower bound of the valid constants (as in C22c):
 `C* = C_HV` for every `s ∈ (0, sec²(π/2p))` iff `p ≤ 4/3`. -/
-theorem C25c_best_range_glb_iff {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
+theorem C25c_best_range_glb_iff (hCole : Cited.HKVThm21) (hRiesz : Cited.HV2000Riesz) (hMel : Cited.MelEq37)
+    (hMM : Cited.MM2022LowerBound) {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
     (∀ s : ℝ, 0 < s → s < Ssec p → IsGLB {C : ℝ | 0 < C ∧ HVIneqLp p s C} (hvConst p s)) ↔ p ≤ 4 / 3 :=
-  ⟨fun h => (C25_range_correct_iff hp1 hp2).mp fun s hs hsS => P18.R2.isGLB_valid_mem (h s hs hsS),
-   fun h s hs hsS => ((C25b_best_range_iff hp1 hp2).mpr h s hs hsS).isGLB⟩
+  ⟨fun h => (C25_range_correct_iff hCole hRiesz hMel hp1 hp2).mp fun s hs hsS => P18.R2.isGLB_valid_mem (h s hs hsS),
+   fun h s hs hsS => ((C25b_best_range_iff hCole hRiesz hMel hMM hp1 hp2).mpr h s hs hsS).isGLB⟩
 
 /-- C04g, Sec. 2 (l.207-210): "as `qπ/p = π/2` and `1 + cos(π/p) = 2/sec²ϑ`, we have `e(π/p) = 0` and, for every
 `1 < p < 2` and `s > 0`": `Γ(y,π/p) - e(π/p) = (1 + (sec²ϑ/2)(cosh y - 1))^q - cosh(sy/2)^{p/s}`. -/
@@ -1186,10 +1201,10 @@ theorem C04j_gam_phi {p s : ℝ} (hp1 : 1 < p) (hs : 0 < s) (y t : ℝ) :
 
 /-- C04k, Sec. 2 (l.212-213): "By [MM, Sec. 2], `C* ≥ 2^{1/s} cosh(sy/2)^{1/s} (2cosh y + 2cos(π/p))^{-1/2}` for every
 `y ≥ 0`": every constant `C > 0` for which (HV) holds on `L^p` is at least this value (`R572.mmRhs`). From the cited
-bound [MM2022, Sec. 2] (axiom mm2022_lower_bound) at `t = exp(-y)`. -/
-theorem C04k_mm_bound {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) {y : ℝ} (hy : 0 ≤ y) {C : ℝ} (hC : 0 < C)
+bound [MM2022, Sec. 2] (`Cited.MM2022LowerBound`) at `t = exp(-y)`. -/
+theorem C04k_mm_bound (hMM : Cited.MM2022LowerBound) {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) {y : ℝ} (hy : 0 ≤ y) {C : ℝ} (hC : 0 < C)
     (hHV : HVIneqLp p s C) : P18.R572.mmRhs p s y ≤ C :=
-  P18.R572.mm_bound_y hp1 hp2 hs hy hC hHV
+  P18.R572.mm_bound_y hMM hp1 hp2 hs hy hC hHV
 
 /-- C04l, Sec. 2 (l.213-214): "The right-hand side equals `C^HV` at `y = 0` and, as one sees by raising both sides to the
 power `p`, exceeds it exactly when `Γ(y,π/p) < 0`" (for every real `y`). -/
@@ -1200,14 +1215,14 @@ theorem C04l_mm_rhs {p s : ℝ} (hp1 : 1 < p) :
 /-- C04m, Sec. 2 (l.214-215): "Hence `C* > C^HV` for `s > sec²ϑ`": there is `B > C_HV` with `B ≤ C` for every constant
 `C > 0` for which (HV) holds on `L^p` (so the greatest lower bound `C*` of these constants is `≥ B > C_HV`). From C04h,
 C04l and C04k (the cited [MM2022, Sec. 2]). -/
-theorem C04m_best_gt_above_sec {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : Ssec p < s) :
+theorem C04m_best_gt_above_sec (hMM : Cited.MM2022LowerBound) {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : Ssec p < s) :
     ∃ B : ℝ, hvConst p s < B ∧ ∀ C : ℝ, 0 < C → HVIneqLp p s C → B ≤ C := by
   have hs0 : 0 < s := (P18.Ssec_pos hp1).trans hs
   obtain ⟨δ, hδ, hneg⟩ := C04h_gam_neg_above_sec hp1 hp2 hs
   have hlt := hneg (δ / 2) (by positivity) (by rw [abs_of_pos (by positivity)]; linarith)
   rw [(C04c_ee_contact_zero (by linarith)).1] at hlt
   exact ⟨P18.R572.mmRhs p s (δ / 2), ((C04l_mm_rhs (s := s) hp1).2 (δ / 2)).mpr hlt,
-    fun C hC hHV => C04k_mm_bound hp1 hp2 hs0 (by positivity) hC hHV⟩
+    fun C hC hHV => C04k_mm_bound hMM hp1 hp2 hs0 (by positivity) hC hHV⟩
 
 /-- C13f2, Prop. 8 proof (l.472): "`qα₋ ≈ 0.927`, `qα₊ ≈ 0.076` and `qα_π ≈ 0.497`" (`q = 3/4`; Lean names aA, aB, aC):
 each within `5·10⁻⁴` of the printed value. -/
@@ -1244,7 +1259,7 @@ analytic `g` with `g(0) = 0`. By Cole's theorem [HKV2003, Thm. 2.1] and homogene
 `g(0) = 0` (the class to which the paper applies Cole's theorem, l.301-302) ⇔ (B) the minorant exists ⇔ (C) the inequality
 for every entire `g` with `g(0) = 0`. A ⇒ B is the Cole step of Prop. 4 (l.302-309), B ⇒ C the step of Prop. 14
 (`V_φ∘g` is sub-mean on every circle), C ⇒ A holds as polynomials are entire (Proofs/R572Iff.lean). -/
-theorem C16i_idea_cole_iff {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) :
+theorem C16i_idea_cole_iff (hCole : Cited.HKVThm21) {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) :
     ((∀ g : Polynomial ℂ, g.eval 0 = 0 →
         0 ≤ (2 * π)⁻¹ * ∫ θ in (0 : ℝ)..(2 * π), ‖g.eval (Complex.exp ((θ : ℂ) * Complex.I))‖ ^ (p / 2) *
           mfun p s (Complex.arg (g.eval (Complex.exp ((θ : ℂ) * Complex.I))))) ↔
@@ -1255,6 +1270,6 @@ theorem C16i_idea_cole_iff {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) 
       ∀ g : ℂ → ℂ, Differentiable ℂ g → g 0 = 0 →
         0 ≤ (2 * π)⁻¹ * ∫ θ in (0 : ℝ)..(2 * π), ‖g (Complex.exp ((θ : ℂ) * Complex.I))‖ ^ (p / 2) *
           mfun p s (Complex.arg (g (Complex.exp ((θ : ℂ) * Complex.I))))) :=
-  P18.R572Iff.idea_chain hp1 hp2 hs hsS
+  P18.R572Iff.idea_chain hCole hp1 hp2 hs hsS
 
 end P18.Paper

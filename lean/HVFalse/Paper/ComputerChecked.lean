@@ -1,6 +1,6 @@
 /-
   HVFalse/Paper/ComputerChecked.lean - the claims of the paper that rest on large computer certificates, STATED, NOT PROVED
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   Each `def` below is the EXACT Lean statement of one paper claim (type-checked by Lean), kept as a proposition instead of a
   theorem with a proof hole, so that the proved part of the project has no proof hole at all. scripts/audit.py lists every `def` here
@@ -10,12 +10,16 @@
   (c3) C20a (Prop. 11, 140 cells); (c4) C21 (Prop. 13, 115 cells); (c5) C29c (Introduction, rests on the box part of (c2)). Logs: logs/ of the release folder.
   To prove one later: `theorem X_proved : X := ...` in a proof file, and move the row back to Statements.lean.
 -/
-import HVFalse.Defs.Basic
-import HVFalse.Defs.Saddle
-import HVFalse.Defs.HV
-import HVFalse.Defs.HVLp
-import HVFalse.Defs.Explicit
-import HVFalse.Defs.Cells
+module
+
+public import HVFalse.Defs.Basic
+public import HVFalse.Defs.Saddle
+public import HVFalse.Defs.HV
+public import HVFalse.Defs.HVLp
+public import HVFalse.Defs.Explicit
+public import HVFalse.Defs.Cells
+
+@[expose] public section
 
 open Real Set
 

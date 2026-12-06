@@ -1,6 +1,6 @@
 /-
   HVFalse/Proofs/NewRows12.lean - claims of the paper first stated in Lean here (A1-A4)
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   A4 (row C21c, RETIRED: not a claim of the paper): Q₄ = Acoef is continuous at 4/3 (K(4/3, u) = 2√2/3 ≠ 0)
      and vanishes there (H(4/3, u(4/3)) = 0, C10a6).
@@ -13,9 +13,13 @@
      right derivative, monotone); every factor is monotone or (monotone) + const·(monotone), so BV (Mathlib's
      BoundedVariationOn.mul; the sum lemma bv_add is proved here); windows are joined by eVariationOn.Icc_add_Icc.
 -/
-import HVFalse.Proofs.SmallB
-import HVFalse.Proofs.UComp
-import HVFalse.Proofs.TrigCont
+module
+
+public import HVFalse.Proofs.SmallB
+public import HVFalse.Proofs.UComp
+public import HVFalse.Proofs.TrigCont
+
+@[expose] public section
 
 open Real Asymptotics Filter Topology Set
 

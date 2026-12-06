@@ -1,13 +1,17 @@
 /-
   HVFalse/Proofs/RemarkH.lean - Remark 6 (paper l.399-403): H changes sign at p = 4/3
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   The paper: "By the proof above, H = 0 and dH/dp > 0 at p = 4/3, so H < 0 on an interval (4/3 - ε, 4/3)."
   Here H = H(p, u(p)). H(4/3) = 0 is SmallB.H_at_four_thirds; dH/dp = Dfun (ThresholdB.hasDerivAt_Hu) and Dfun(4/3) > 0
   (IntervalH.Dfun_pos, the paper's step (a)). The slope (H(p) - H(4/3))/(p - 4/3) tends to Dfun(4/3) > 0, so it is
   positive for p < 4/3 close to 4/3, where p - 4/3 < 0 forces H(p) < 0.
 -/
-import HVFalse.Proofs.IntervalH
+module
+
+public import HVFalse.Proofs.IntervalH
+
+@[expose] public section
 
 open Real Set Filter Topology
 

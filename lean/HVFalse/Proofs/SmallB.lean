@@ -1,21 +1,25 @@
 /-
   HVFalse/Proofs/SmallB.lean - small exact and numeric claims of the paper (C24, C10a6, C13a/d/f/g/k, C10c4, C10b3,
   C04d, C22b, C12c, C15c)
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   Numeric claims use exact rational bounds through integer powers (rpow_le_of_pow_le / le_rpow_of_pow_le) and
   Mathlib's π bounds; exp/cos from Taylor bounds (Real.exp_bound, Complex.exp_bound'). No interval arithmetic, no native
   code. `exponentiation.threshold` is raised for ONE theorem (jaguzovic_neg_39777: powers 2^39777, x^20000, x^13259).
 -/
-import HVFalse.Defs.Saddle
-import HVFalse.Defs.HV
-import HVFalse.Defs.Extra
-import HVFalse.Defs.Explicit
-import HVFalse.Proofs.Bridges
-import HVFalse.Proofs.SaddleSigns
-import HVFalse.Proofs.SaddleValley
-import HVFalse.Proofs.Small
-import HVFalse.Proofs.Threshold
+module
+
+public import HVFalse.Defs.Saddle
+public import HVFalse.Defs.HV
+public import HVFalse.Defs.Extra
+public import HVFalse.Defs.Explicit
+public import HVFalse.Proofs.Bridges
+public import HVFalse.Proofs.SaddleSigns
+public import HVFalse.Proofs.SaddleValley
+public import HVFalse.Proofs.Small
+public import HVFalse.Proofs.Threshold
+
+@[expose] public section
 
 open Real Set
 
@@ -135,15 +139,15 @@ theorem valley_negative {p : ℝ} (hp1 : 4 / 3 < p) (hp2 : p < 2) :
 
 /-- C04d, l.205-211: `s₀(p) ≤ sec²ϑ`, `s₀(p) ≥ p/(p-1)` for `4/3 < p < 2` [Jag2026], `s₀(p) = sec²ϑ` for `p ≤ 4/3`
 [Mel2023, (37)]. -/
-theorem threshold_bounds {p s0 : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs0 : ∀ s : ℝ, 0 < s → (TwoVar p s ↔ s ≤ s0)) :
+theorem threshold_bounds (hMel : Cited.MelEq37) (hJag : Cited.JagEq2) {p s0 : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs0 : ∀ s : ℝ, 0 < s → (TwoVar p s ↔ s ≤ s0)) :
     s0 ≤ Ssec p ∧ (4 / 3 < p → p / (p - 1) ≤ s0) ∧ (p ≤ 4 / 3 → s0 = Ssec p) := by
   have hS := Ssec_pos hp1
   have h1 : s0 ≤ Ssec p := by
     by_contra hc
     have hlt : Ssec p < s0 := not_le.mp hc
     exact twoVar_fails_above hp1 hp2 hlt ((hs0 s0 (lt_trans hS hlt)).mpr le_rfl)
-  refine ⟨h1, fun h43 => (hs0 _ (div_pos (by linarith) (by linarith))).mp (twoVar_jag h43 hp2), fun h43 => ?_⟩
-  exact le_antisymm h1 ((hs0 _ hS).mp (twoVar_mel hp1 h43))
+  refine ⟨h1, fun h43 => (hs0 _ (div_pos (by linarith) (by linarith))).mp (twoVar_jag hJag h43 hp2), fun h43 => ?_⟩
+  exact le_antisymm h1 ((hs0 _ hS).mp (twoVar_mel hMel hp1 h43))
 
 set_option linter.unusedVariables false in
 /-- C22b, l.629-630: the feasible `λ` form an up-set (`Γ_λ` increases with `λ`: its first term is `≥ 0`). -/

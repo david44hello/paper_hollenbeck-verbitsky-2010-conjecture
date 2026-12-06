@@ -1,6 +1,6 @@
 /-
   HVFalse/Cited/MM2022.lean - the lower bound of Melentijević-Marković [MM2022, Sec. 2] for C_{s,p}, as an axiom
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   Source: P. Melentijević and M. Marković, Best constants in inequalities involving analytic and co-analytic projections and
   Riesz's theorem in various function spaces, Potential Anal. 59 (2023), no. 4, 1599-1620, DOI 10.1007/s11118-022-10021-0;
@@ -10,9 +10,13 @@
   was not read). The quote below was read from the arXiv v4 page images. The instance t = 1 (C ≥ C_HV) is the proved
   lemma Proofs/R572.lean `mm2022_lower_bound_one`.
 -/
-import Mathlib
-import HVFalse.Defs.HV
-import HVFalse.Defs.HVLp
+module
+
+public import Mathlib
+public import HVFalse.Defs.HV
+public import HVFalse.Defs.HVLp
+
+@[expose] public section
 
 open Real
 
@@ -27,9 +31,10 @@ Instance: every `t ∈ [0,1]` (MM's own range), `1 < p < 2` (MM state the line f
 constant `C` for which the inequality holds on all of L^p (`HVIneqLp p s C`) is ≥ the optimal C_{s,p} ≥ the value at `t`.
 Lean's conventions at the ends of the range: at `t = 0`, `0 ^ s = 0` (`s > 0`) and `√1 = 1`, so the value is `1`, as in
 MM; at `t = 1` it is `2^{1/s}/√(2 + 2cos(π/p)) = 2^{1/s}/(2cos(π/2p)) = hvConst p s`. On `[0,1]` the radicand is
-`≥ (1 - t)² + 2t(1 + cos(π/p)) > 0`, so no division by zero occurs. -/
-axiom mm2022_lower_bound (p s : ℝ) (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (t : ℝ) (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
-    (C : ℝ) (hC : 0 < C) (hHV : HVIneqLp p s C) :
-    (1 + t ^ s) ^ (1 / s) / Real.sqrt (1 + t ^ 2 + 2 * t * cos (π / p)) ≤ C
+`≥ (1 - t)² + 2t(1 + cos(π/p)) > 0`, so no division by zero occurs. Stated as an explicit `Prop` hypothesis (zero custom Lean axioms). -/
+def MM2022LowerBound : Prop :=
+  ∀ (p s : ℝ), 1 < p → p < 2 → 0 < s → ∀ (t : ℝ), 0 ≤ t → t ≤ 1 →
+    ∀ (C : ℝ), 0 < C → HVIneqLp p s C →
+      (1 + t ^ s) ^ (1 / s) / Real.sqrt (1 + t ^ 2 + 2 * t * cos (π / p)) ≤ C
 
 end P18.Cited

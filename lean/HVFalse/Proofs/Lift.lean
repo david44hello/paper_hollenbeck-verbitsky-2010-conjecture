@@ -1,14 +1,18 @@
 /-
   HVFalse/Proofs/Lift.lean - C08, Lemma 3 lift (the paper, Lemma 3), as the paper states it
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   The square root of g₀: g₀(ζ) = g₀(0) Π_a (1 - ζ/a) over the roots a of g₀ (|a| ≥ 1, as g₀ ≠ 0 in the open disc). On the
   closed disc Re(1 - ζ/a) ≥ 0 (> 0 inside), so the principal power (1 - ζ/a)^{1/2} is continuous there and holomorphic
   inside, and r² = g₀ on all of ℂ. On T: |B| = 1 (|1 - āζ| = |ζ - a| for |ζ| = 1), |ζ^k| = 1, |e^{±Y/2}| = e^{±Re Y/2}, so
   |z|/|w| = e^{y} and zw = g; then lift_pointwise gives G(z,w) = |g|^q Γ(y, arg g) (where r = 0 on T both sides are 0).
 -/
-import HVFalse.Proofs.Bridges
-import HVFalse.Defs.Extra
+module
+
+public import HVFalse.Proofs.Bridges
+public import HVFalse.Defs.Extra
+
+@[expose] public section
 
 open Real
 

@@ -1,6 +1,6 @@
 /-
   HVFalse/Proofs/NewRows11.lean - claims of the paper first stated in Lean here (N1-N5)
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   N1, N2, N4: `Ssec p = 1/cos²(π/2p)` is enclosed by rational bounds of `cos(π/2p)` (Bracket.cos_theta_encl with
   Mathlib's 20-digit bounds of π, and the 16-term Taylor bounds Numeric2.le_cos16 / cos_le16). Certificates are generated and
@@ -9,10 +9,14 @@
   N3: s₋ ≤ s₀ from the box part C19b_boxes; s₀ < s₊ at p = 19/10 from the proved failure point Bracket.point_19_10.
   N5: Γ(y,t) ≥ e^{p|y|/2} B(e^{-|y|}) (Coercive.gam_ge_factor, evenness), B continuous at 0, B(0) = the bracket.
 -/
-import HVFalse.Paper.ComputerChecked
-import HVFalse.Proofs.Numeric2
-import HVFalse.Proofs.Coercive
-import HVFalse.Proofs.SaddleValley
+module
+
+public import HVFalse.Paper.ComputerChecked
+public import HVFalse.Proofs.Numeric2
+public import HVFalse.Proofs.Coercive
+public import HVFalse.Proofs.SaddleValley
+
+@[expose] public section
 
 open Real Set Filter Topology
 

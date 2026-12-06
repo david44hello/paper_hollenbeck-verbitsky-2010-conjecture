@@ -1,14 +1,18 @@
 /-
   HVFalse/Proofs/TrigCont.lean - trigonometrically convex functions are continuous; C06b (the paper, Sec. 3)
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   Route (no axiom; HKV Lemma 3.1 not needed): with A = arctan, sin(A a - A b) = cos(A a) cos(A b) (a - b), so the chord
   inequality of `TrigConvex q φ` at the points c + A(u)/q, divided by the three cosines, is the three-point convexity of
   g(u) = φ(c + A(u)/q)/cos(A u) on ℝ. Convex on ℝ ⇒ continuous; and φ(t) = g(tan(q(t-c))) cos(q(t-c)) near t = c.
 -/
-import HVFalse.Defs.Potential
-import HVFalse.Defs.Basic
-import HVFalse.Proofs.Sector
+module
+
+public import HVFalse.Defs.Potential
+public import HVFalse.Defs.Basic
+public import HVFalse.Proofs.Sector
+
+@[expose] public section
 
 open Real Set Filter Topology
 

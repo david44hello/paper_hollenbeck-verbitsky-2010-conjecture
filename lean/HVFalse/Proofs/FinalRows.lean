@@ -1,6 +1,6 @@
 /-
   HVFalse/Proofs/FinalRows.lean - rows added at the final paper version (proofs only; imported only by Paper/Statements)
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   C20e / C20a_full_given_cells (Prop. 11, l.575-582): for every cell and every s with 0 ≤ L(p_b) - s < 2·10⁻⁶ (the certificate's
   s_cell is such an s), p/(p-1) < s on the whole cell, in particular p_a/(p_a - 1) < s. From NewRows11b.frac_ge: the
@@ -11,9 +11,13 @@
   C19e (Prop. 10, l.546-548): s₀(p) < s₊(p) at the six p, from the proved failure points (no computer part).
   C13n (Prop. 8, l.454): the stated claim C13m (f violates (HV)) implies that (HV) with C = C_HV fails at (3/2, 3.98).
 -/
-import HVFalse.Proofs.Lift
-import HVFalse.Proofs.NewRows11c
-import HVFalse.Paper.ComputerChecked
+module
+
+public import HVFalse.Proofs.Lift
+public import HVFalse.Proofs.NewRows11c
+public import HVFalse.Paper.ComputerChecked
+
+@[expose] public section
 
 open Real Set
 

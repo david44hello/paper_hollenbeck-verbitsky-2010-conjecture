@@ -1,6 +1,6 @@
 /-
   HVFalse/Proofs/Sector.lean - homogeneous subharmonic functions: sector comparison and trig convexity (paper l.235-245)
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   Why this file exists: the paper (l.244-245) gets q-subtrigonometric ⇒ trigonometrically convex from HKV2003 Prop. 3.3,
   which ASSUMES continuity (the paper shows it just before, l.242-243). We prove the direction we need.
@@ -8,8 +8,12 @@
   property on discs inside `U`, a maximum of `v - w + δ‖z‖²` at an interior point contradicts
   `circleAverage ‖·‖² c ρ = ‖c‖² + ρ² > ‖c‖²`; so `v - w ≤ 0` on `K` when it is `≤ 0` off the interior.
 -/
-import HVFalse.Defs.Potential
-import HVFalse.Defs.Basic
+module
+
+public import HVFalse.Defs.Potential
+public import HVFalse.Defs.Basic
+
+@[expose] public section
 
 open Real Metric Set Filter Topology MeasureTheory
 

@@ -1,15 +1,19 @@
 /-
   HVFalse/Proofs/FailLiftA.lean - L1 part (a): M(ζ) = |ζ|^q m(arg ζ) is continuous; rescaling g(ρζ) avoids zeros on T
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   Γ(y,t) depends on t only through cos t (`Gamc`), and cos(arg ζ) = Re ζ/|ζ|. For s ≤ sec²ϑ all minimizers lie in |y| ≤ R
   (C03d), so m(t) = min over the compact [-R,R], continuous in cos t (IsCompact.continuous_sInf). Hence M is continuous on ℂ
   (at 0: |ζ|^q · bounded → 0). Then ρ ↦ ∫ M(g(ρ e^{iθ})) dθ is continuous, and ρ < 1 close to 1 avoids every root of g.
 -/
-import HVFalse.Proofs.Coercive
-import HVFalse.Proofs.Discs
-import HVFalse.Defs.Minimum
-import HVFalse.Defs.Saddle
+module
+
+public import HVFalse.Proofs.Coercive
+public import HVFalse.Proofs.Discs
+public import HVFalse.Defs.Minimum
+public import HVFalse.Defs.Saddle
+
+@[expose] public section
 
 open Real Set Filter Topology
 

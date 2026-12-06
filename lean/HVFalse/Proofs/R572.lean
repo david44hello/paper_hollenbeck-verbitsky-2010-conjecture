@@ -1,14 +1,18 @@
 /-
   HVFalse/Proofs/R572.lean - the identity Γ - e = exp(q|y|)Φ (Sec. 2), the end-point remark via [MM, Sec. 2] (Sec. 2),
   and two numbers of Prop. 8 and its remark; rows C04j, C04k, C04l, C04m, C13f2, C13g2 (C04m in Statements.lean)
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import HVFalse.Defs.Basic
-import HVFalse.Defs.Saddle
-import HVFalse.Defs.HV
-import HVFalse.Defs.HVLp
-import HVFalse.Defs.Explicit
-import HVFalse.Cited.MM2022
+module
+
+public import HVFalse.Defs.Basic
+public import HVFalse.Defs.Saddle
+public import HVFalse.Defs.HV
+public import HVFalse.Defs.HVLp
+public import HVFalse.Defs.Explicit
+public import HVFalse.Cited.MM2022
+
+@[expose] public section
 
 open Real
 
@@ -40,10 +44,10 @@ theorem cos_pi_div_gt {p : ℝ} (hp1 : 1 < p) : -1 < cos (π / p) := by
   linarith
 
 /-- [MM2022, Sec. 2] at `t = 1` (the instance the paper uses at l.66 and l.633): every valid constant `C` is
-`≥ C_HV = hvConst p s`. Proved from the axiom `Cited.mm2022_lower_bound`. -/
-theorem mm2022_lower_bound_one (p s : ℝ) (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (C : ℝ) (hC : 0 < C)
+`≥ C_HV = hvConst p s`. Proved from the hypothesis `Cited.MM2022LowerBound`. -/
+theorem mm2022_lower_bound_one (hMM : Cited.MM2022LowerBound) (p s : ℝ) (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (C : ℝ) (hC : 0 < C)
     (hHV : HVIneqLp p s C) : hvConst p s ≤ C := by
-  have h := Cited.mm2022_lower_bound p s hp1 hp2 hs 1 zero_le_one le_rfl C hC hHV
+  have h := hMM p s hp1 hp2 hs 1 zero_le_one le_rfl C hC hHV
   have hc := cos_half_pos hp1
   have hrad : (1 : ℝ) + 1 ^ 2 + 2 * 1 * cos (π / p) = (2 * cos (π / (2 * p))) ^ 2 := by
     rw [← two_add_two_cos hp1]; ring
@@ -170,10 +174,10 @@ theorem mm_value_at_exp {p s : ℝ} (hp1 : 1 < p) (hs : 0 < s) (y : ℝ) :
   field_simp
 
 /-- l.212-213: "By [MM, Sec. 2], `C* ≥ 2^{1/s} cosh(sy/2)^{1/s} (2cosh y + 2cos(π/p))^{-1/2}` for every `y ≥ 0`"
-(row C04k; the axiom `Cited.mm2022_lower_bound` at `t = exp(-y)`). -/
-theorem mm_bound_y {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) {y : ℝ} (hy : 0 ≤ y) {C : ℝ} (hC : 0 < C)
+(row C04k; the hypothesis `Cited.MM2022LowerBound` at `t = exp(-y)`). -/
+theorem mm_bound_y (hMM : Cited.MM2022LowerBound) {p s : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) {y : ℝ} (hy : 0 ≤ y) {C : ℝ} (hC : 0 < C)
     (hHV : HVIneqLp p s C) : mmRhs p s y ≤ C := by
-  have h := Cited.mm2022_lower_bound p s hp1 hp2 hs (exp (-y)) (exp_pos _).le (by rw [Real.exp_le_one_iff]; linarith) C hC hHV
+  have h := hMM p s hp1 hp2 hs (exp (-y)) (exp_pos _).le (by rw [Real.exp_le_one_iff]; linarith) C hC hHV
   rwa [mm_value_at_exp hp1 hs y] at h
 
 /-- Prop. 8 proof (l.472): "`qα₋ ≈ 0.927`, `qα₊ ≈ 0.076` and `qα_π ≈ 0.497`" (row C13f2), each within `5·10⁻⁴`. -/

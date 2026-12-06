@@ -1,15 +1,19 @@
 /-
   HVFalse/Proofs/Envelope.lean - Demailly (4.24) on ℂ, PROVED: the upper regularization of the upper envelope of a locally
   uniformly bounded above family of subharmonic functions is subharmonic
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   Route: u = sup u_i, u⋆ = uscRegC u. (1) u⋆ ≠ ⊤ (local uniform bound) and u⋆ is usc. (2) For a usc
   T : ℂ → ℝ bounded below, z ↦ circleAverage T z r is usc: Fatou's lemma over the filter 𝓝 c (lintegral_liminf_le) for
   ofReal(B - T(circleMap z r θ)), B a bound of T near the circle. (3) T = trunc n ∘ u⋆, F z = circleAverage T z r: every
   member has trunc n (u_i z) ≤ avg u_i ≤ F z, so u ≤ F, so u⋆ ≤ F⋆ = F (F usc), so trunc n (u⋆ c) ≤ F c.
 -/
-import HVFalse.Defs.PotentialC
-import HVFalse.Proofs.Sector
+module
+
+public import HVFalse.Defs.PotentialC
+public import HVFalse.Proofs.Sector
+
+@[expose] public section
 
 open Real Metric Set Filter Topology MeasureTheory
 

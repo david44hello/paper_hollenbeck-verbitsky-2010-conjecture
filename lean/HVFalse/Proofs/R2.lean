@@ -1,17 +1,21 @@
 /-
   HVFalse/Proofs/R2.lean - rows C21d, the right-end kappa row, isGLB_valid_mem and
   C04f (from Prop. 5 alone, nothing cited)
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import HVFalse.Proofs.SmallB
-import HVFalse.Proofs.Threshold
-import HVFalse.Proofs.LocGlob
-import HVFalse.Proofs.DensityLp
-import HVFalse.Proofs.Truec
-import HVFalse.Proofs.CellMono
-import HVFalse.Proofs.BoxReductions
-import HVFalse.Proofs.NewRows11b
-import HVFalse.Proofs.NewRows11bCells
+module
+
+public import HVFalse.Proofs.SmallB
+public import HVFalse.Proofs.Threshold
+public import HVFalse.Proofs.LocGlob
+public import HVFalse.Proofs.DensityLp
+public import HVFalse.Proofs.Truec
+public import HVFalse.Proofs.CellMono
+public import HVFalse.Proofs.BoxReductions
+public import HVFalse.Proofs.NewRows11b
+public import HVFalse.Proofs.NewRows11bCells
+
+@[expose] public section
 
 open Real MeasureTheory Set
 
@@ -19,7 +23,7 @@ namespace P18.R2
 
 /-- l.611-612: the first cell contains `p = 4/3`, where (HV) holds at `s = sec²(π/2p)`, so no width
 `Δ_cell > 0` exists on it. -/
-theorem C21d_no_width_first_cell :
+theorem C21d_no_width_first_cell (hMel : Cited.MelEq37) (hRiesz : Cited.HV2000Riesz) :
     (4 / 3 : ℝ) ∈ Icc (cellLeft 0) (cellRight 0) ∧
       ∀ Δ > 0, ¬ ∀ p ∈ Icc (cellLeft 0) (cellRight 0), ∀ s ∈ Icc (Ssec p - Δ) (Ssec p),
         ¬ HVIneqLp p s (hvConst p s) := by
@@ -32,9 +36,9 @@ theorem C21d_no_width_first_cell :
   have hp1 : (1 : ℝ) < 4 / 3 := by norm_num
   have hp2 : (4 / 3 : ℝ) < 2 := by norm_num
   have hS : 0 < Ssec (4 / 3) := lt_of_lt_of_le one_pos (BoxReductions.one_le_Ssec hp1)
-  have htwo : TwoVar (4 / 3) (Ssec (4 / 3)) := twoVar_mel hp1 le_rfl
+  have htwo : TwoVar (4 / 3) (Ssec (4 / 3)) := twoVar_mel hMel hp1 le_rfl
   have hHV : HVIneqLp (4 / 3) (Ssec (4 / 3)) (hvConst (4 / 3) (Ssec (4 / 3))) :=
-    (DensityLp.hvIneq_iff_lp hp1 hp2 hS (Truec.hvConst_pos hp1 hp2)).1 (LocGlob.theoremB_if hp1 hp2 hS htwo)
+    (DensityLp.hvIneq_iff_lp hRiesz hp1 hp2 hS (Truec.hvConst_pos hp1 hp2)).1 (LocGlob.theoremB_if hp1 hp2 hS htwo)
   exact hall (4 / 3) hmem (Ssec (4 / 3)) ⟨by linarith, le_rfl⟩ hHV
 
 /-- l.593-594: "at the right end of a cell the certified part of the window is about κ": within

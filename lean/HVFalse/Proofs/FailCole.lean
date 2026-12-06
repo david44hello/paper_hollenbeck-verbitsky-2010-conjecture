@@ -1,17 +1,21 @@
 /-
   HVFalse/Proofs/FailCole.lean - Prop. fail, the "no minorant ⇒ a bad disc" half (the paper, Prop. 4)
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   Route: if every disc integral of M = |ζ|^q m(arg ζ) is ≥ 0, Cole's criterion gives a q-homogeneous subharmonic G ≤ M with
   G(0) ≥ 0; by E1c it is finite on the circle, by E1d its profile φ is trigonometrically convex and 2π-periodic, and φ ≤ m ≤ Γ;
   then forcing gives e ≤ φ ≤ Γ on [-π, π], against a failure point. M is continuous: m = min over |y| ≤ R (C03d) of a jointly
   continuous Γ, and M(ζ) = |ζ|^q m(arccos(Re ζ/|ζ|)) off 0 (m even), so arg's jump on the negative axis is harmless.
 -/
-import HVFalse.Defs.Minimum
-import HVFalse.Defs.Saddle
-import HVFalse.Proofs.Sector
-import HVFalse.Proofs.Forcing
-import HVFalse.Proofs.Coercive
+module
+
+public import HVFalse.Defs.Minimum
+public import HVFalse.Defs.Saddle
+public import HVFalse.Proofs.Sector
+public import HVFalse.Proofs.Forcing
+public import HVFalse.Proofs.Coercive
+
+@[expose] public section
 
 open Real Metric Set Filter Topology MeasureTheory
 

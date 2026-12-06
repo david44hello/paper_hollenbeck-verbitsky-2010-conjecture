@@ -1,6 +1,6 @@
 /-
   HVFalse/Proofs/DensityLp.lean - (eq:HV) on trigonometric polynomials ⇔ on all of L^p(T) (the paper, l.181 "by density")
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   Route. Trigonometric polynomials f_k → f in L^p (density). By [HV2000] (cited, Cited/Riesz.lean)
   P₊f_k and P₋f_k are Cauchy in L^p; their limits have the Fourier coefficients of P₊f, P₋f (coefficients are continuous on
@@ -8,7 +8,11 @@
   (`eLpNorm_lim_le_liminf_eLpNorm`) passes (eq:HV) to the limit, for every s > 0 (only continuity of (a,b) ↦ (|a|^s+|b|^s)^{1/s}
   is used). (⇐): (eq:HV) on all of L^p applied to the classes of trig c, P₊c, P₋c.
 -/
-import HVFalse.Proofs.DensityLpA
+module
+
+public import HVFalse.Proofs.DensityLpA
+
+@[expose] public section
 
 open Real MeasureTheory Filter Topology Set AddCircle
 open scoped ENNReal NNReal
@@ -30,7 +34,7 @@ theorem eLpNorm_cont_ne_top {p : ℝ} [Fact (1 ≤ ENNReal.ofReal p)] (φ : C(Ci
   exact Lp.eLpNorm_ne_top _
 
 /-- The Riesz bound as a Lipschitz bound between classes of trigonometric polynomials. -/
-theorem dist_proj_le {p : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) [Fact (1 ≤ ENNReal.ofReal p)] (c d : ℤ →₀ ℂ) :
+theorem dist_proj_le (hRiesz : Cited.HV2000Riesz) {p : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) [Fact (1 ≤ ENNReal.ofReal p)] (c d : ℤ →₀ ℂ) :
     dist (toLpT p (pC c)) (toLpT p (pC d)) ≤ 1 / sin (π / p) * dist (toLpT p (tC c)) (toLpT p (tC d)) ∧
       dist (toLpT p (mC c)) (toLpT p (mC d)) ≤ 1 / sin (π / p) * dist (toLpT p (tC c)) (toLpT p (tC d)) := by
   have hp : 0 < p := by linarith
@@ -39,7 +43,7 @@ theorem dist_proj_le {p : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) [Fact (1 ≤ ENNRea
       apply sin_pos_of_pos_of_lt_pi (by positivity)
       rw [div_lt_iff₀ hp]; nlinarith [pi_pos]
     positivity
-  have hR := riesz_lp hp1 hp2 (c - d)
+  have hR := riesz_lp hRiesz hp1 hp2 (c - d)
   have key : ∀ {Q : C(Circ, ℂ)}, eLpNorm (⇑Q) (ENNReal.ofReal p) volume ≤
       ENNReal.ofReal (1 / sin (π / p)) * eLpNorm (⇑(tC (c - d))) (ENNReal.ofReal p) volume →
       ‖toLpT p Q‖ ≤ 1 / sin (π / p) * ‖toLpT p (tC (c - d))‖ := by
@@ -50,7 +54,7 @@ theorem dist_proj_le {p : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) [Fact (1 ≤ ENNRea
   exact ⟨key hR.1, key hR.2⟩
 
 /-- From trigonometric polynomials `f_k → f`: `P₊f_k`, `P₋f_k` converge, to functions with the coefficients of `P₊f`, `P₋f`. -/
-theorem exists_lim_proj {p : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) [Fact (1 ≤ ENNReal.ofReal p)] {f : LpT p}
+theorem exists_lim_proj (hRiesz : Cited.HV2000Riesz) {p : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) [Fact (1 ≤ ENNReal.ofReal p)] {f : LpT p}
     {c : ℕ → (ℤ →₀ ℂ)} (hc : Tendsto (fun k => toLpT p (tC (c k))) atTop (𝓝 f)) :
     ∃ g h : LpT p, Tendsto (fun k => toLpT p (pC (c k))) atTop (𝓝 g) ∧
       Tendsto (fun k => toLpT p (mC (c k))) atTop (𝓝 h) ∧
@@ -78,8 +82,8 @@ theorem exists_lim_proj {p : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) [Fact (1 ≤ ENN
       _ < ε := by
           rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
           nlinarith
-  obtain ⟨g, hg⟩ := cauchySeq_tendsto_of_complete (hlip pC fun a b => (dist_proj_le hp1 hp2 a b).1)
-  obtain ⟨h, hh⟩ := cauchySeq_tendsto_of_complete (hlip mC fun a b => (dist_proj_le hp1 hp2 a b).2)
+  obtain ⟨g, hg⟩ := cauchySeq_tendsto_of_complete (hlip pC fun a b => (dist_proj_le hRiesz hp1 hp2 a b).1)
+  obtain ⟨h, hh⟩ := cauchySeq_tendsto_of_complete (hlip mC fun a b => (dist_proj_le hRiesz hp1 hp2 a b).2)
   have hF : ∀ n, Tendsto (fun k => c k n) atTop (𝓝 (fourierCoeff (⇑f) n)) := fun n => by
     have h1 := tendsto_coeff hc n
     simpa only [coeff_toLpT, coeff_tC] using h1
@@ -99,12 +103,12 @@ theorem exists_lim_proj {p : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) [Fact (1 ≤ ENN
 
 /-- **D2** (M. Riesz, from [HV2000] cited): for `1 < p ≤ 2` every `f ∈ L^p(T)` has `P₊f, P₋f ∈ L^p(T)`, i.e. functions
 `g, h ∈ L^p` with `ĝ(n) = f̂(n)` (`n ≥ 0`), `0` (`n < 0`), and `ĥ(n) = f̂(n)` (`n < 0`), `0` (`n ≥ 0`). -/
-theorem riesz_exists {p : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) (f : LpT p) :
+theorem riesz_exists (hRiesz : Cited.HV2000Riesz) {p : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) (f : LpT p) :
     ∃ g h : LpT p, (∀ n : ℤ, fourierCoeff (⇑g) n = if 0 ≤ n then fourierCoeff (⇑f) n else 0) ∧
       (∀ n : ℤ, fourierCoeff (⇑h) n = if n < 0 then fourierCoeff (⇑f) n else 0) := by
   haveI := fact_one_le hp1.le
   obtain ⟨c, hc⟩ := exists_trig_tendsto f
-  obtain ⟨g, h, -, -, hg, hh⟩ := exists_lim_proj hp1 hp2 hc
+  obtain ⟨g, h, -, -, hg, hh⟩ := exists_lim_proj hRiesz hp1 hp2 hc
   exact ⟨g, h, hg, hh⟩
 
 /-! ## D3 -/
@@ -147,16 +151,33 @@ theorem hv_trig_iff {p s C : ℝ} (hp : 0 < p) (hs : 0 < s) (hC : 0 < C) (c : �
   exact rpow_ineq_iff hp (intervalIntegral.integral_nonneg two_pi_pos.le fun θ _ => by positivity)
     (intervalIntegral.integral_nonneg two_pi_pos.le fun θ _ => by positivity) hC.le
 
+/-- Unconditional restriction: `(eq:HV)` on all of `L^p(T)` implies `(eq:HV)` on trigonometric polynomials
+(so any trigonometric-polynomial counterexample violates `(eq:HV)` on `L^p(T)`, without `[HV2000]`). -/
+theorem hvIneq_of_lp {p s C : ℝ} (hp1 : 1 < p) (hs : 0 < s) (hC : 0 < C)
+    (hLp : HVIneqLp p s C) : HVIneq p s C := by
+  have hp : 0 < p := by linarith
+  haveI := fact_one_le hp1.le
+  intro c
+  refine (hv_trig_iff hp hs hC c).mpr ?_
+  have h1 := hLp (toLpT p (tC c)) (toLpT p (pC c)) (toLpT p (mC c))
+    (fun n => by rw [coeff_toLpT, coeff_toLpT, coeff_pC, coeff_tC])
+    (fun n => by rw [coeff_toLpT, coeff_toLpT, coeff_mC, coeff_tC])
+  have e1 : (fun x => (‖toLpT p (pC c) x‖ ^ s + ‖toLpT p (mC c) x‖ ^ s) ^ (1 / s)) =ᵐ[volume]
+      fun x => (‖pC c x‖ ^ s + ‖mC c x‖ ^ s) ^ (1 / s) := by
+    filter_upwards [coeFn_toLpT (p := p) (pC c), coeFn_toLpT (p := p) (mC c)] with x h1 h2
+    rw [h1, h2]
+  rwa [eLpNorm_congr_ae e1, eLpNorm_congr_ae (coeFn_toLpT (tC c))] at h1
+
 /-- **D3.** For `1 < p < 2`, `s > 0`, `C > 0`: (eq:HV) with constant `C` holds on trigonometric polynomials iff it holds on
 all of `L^p(T)` (with `P₊f`, `P₋f` given by their Fourier coefficients). -/
-theorem hvIneq_iff_lp {p s C : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hC : 0 < C) :
+theorem hvIneq_iff_lp (hRiesz : Cited.HV2000Riesz) {p s C : ℝ} (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hC : 0 < C) :
     HVIneq p s C ↔ HVIneqLp p s C := by
   have hp : 0 < p := by linarith
   haveI := fact_one_le hp1.le
   constructor
   · intro hHV f g h hg hh
     obtain ⟨c, hc⟩ := exists_trig_tendsto f
-    obtain ⟨g', h', hG, hH, hg', hh'⟩ := exists_lim_proj hp1 hp2.le hc
+    obtain ⟨g', h', hG, hH, hg', hh'⟩ := exists_lim_proj hRiesz hp1 hp2.le hc
     have hgg : g' = g := fourier_ext g' g fun n => by rw [hg', hg]
     have hhh : h' = h := fourier_ext h' h fun n => by rw [hh', hh]
     subst hgg hhh

@@ -1,13 +1,17 @@
 /-
   HVFalse/Proofs/ThresholdB.lean - the threshold s₀(p): C25 (range correct iff p ≤ 4/3), C17d, C17c; C10a7 (H at p = 2)
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import HVFalse.Proofs.Threshold
-import HVFalse.Proofs.TheoremA
-import HVFalse.Proofs.ThmBIf
-import HVFalse.Proofs.SaddleValley
-import HVFalse.Proofs.SmallB
-import HVFalse.Proofs.LocGlob
+module
+
+public import HVFalse.Proofs.Threshold
+public import HVFalse.Proofs.TheoremA
+public import HVFalse.Proofs.ThmBIf
+public import HVFalse.Proofs.SaddleValley
+public import HVFalse.Proofs.SmallB
+public import HVFalse.Proofs.LocGlob
+
+@[expose] public section
 
 open Real Set Filter Topology
 
@@ -18,16 +22,16 @@ namespace ThresholdB
 variable {p : ℝ}
 
 /-- **C25**: the conjectured range is correct exactly for `p ≤ 4/3`. -/
-theorem range_correct_iff (hp1 : 1 < p) (hp2 : p < 2) :
+theorem range_correct_iff (hCole : Cited.HKVThm21) (hMel : Cited.MelEq37) (hp1 : 1 < p) (hp2 : p < 2) :
     (∀ s : ℝ, 0 < s → s < Ssec p → HVIneq p s (hvConst p s)) ↔ p ≤ 4 / 3 := by
   constructor
   · intro h
     by_contra h43
     push Not at h43
-    obtain ⟨s1, hs1, hs1S, hfail⟩ := theoremA h43 hp2
+    obtain ⟨s1, hs1, hs1S, hfail⟩ := theoremA hCole h43 hp2
     exact hfail s1 ⟨le_rfl, hs1S.le⟩ (h s1 hs1 hs1S)
   · intro h43 s hs hsS
-    exact LocGlob.theoremB_if hp1 hp2 hs (twoVar_mono (by linarith) (twoVar_mel hp1 h43) hs hsS.le)
+    exact LocGlob.theoremB_if hp1 hp2 hs (twoVar_mono (by linarith) (twoVar_mel hMel hp1 h43) hs hsS.le)
 
 /-- (eq:two) fails at `s = sec²ϑ` for `p > 4/3` (the saddle point). -/
 theorem not_twoVar_sec (hp1 : 4 / 3 < p) (hp2 : p < 2) : ¬ TwoVar p (Ssec p) := by
@@ -41,7 +45,7 @@ theorem not_twoVar_sec (hp1 : 4 / 3 < p) (hp2 : p < 2) : ¬ TwoVar p (Ssec p) :=
   linarith
 
 /-- **C17d**: `s₀(p) = sec²(π/2p)` iff `p ≤ 4/3`. -/
-theorem s0_eq_sec_iff (hp1 : 1 < p) (hp2 : p < 2) {s0 : ℝ} (hs0 : ∀ s : ℝ, 0 < s → (TwoVar p s ↔ s ≤ s0)) :
+theorem s0_eq_sec_iff (hMel : Cited.MelEq37) (hp1 : 1 < p) (hp2 : p < 2) {s0 : ℝ} (hs0 : ∀ s : ℝ, 0 < s → (TwoVar p s ↔ s ≤ s0)) :
     s0 = Ssec p ↔ p ≤ 4 / 3 := by
   constructor
   · intro heq
@@ -54,10 +58,10 @@ theorem s0_eq_sec_iff (hp1 : 1 < p) (hp2 : p < 2) {s0 : ℝ} (hs0 : ∀ s : ℝ,
       by_contra hc
       have hlt : Ssec p < s0 := not_le.mp hc
       exact twoVar_fails_above hp1 hp2 hlt ((hs0 s0 (lt_trans hS hlt)).mpr le_rfl)
-    exact le_antisymm h1 ((hs0 _ hS).mp (twoVar_mel hp1 h43))
+    exact le_antisymm h1 ((hs0 _ hS).mp (twoVar_mel hMel hp1 h43))
 
 /-- (HV) with the conjectured constant iff (eq:two), for `0 < s ≤ sec²ϑ` (Theorem B both ways). -/
-theorem hv_iff_twoVar (hp1 : 1 < p) (hp2 : p < 2) {s : ℝ} (hs : 0 < s) (hsS : s ≤ Ssec p) :
+theorem hv_iff_twoVar (hCole : Cited.HKVThm21) (hp1 : 1 < p) (hp2 : p < 2) {s : ℝ} (hs : 0 < s) (hsS : s ≤ Ssec p) :
     HVIneq p s (hvConst p s) ↔ TwoVar p s := by
   constructor
   · intro hHV
@@ -65,14 +69,14 @@ theorem hv_iff_twoVar (hp1 : 1 < p) (hp2 : p < 2) {s : ℝ} (hs : 0 < s) (hsS : 
     unfold TwoVar at h2
     push Not at h2
     obtain ⟨y, t, ht, hlt⟩ := h2
-    exact prop_fail hp1 hp2 hs hsS ⟨y, t, ht, hlt⟩ hHV
+    exact prop_fail hCole hp1 hp2 hs hsS ⟨y, t, ht, hlt⟩ hHV
   · exact LocGlob.theoremB_if hp1 hp2 hs
 
 /-- **C17c**: (HV) holds with the conjectured constant iff `s ≤ s₀(p)`, for `0 < s ≤ sec²ϑ`. -/
-theorem hv_iff_threshold (hp1 : 1 < p) (hp2 : p < 2) :
+theorem hv_iff_threshold (hCole : Cited.HKVThm21) (hMel : Cited.MelEq37) (hJag : Cited.JagEq2) (hp1 : 1 < p) (hp2 : p < 2) :
     ∃ s0 : ℝ, 0 < s0 ∧ ∀ s : ℝ, 0 < s → s ≤ Ssec p → (HVIneq p s (hvConst p s) ↔ s ≤ s0) := by
-  obtain ⟨s0, hs0, hiff⟩ := twoVar_threshold hp1 hp2
-  exact ⟨s0, hs0, fun s hs hsS => (hv_iff_twoVar hp1 hp2 hs hsS).trans (hiff s hs)⟩
+  obtain ⟨s0, hs0, hiff⟩ := twoVar_threshold hMel hJag hp1 hp2
+  exact ⟨s0, hs0, fun s hs hsS => (hv_iff_twoVar hCole hp1 hp2 hs hsS).trans (hiff s hs)⟩
 
 /-! ## C10a7: `H` along `u(p)` at `p = 2` -/
 

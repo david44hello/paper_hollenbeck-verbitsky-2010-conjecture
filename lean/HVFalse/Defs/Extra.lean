@@ -1,11 +1,15 @@
 /-
   HVFalse/Defs/Extra.lean - Blaschke products and feasibility in Prop. 14
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Mathlib
-import HVFalse.Defs.Basic
-import HVFalse.Defs.HV
-import HVFalse.Defs.Potential
+module
+
+public import Mathlib
+public import HVFalse.Defs.Basic
+public import HVFalse.Defs.HV
+public import HVFalse.Defs.Potential
+
+@[expose] public section
 
 open Real
 

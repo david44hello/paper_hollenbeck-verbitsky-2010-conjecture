@@ -1,6 +1,6 @@
 /-
   HVFalse/Proofs/Coercive.lean - Γ(·,t) is coercive for s ≤ sec²ϑ, uniformly in t (the paper)
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   Route. (a) with x = 2cos ϑ: the coefficient is positive iff s log x < log 2. If x ≤ 1 this is clear; if x > 1 then
   s ≤ 4/x² and, with u = x² < 2, the tangent line log u ≤ log 2 + u/2 - 1 at u = 2 and log 2 < 1 give 4 log x < x² log 2
@@ -8,11 +8,15 @@
   (b) Γ(y,t) ≥ ((cosh y - 1)/D)^q - cosh(sy/2)^(p/s) = e^{qy} B(e^{-y}) with B continuous at 0 and B(0) = the coefficient
   of (a); evenness in y handles y < 0. (c) extreme value theorem. (d) Γ(0,t) ≤ (2/D)^q - 1 for every t.
 -/
-import HVFalse.Proofs.Bridges
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Order.Compact
+module
+
+public import HVFalse.Proofs.Bridges
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 open Real Filter Topology
 

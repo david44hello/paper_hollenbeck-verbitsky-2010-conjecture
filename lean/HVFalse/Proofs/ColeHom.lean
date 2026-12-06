@@ -1,6 +1,6 @@
 /-
   HVFalse/Proofs/ColeHom.lean - the paper's proof that the largest subharmonic minorant is q-homogeneous (S6)
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   The paper, proof of Prop. 4 (l.300-309). Let F be continuous and q-homogeneous with ∫ F∘g ≥ 0 for every polynomial g, g(0) = 0.
   (a) S = {v subharmonic, v ≤ F}. Cole's Thm 2.1 (E = {0}) gives v₀ ∈ S with v₀(0) ≥ 0.
@@ -11,10 +11,14 @@
       1/r, V is q-homogeneous (`cole_hom`). Finiteness off 0 and the profile: Sector E1c/E1d, as in LamCole.
   Then `cole_step'` (the λ-instance) and the Cole-only `feasible_of_discs'`, `truec_iff'` (C22a), `prop_fail'` (C09).
 -/
-import HVFalse.Defs.PotentialC
-import HVFalse.Proofs.Envelope
-import HVFalse.Cited.HKV21
-import HVFalse.Proofs.LamIf
+module
+
+public import HVFalse.Defs.PotentialC
+public import HVFalse.Proofs.Envelope
+public import HVFalse.Cited.HKV21
+public import HVFalse.Proofs.LamIf
+
+@[expose] public section
 
 open Real Metric Set Filter Topology MeasureTheory
 
@@ -148,7 +152,7 @@ theorem locUnif_of_le {ι : Type} (u : ι → ℂ → EReal) {F : ℂ → ℝ} (
 
 /-- **Cole's theorem + the paper's homogeneity proof**: for continuous `q`-homogeneous `F` with nonnegative disc integrals
 (discs `g`, `g(0) = 0`), there is a `q`-homogeneous subharmonic `G ≤ F` with `G(0) ≥ 0`. -/
-theorem cole_hom {F : ℂ → ℝ} (hFc : Continuous F) {q : ℝ}
+theorem cole_hom (hCole : Cited.HKVThm21) {F : ℂ → ℝ} (hFc : Continuous F) {q : ℝ}
     (hhom : ∀ (r : ℝ) (z : ℂ), 0 < r → F ((r : ℂ) * z) = r ^ q * F z)
     (hdisc : ∀ g : Polynomial ℂ, g.eval 0 = 0 →
       0 ≤ ∫ θ in (0 : ℝ)..(2 * π), F (g.eval (Complex.exp ((θ : ℂ) * Complex.I)))) :
@@ -167,7 +171,7 @@ theorem cole_hom {F : ℂ → ℝ} (hFc : Continuous F) {q : ℝ}
     exact le_trans (hdisc f hf) (intervalIntegral.integral_mono_on two_pi_pos.le (hcont.intervalIntegrable _ _)
       (hcont'.intervalIntegrable _ _) (fun θ _ => FailCole.le_trunc_coe n _))
   obtain ⟨v0, hv0, hv0F, hv00⟩ :=
-    Cited.hkv_thm21 Fe hFusc (fun z => EReal.coe_ne_top _) {0} (singleton_nonempty 0) h21
+    hCole Fe hFusc (fun z => EReal.coe_ne_top _) {0} (singleton_nonempty 0) h21
   -- the family of all subharmonic minorants of `F`, its upper envelope and the regularization `V`
   let S := {v : ℂ → EReal // IsSubharmonic v ∧ ∀ z, v z ≤ Fe z}
   set V : ℂ → EReal := uscRegC (fun z => ⨆ v : S, v.1 z) with hV
@@ -205,22 +209,22 @@ theorem cole_hom {F : ℂ → ℝ} (hFc : Continuous F) {q : ℝ}
 variable {p s lam : ℝ}
 
 /-- The Cole step of LamCole, now from Cole's Thm 2.1 alone + Demailly (4.24) (no p.244 Remark). -/
-theorem cole_step' (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) (hlam : 1 ≤ lam)
+theorem cole_step' (hCole : Cited.HKVThm21) (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) (hlam : 1 ≤ lam)
     (hdisc : ∀ g : Polynomial ℂ, g.eval 0 = 0 →
       0 ≤ ∫ θ in (0 : ℝ)..(2 * π), LamCole.Mlam p s lam (g.eval (Complex.exp ((θ : ℂ) * Complex.I)))) :
     ∃ G : ℂ → EReal, IsSubharmonic G ∧ (∀ z, G z ≤ ((LamCole.Mlam p s lam z : ℝ) : EReal)) ∧ 0 ≤ G 0 ∧
       ∀ (t : ℝ) (z : ℂ), 0 < t → G ((t : ℂ) * z) = ((t ^ (p / 2) : ℝ) : EReal) * G z :=
-  cole_hom (LamCole.Mlam_continuous hp1 hp2 hs hsS hlam) (fun r z hr => LamCole.Mlam_homog (by linarith) r z hr) hdisc
+  cole_hom hCole (LamCole.Mlam_continuous hp1 hp2 hs hsS hlam) (fun r z hr => LamCole.Mlam_homog (by linarith) r z hr) hdisc
 
 /-- λ-L2, Cole-only: nonnegative disc integrals of `M_λ` make `λ` feasible. -/
-theorem feasible_of_discs' (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) (hlam : 1 ≤ lam)
+theorem feasible_of_discs' (hCole : Cited.HKVThm21) (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) (hlam : 1 ≤ lam)
     (hdisc : ∀ g : Polynomial ℂ, g.eval 0 = 0 →
       0 ≤ ∫ θ in (0 : ℝ)..(2 * π), LamCole.Mlam p s lam (g.eval (Complex.exp ((θ : ℂ) * Complex.I)))) :
     LamFeasible p s lam := by
   have hq : 0 < p / 2 := by linarith
   have hq0 : 1 / 2 < p / 2 := by linarith
   have hq1 : p / 2 < 1 := by linarith
-  obtain ⟨G, hG, hGF, hG0, hGhom⟩ := cole_step' hp1 hp2 hs hsS hlam hdisc
+  obtain ⟨G, hG, hGF, hG0, hGhom⟩ := cole_step' hCole hp1 hp2 hs hsS hlam hdisc
   have hfin := Sector.homog_finite hq0 hq1 hG hGhom hG0
   obtain ⟨-, hper, hpolar⟩ := Sector.homog_profile hq0 hq1 hG hGhom hfin
   set φ : ℝ → ℝ := fun t => (G (Complex.exp ((t : ℂ) * Complex.I))).toReal with hφ
@@ -237,7 +241,7 @@ theorem feasible_of_discs' (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤
     exact (EReal.coe_le_coe_iff.mp h1).trans (LamCole.mlam_le hp1 hp2 hs hsS hlam y t)
 
 /-- Prop. 14 "only if", Cole-only: (HV) with `λ^{1/p} C` ⇒ `λ` feasible. -/
-theorem feasible_of_hv' (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) (hlam : 1 ≤ lam)
+theorem feasible_of_hv' (hCole : Cited.HKVThm21) (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) (hlam : 1 ≤ lam)
     (hHV : HVIneq p s (lam ^ (1 / p) * hvConst p s)) : LamFeasible p s lam := by
   have hD := (LamLift.discs_lam hp1 hp2 hs (by linarith)).mp hHV
   by_contra hnf
@@ -245,23 +249,23 @@ theorem feasible_of_hv' (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ss
       ∫ θ in (0 : ℝ)..(2 * π), LamCole.Mlam p s lam (g.eval (Complex.exp ((θ : ℂ) * Complex.I))) < 0 := by
     by_contra hcon
     push Not at hcon
-    exact hnf (feasible_of_discs' hp1 hp2 hs hsS hlam hcon)
+    exact hnf (feasible_of_discs' hCole hp1 hp2 hs hsS hlam hcon)
   obtain ⟨g, hg0, hneg⟩ := hbad
   exact LamLift.not_discIneqLam_of_bad_disc hp1 hp2 hs hsS hlam g hg0 hneg hD
 
 /-- **C22a, Cole-only** (Cole's Thm 2.1 + Demailly (4.24) + (5.11)). -/
-theorem truec_iff' (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) (hlam : 1 ≤ lam) :
+theorem truec_iff' (hCole : Cited.HKVThm21) (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) (hlam : 1 ≤ lam) :
     HVIneq p s (lam ^ (1 / p) * hvConst p s) ↔ LamFeasible p s lam :=
-  ⟨feasible_of_hv' hp1 hp2 hs hsS hlam,
+  ⟨feasible_of_hv' hCole hp1 hp2 hs hsS hlam,
     fun hf => (LamLift.discs_lam hp1 hp2 hs (by linarith)).mpr (LamIf.lam_if hp1 hp2 hs hf)⟩
 
 /-- **C09 (Prop. fail), Cole-only, through λ = 1**: a failure point `Γ(y*,t*) < e(t*)`, `t* ∈ [-π, π]`, refutes (HV) with
 the conjectured constant (forcing: a q-subtrigonometric `φ ≤ m` would have `φ ≥ e` on `[-π, π]`). -/
-theorem prop_fail' (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p)
+theorem prop_fail' (hCole : Cited.HKVThm21) (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p)
     (hpt : ∃ y t : ℝ, t ∈ Icc (-π) π ∧ Gam p s y t < ee p t) : ¬ HVIneq p s (hvConst p s) := by
   intro hHV
   have hHV1 : HVIneq p s ((1 : ℝ) ^ (1 / p) * hvConst p s) := by rwa [one_rpow, one_mul]
-  obtain ⟨φ, hφ, hle⟩ := feasible_of_hv' hp1 hp2 hs hsS le_rfl hHV1
+  obtain ⟨φ, hφ, hle⟩ := feasible_of_hv' hCole hp1 hp2 hs hsS le_rfl hHV1
   have hle' : ∀ y t : ℝ, φ t ≤ Gam p s y t := fun y t => by
     have := hle y t; rwa [LamCole.gamLam_one] at this
   have htc := Sector.qsubtrig_trigConvex (by linarith) (by linarith) hφ

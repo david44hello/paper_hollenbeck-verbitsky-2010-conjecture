@@ -2,7 +2,7 @@
   HVFalse/Proofs/R572Iff.lean - the equivalence in "Idea of the proof" (Sec. 1, l.137-140) as a chain: `∫_T |g|^q m(arg g)
   ≥ 0` for every polynomial `g` with `g(0) = 0` iff `|ζ|^q m(arg ζ)` has a subharmonic minorant `|ζ|^q φ(arg ζ)` iff the
   same inequality holds for every entire `g` with `g(0) = 0`; row C16i
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   The paper composes two steps proved later; this file composes the two Lean steps (q = p/2, λ = 1):
   "⇒" (`minorant_of_integrals`): the Cole step of Prop. 4 (l.302-309), ColeHom.feasible_of_discs' (Cole's Thm 2.1
@@ -10,8 +10,12 @@
   "⇐" (`integrals_of_minorant`): the step of Prop. 14, VComp.comp_submean (`V_φ∘g` is sub-mean on every circle, for
       every entire `g`), after making `φ` 2π-periodic (`φ` enters only through `arg ζ ∈ (-π, π]`).
 -/
-import HVFalse.Proofs.ColeHom
-import HVFalse.Proofs.LamIf
+module
+
+public import HVFalse.Proofs.ColeHom
+public import HVFalse.Proofs.LamIf
+
+@[expose] public section
 
 open Real
 
@@ -36,7 +40,7 @@ theorem per_arg (φ : ℝ → ℝ) (ζ : ℂ) : per φ (Complex.arg ζ) = φ (Co
 
 /-- **"⇒"** (Prop. 4's Cole step): nonnegative integrals for every polynomial `g` with `g(0) = 0` give a subharmonic
 minorant `|ζ|^q φ(arg ζ)` of `|ζ|^q m(arg ζ)`. -/
-theorem minorant_of_integrals (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p)
+theorem minorant_of_integrals (hCole : Cited.HKVThm21) (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p)
     (h : ∀ g : Polynomial ℂ, g.eval 0 = 0 →
       0 ≤ ∫ θ in (0 : ℝ)..(2 * π), ‖g.eval (Complex.exp ((θ : ℂ) * Complex.I))‖ ^ (p / 2) *
         mfun p s (Complex.arg (g.eval (Complex.exp ((θ : ℂ) * Complex.I))))) :
@@ -46,7 +50,7 @@ theorem minorant_of_integrals (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s 
       0 ≤ ∫ θ in (0 : ℝ)..(2 * π), LamCole.Mlam p s 1 (g.eval (Complex.exp ((θ : ℂ) * Complex.I))) := by
     intro g hg
     simpa only [integrand_eq] using h g hg
-  obtain ⟨φ, hφ, hle⟩ := ColeHom.feasible_of_discs' hp1 hp2 hs hsS le_rfl hdisc
+  obtain ⟨φ, hφ, hle⟩ := ColeHom.feasible_of_discs' hCole hp1 hp2 hs hsS le_rfl hdisc
   refine ⟨φ, hφ.2, fun ζ => mul_le_mul_of_nonneg_left ?_ (rpow_nonneg (norm_nonneg ζ) _)⟩
   unfold mfun
   refine le_ciInf fun y => ?_
@@ -87,7 +91,7 @@ theorem integrals_of_minorant (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s 
 polynomial `g` with `g(0) = 0` ⇔ (B) `|ζ|^q m(arg ζ)` has a subharmonic minorant `|ζ|^q φ(arg ζ)` on `ℂ` ⇔ (C) the
 inequality of (A) for every entire `g` with `g(0) = 0`. A ⇒ B: `minorant_of_integrals`; B ⇒ C: `integrals_of_minorant`;
 C ⇒ A: a polynomial is entire. -/
-theorem idea_chain (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) :
+theorem idea_chain (hCole : Cited.HKVThm21) (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p) :
     ((∀ g : Polynomial ℂ, g.eval 0 = 0 →
         0 ≤ (2 * π)⁻¹ * ∫ θ in (0 : ℝ)..(2 * π), ‖g.eval (Complex.exp ((θ : ℂ) * Complex.I))‖ ^ (p / 2) *
           mfun p s (Complex.arg (g.eval (Complex.exp ((θ : ℂ) * Complex.I))))) ↔
@@ -107,8 +111,8 @@ theorem idea_chain (hp1 : 1 < p) (hp2 : p < 2) (hs : 0 < s) (hsS : s ≤ Ssec p)
     fun hsub hmin g hg hg0 => mul_nonneg hpos.le (integrals_of_minorant hp1 hp2 hs hsS hsub hmin hg hg0)
   refine ⟨⟨fun hA => ?_, fun ⟨φ, hsub, hmin⟩ g hg => hBC hsub hmin (fun l => g.eval l) g.differentiable hg⟩,
     ⟨fun ⟨φ, hsub, hmin⟩ => hBC hsub hmin, fun hC => ?_⟩⟩
-  · exact minorant_of_integrals hp1 hp2 hs hsS fun g hg => (mul_nonneg_iff_of_pos_left hpos).mp (hA g hg)
-  · exact minorant_of_integrals hp1 hp2 hs hsS fun g hg =>
+  · exact minorant_of_integrals hCole hp1 hp2 hs hsS fun g hg => (mul_nonneg_iff_of_pos_left hpos).mp (hA g hg)
+  · exact minorant_of_integrals hCole hp1 hp2 hs hsS fun g hg =>
       (mul_nonneg_iff_of_pos_left hpos).mp (hC (fun l => g.eval l) g.differentiable hg)
 
 end P18.R572Iff

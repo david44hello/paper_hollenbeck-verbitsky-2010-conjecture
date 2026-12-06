@@ -1,6 +1,6 @@
 /-
   HVFalse/Proofs/IntervalH.lean - C10e: the paper's three interval steps for H(p, u(p)) (Prop. 5, l.391-396), by hand
-  Copyright (C) Dave Goel 2026--now. All rights reserved.
+  Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
   The paper checks with Arb/mpmath: (a) d/dp H(p,u(p)) > 0 on [4/3, 403/300]; (b) H > 0 on [403/300, 199/100];
   (c) d²/dp² H(p,u(p)) > 0 on [199/100, 2]. Here (b) is SaddleSigns.H_pos. For (a) and (c) put T = tan(π/2p): u = T²,
@@ -8,8 +8,12 @@
   and Mathlib's sin_bound / cos_bound: T ∈ [2.34, 2.4143] on (a)'s interval, T ∈ [1, 1.0081] on (c)'s. Then crude box bounds:
   d/dp H = X·Y - Z ≥ 26.3·3.28 - 83.7 > 0 (X = π T(1+T²)/p²), and d²/dp² H ≥ 12.56 - 27.44 + 6 - 6.45 + 16.07 + 6 > 0.
 -/
-import HVFalse.Proofs.ThresholdB
-import HVFalse.Proofs.SaddleSigns
+module
+
+public import HVFalse.Proofs.ThresholdB
+public import HVFalse.Proofs.SaddleSigns
+
+@[expose] public section
 
 open Real Set Filter Topology
 
