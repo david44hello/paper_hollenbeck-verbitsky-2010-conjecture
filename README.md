@@ -1,13 +1,13 @@
 # The Hollenbeck–Verbitsky (2010) conjecture is false
 
 **Author:** Dave Goel  
-**This version:** 6.00 (December 6, 2026)
+**This version:** 6.06 (December 6, 2026)
 
 ## Preprint and Persistent Identifiers
 
-- **Preprint PDF (13 pages, v6.00):** [paper/Goel_Hollenbeck_Verbitsky_conjecture_false.pdf](paper/Goel_Hollenbeck_Verbitsky_conjecture_false.pdf) (`MD5: f1c8d6b6f9ae7e515e76b806f228ca4a`)
+- **Preprint PDF (14 pages, v6.06):** [paper/Goel_Hollenbeck_Verbitsky_conjecture_false.pdf](paper/Goel_Hollenbeck_Verbitsky_conjecture_false.pdf) (`MD5: 8537bc561ffe2d15a577d5a91c3ed023`)
 - **Public LaTeX source (single file, Figure 1 inlined):** [tex/main.tex](tex/main.tex)
-- **Zenodo (v6.00):** https://zenodo.org/records/24901098 (`DOI: 10.5281/zenodo.24901098`)
+- **Zenodo (v6.06):** https://zenodo.org/records/24908452 (`DOI: 10.5281/zenodo.24908452`)
 - **Zenodo (all versions / concept DOI):** https://doi.org/10.5281/zenodo.23728902
 
 ## Lean 4 Formalization, Palomar Registration & Programs

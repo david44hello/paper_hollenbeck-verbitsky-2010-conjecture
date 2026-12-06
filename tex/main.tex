@@ -12,6 +12,7 @@
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}[lemma]{Proposition}
 \newtheorem{corollary}[lemma]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
 \theoremstyle{remark}
 \newtheorem{remark}[lemma]{Remark}
 \newtheorem*{remark*}{Remark}
@@ -240,7 +241,7 @@ thus remained open for $4/3<p<2$, $p/(p-1)<s<\sec^2\frac{\pi}{2p}$, a range we c
     \node[below, font=\small] at (2.775, -0.60) {exponent $p \in (1, 2)$};
   \end{scope}
 \end{tikzpicture}
-\caption{Visual summary of our disproof of the Hollenbeck--Verbitsky (2010) conjecture across $1<p<2$, using normalized window coordinates $u=(s-\frac{p}{p-1})/(\sec^2\frac{\pi}{2p}-\frac{p}{p-1})$ for $p>4/3$. \textbf{Left:} Prior literature proved the conjectured constant for $1<p\le 4/3$ (Melentijevi\'c~\cite{Mel2023}) and for $4/3<p<2$ with $s\le p/(p-1)$ (Jaguzovi\'c~\cite{Jag2026}), leaving the entire open window $0<u<1$ undecided. \textbf{Right:} For every $p\in(4/3,2)$ the conjecture fails near $u=1$ (Theorem~\ref{thm:A}, bold top rim), with explicit certified failure bands across 115 cells on $[997/684,1.99]$ (Proposition~\ref{prop:falsecells}, red hatched), six certified threshold brackets $s_-(p)\le s_0(p)<s_+(p)$ (Proposition~\ref{prop:bracket}, black dots; dashed curve joins $(4/3,1)$ and the six certified points), and an explicit closed-form counterexample at $(3/2,3.98)$ (Proposition~\ref{prop:explicit}, star). In the opposite direction, Proposition~\ref{prop:cells} certifies that the conjecture holds throughout the darker green 140-cell region; Theorem~\ref{thm:B} locates the sharp threshold $s_0(p)$ inside the narrow remaining transition band.}
+\caption{Visual summary of our disproof of the Hollenbeck--Verbitsky (2010) conjecture across $1<p<2$, using normalized window coordinates $u=(s-\frac{p}{p-1})/(\sec^2\frac{\pi}{2p}-\frac{p}{p-1})$ for $p>4/3$. \textbf{Left:} Prior literature proved the conjectured constant for $1<p\le 4/3$ (Melentijevi\'c~\cite{Mel2023}) and for $4/3<p<2$ with $s\le p/(p-1)$ (Jaguzovi\'c~\cite{Jag2026}), leaving the entire open window $0<u<1$ undecided. \textbf{Right:} For every $p\in(4/3,2)$ the conjecture fails near $u=1$ (Theorem~\ref{thm:A}, bold top rim), with explicit certified failure bands across 115 cells on $[997/684,1.99]$ (Proposition~\ref{prop:falsecells}, red hatched), six certified threshold brackets $s_-(p)\le s_0(p)<s_+(p)$ (Proposition~\ref{prop:bracket}, black dots; dashed curve joins $(4/3,1)$ and the six certified points), and an explicit closed-form counterexample at $(3/2,3.98)$ (Proposition~\ref{prop:explicit}, star). In the opposite direction, Proposition~\ref{prop:cells} certifies that the conjecture holds throughout the darker green 140-cell region (whose sawtooth profile reflects the piecewise-constant-$s$ cells in normalized $u$-coordinates); Theorem~\ref{thm:B} locates the sharp threshold $s_0(p)$ inside the narrow remaining transition band.}
 \label{fig:overview}
 \end{figure}
 
@@ -342,7 +343,7 @@ linear programming computations of Section~\ref{sec:truec} are numerical and not
 are in the repository cited on the first page.
 
 Theorem~\ref{thm:B} is proved in Sections~2--4 and Theorem~\ref{thm:A} in Section~5, where we also treat $p=3/2$
-in closed form. In Section~\ref{sec:bracket} we bracket $s_0(p)$, and in Section~\ref{sec:truec} we study the best constant.
+in closed form. In Section~\ref{sec:bracket} we bracket $s_0(p)$, in Section~\ref{sec:truec} we study the best constant, and in Section~\ref{sec:discussion} we discuss open problems suggested by our results.
 
 \section{Set-up}
 
@@ -847,6 +848,18 @@ for $\lambda_*$. The small decrease from $N=9600$ to $N=19200$, impossible in ex
 $h^2\approx1.1\cdot10^{-7}$, and the second differences in the constraints reach the limit of double precision. It
 is too small to affect the two bounds below. An independent implementation of the linear program reproduces every $\lambda_{*,N}$ with $N\le9600$ to within $8\cdot10^{-10}$. Hence, numerically,
 $\Cst/\CHV=\lambda_*^{2/3}$ is at least $1+3.82\cdot10^{-5}$ at $(3/2,4)$ and $1+1.08\cdot10^{-5}$ at $(3/2,3.98)$.
+
+\section{Discussion}\label{sec:discussion}
+
+Theorems~\ref{thm:A} and~\ref{thm:B} settle the question of when the Hollenbeck--Verbitsky constant $\CHV$ is sharp for $1<p<2$: for every $p\in(\frac43,2)$, the conjectured bound holds if and only if $s\le s_0(p)$, and $s_0(p)<\sec^2\frac{\pi}{2p}$. What remains open is the global behavior of the threshold curve $s_0(p)$ across $(\frac43,2)$, together with the exact value and extremal structure of the best constant $\Cst$ above $s_0(p)$.
+
+To examine the threshold across the open window $(\frac{p}{p-1},\sec^2\frac{\pi}{2p})$, it is convenient to use the normalized coordinate $u_0(p)=\big(s_0(p)-\frac{p}{p-1}\big)/\big(\sec^2\frac{\pi}{2p}-\frac{p}{p-1}\big)$ plotted in Figure~\ref{fig:overview}, so that $1-u_0(p)$ is the failing fraction of the window. Near $p=\frac43$, the failure originates in the degenerate saddle of Proposition~\ref{prop:saddle}, whose quartic coefficient $Q_4(p)$ vanishes at $p=\frac43$ where \eqref{eq:two} holds on the entire window \cite[Sec.~8]{Mel2023}. Moving upward in $p$ across the six certified brackets in the table after Proposition~\ref{prop:bracket}, the failing fraction rises steadily from $0.7\%$ at $p=7/5$ to $30.6\%$ at $p=19/10$---so $u_0(p)$ decreases steadily from about $0.993$ to $0.694$---while the 140-cell lower bounds of Proposition~\ref{prop:cells} keep $u_0(p)$ bounded away from $0$ across $(\frac43,1.99]$ (about $\kappa=\frac{13}{20}$ at the right end points up to $p=1.99$). In the same table, the failure angle $t^*$ migrates steadily inward from $2.1445$ (just below $\pi/p$) at $p=7/5$, through $1.7686$ at $p=3/2$ and $1.2263$ at $p=8/5$, onto the symmetry axis $t^*=0$ by $p=17/10$, where it remains at $p=9/5$ and $p=19/10$. On the axis $t=0$, the two-variable condition \eqref{eq:two} collapses to the single-variable inequality $\Gamma(y,0)\ge e(0)=\tan\frac{\pi}{2p}$, suggesting a clean transition from an interior two-variable minimum to an on-axis one-variable minimum. Motivated by this steady decrease of $u_0(p)$, the uniform lower-bound profile near $p=2$, and the migration of $(y^*,t^*)$ onto $t=0$ between $p=8/5$ and $p=17/10$, we conjecture the following global picture for the threshold curve.
+
+\begin{conjecture}\label{conj:threshold}
+The normalized threshold $u_0(p)=\big(s_0(p)-\frac{p}{p-1}\big)/\big(\sec^2\frac{\pi}{2p}-\frac{p}{p-1}\big)$ is strictly decreasing on $(\frac43,2)$, with $\lim_{p\to2^-}u_0(p)\in(0,1)$. Moreover, there is a unique transition exponent $p_*\in(\frac85,\frac{17}{10})$ such that at $s=s_0(p)$ the nontrivial zero $(y^*,t^*)$ of $\Gamma-e$ in $\{y>0,\,0\le t\le\pi\}$ is unique and satisfies $t^*\in(0,\pi/p)$ for $p<p_*$ and $t^*=0$ for $p\ge p_*$.
+\end{conjecture}
+
+Above the threshold, determining the best constant $\Cst$ remains open. Unlike the range $p\ge2$, $s>\csc^2\frac{\pi}{2p}$, where Melentijevi\'c \cite[Thm.~1, (8)]{Mel2023} obtained an explicit formula for $\Cst$, no closed-form expression is known for $p\in(\frac43,2)$ and $s\in(s_0(p),\sec^2\frac{\pi}{2p}]$. Because $\CHV=2^{1/s}/(2\cos\frac{\pi}{2p})$, monotonicity of the power means $\big(\frac{a^s+b^s}{2}\big)^{1/s}$ and of $(a^s+b^s)^{1/s}$ immediately implies that $\Cst/\CHV$ is continuous and nondecreasing in $s$, taking the value $1$ on $(0,s_0(p)]$ and exceeding $1$ for $s>s_0(p)$ by Theorem~\ref{thm:B}; at $p=3/2$, the numerical bounds of Section~\ref{sec:truec} give $\Cst/\CHV\ge1+1.08\cdot10^{-5}$ at $s=3.98$ and $\ge1+3.82\cdot10^{-5}$ at $s=4$. Beyond finding an analytic description of $\Cst$ or of extremal functions for \eqref{eq:HV} above $s_0(p)$, Proposition~\ref{prop:truec} suggests a direct route to certified two-sided bounds: turning a discrete minorant from Section~\ref{sec:truec} (a piecewise solution of $\varphi''+q^2\varphi=0$ with nonnegative derivative jumps at the nodes) into an explicit $q$-subtrigonometric minorant $\varphi\le m_\lambda$ certified by interval arithmetic would yield rigorous upper bounds $\Cst\le\lambda^{1/p}\CHV$, complementing explicit counterexamples of the type in Proposition~\ref{prop:explicit}.
 
 \subsection*{Acknowledgments}
 This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
