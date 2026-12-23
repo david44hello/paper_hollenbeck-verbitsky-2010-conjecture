@@ -31,7 +31,7 @@ The companion library at tag `v5.73` also proves the upper failure points of Pro
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
 - **`v7`** — [`timestamps/v7/TIMESTAMP_PROOF.md`](timestamps/v7/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v7/SHA256SUMS.txt`](timestamps/v7/SHA256SUMS.txt) (105 files: PDF, source archive, lean/) | RFC 3161 (DigiCert): `2026-12-20 18:43:48 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #980968** (`2026-12-20 18:49:28 UTC`)
-- **`v8`** — [`timestamps/v8/TIMESTAMP_PROOF.md`](timestamps/v8/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v8/SHA256SUMS.txt`](timestamps/v8/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-23 04:20:47 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-23 04:20 UTC`)
+- **`v8`** — [`timestamps/v8/TIMESTAMP_PROOF.md`](timestamps/v8/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v8/SHA256SUMS.txt`](timestamps/v8/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-23 04:20:47 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981275** (`2026-12-23 04:34:38 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
