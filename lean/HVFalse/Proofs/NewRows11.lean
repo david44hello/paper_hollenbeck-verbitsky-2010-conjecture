@@ -9,10 +9,14 @@
   N3: s₋ ≤ s₀ from the box part C19b_boxes; s₀ < s₊ at p = 19/10 from the proved failure point Bracket.point_19_10.
   N5: Γ(y,t) ≥ e^{p|y|/2} B(e^{-|y|}) (Coercive.gam_ge_factor, evenness), B continuous at 0, B(0) = the bracket.
 -/
-import HVFalse.Paper.ComputerChecked
-import HVFalse.Proofs.Numeric2
-import HVFalse.Proofs.Coercive
-import HVFalse.Proofs.SaddleValley
+module
+
+public import HVFalse.Paper.ComputerChecked
+public import HVFalse.Proofs.Numeric2
+public import HVFalse.Proofs.Coercive
+public import HVFalse.Proofs.SaddleValley
+
+@[expose] public section
 
 open Real Set Filter Topology
 

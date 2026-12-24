@@ -8,10 +8,14 @@
   where zw ≠ 0, the ε-limit where zw = 0). Hence ∫ G_λ∘h ≥ 0, i.e. (HV) with λ^{1/p} C (discs_lam).
   "only if" and the assembled C22a: ColeHom.truec_iff' (Cole's Thm 2.1 + the paper's homogeneity proof).
 -/
-import HVFalse.Proofs.LamLift
-import HVFalse.Proofs.ThmBIf
-import HVFalse.Proofs.TrigCont
-import HVFalse.Proofs.VComp
+module
+
+public import HVFalse.Proofs.LamLift
+public import HVFalse.Proofs.ThmBIf
+public import HVFalse.Proofs.TrigCont
+public import HVFalse.Proofs.VComp
+
+@[expose] public section
 
 open Real Metric Set Filter Topology MeasureTheory
 

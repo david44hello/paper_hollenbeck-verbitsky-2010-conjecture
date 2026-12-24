@@ -15,9 +15,13 @@
       circle; ε → 0.
   `Vfun`, `phi_arg_neg`, `continuousAt_phi_arg`, `Vfun_continuous` moved here from LamIf.lean (unchanged).
 -/
-import HVFalse.Proofs.LocGlobCore
-import HVFalse.Proofs.TrigCont
-import HVFalse.Proofs.FailCole
+module
+
+public import HVFalse.Proofs.LocGlobCore
+public import HVFalse.Proofs.TrigCont
+public import HVFalse.Proofs.FailCole
+
+@[expose] public section
 
 open Real Metric Set Filter Topology MeasureTheory
 

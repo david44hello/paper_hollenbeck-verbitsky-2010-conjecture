@@ -10,7 +10,11 @@
     cosh(Sy/2)^(p/S) and e(π/p+τ) = -tanϑ sin(qτ) are one-variable (reused from SaddleValley).
   The polynomial parts cancel to `a₀₂τ² + a₂₁y²τ + a₄₀y⁴` (an identity in `T = tan ϑ`).
 -/
-import HVFalse.Proofs.SaddleValley
+module
+
+public import HVFalse.Proofs.SaddleValley
+
+@[expose] public section
 
 open Real Asymptotics Filter Topology
 

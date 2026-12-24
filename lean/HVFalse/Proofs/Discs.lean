@@ -8,8 +8,12 @@
   (2) pointwise ((|P₊f|^s + |P₋f|^s)^{1/s})^p = 2^{p/s} ((|z|^s + |w|^s)/2)^{p/s} and hvConst^p = 2^{p/s} A^p, so
       (HV) ⇔ ∫ ((|z|^s+|w|^s)/2)^{p/s} ≤ A^p ∫ |z + w̄|^p ⇔ 0 ≤ ∫ G(z, w).
 -/
-import HVFalse.Defs.HV
-import HVFalse.Proofs.Coercive
+module
+
+public import HVFalse.Defs.HV
+public import HVFalse.Proofs.Coercive
+
+@[expose] public section
 
 open Real
 

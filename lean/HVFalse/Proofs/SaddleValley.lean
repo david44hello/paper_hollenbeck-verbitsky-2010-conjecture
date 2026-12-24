@@ -7,11 +7,15 @@
     cosh(ky) = 1 + k²y²/2 + k⁴y⁴/24 + O(y⁶);  cos τ = 1 - τ²/2 + O(τ⁴);  sin τ = τ + O(τ³).
   `rpow_expand`: if ξ = αy² + βy⁴ + O(y⁶) then (1+ξ)^r = 1 + rαy² + (rβ + r(r-1)/2 α²) y⁴ + O(y⁶).
 -/
-import HVFalse.Defs.Saddle
-import HVFalse.Proofs.SaddleSigns
-import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+
+public import HVFalse.Defs.Saddle
+public import HVFalse.Proofs.SaddleSigns
+public import Mathlib.Analysis.Asymptotics.Lemmas
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+@[expose] public section
 
 open Real Asymptotics Filter Topology
 

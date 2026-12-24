@@ -4,7 +4,11 @@
 
   Used in the paper for 0 < x < x_0 ≤ e^{-1500}; Lean proves it on [0, 1/10], which contains that range.
 -/
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+@[expose] public section
 
 namespace P18.Prop8StepE
 

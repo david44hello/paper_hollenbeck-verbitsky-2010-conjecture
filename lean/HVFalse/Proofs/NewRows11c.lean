@@ -8,8 +8,12 @@
   R3 (l.591-595): s_cell from the box part, and s_cell - j(p) ≥ 0.16 W(p) > 0 (NewRows11b.frac_ge).
   R4 (Prop. 10, l.546): s₋ ≤ s₀ from the box part C19b_boxes; s₀ < s₊ from the proved failure points Bracket.point_*.
 -/
-import HVFalse.Proofs.NewRows11b
-import HVFalse.Proofs.Bracket
+module
+
+public import HVFalse.Proofs.NewRows11b
+public import HVFalse.Proofs.Bracket
+
+@[expose] public section
 
 open Real Set
 

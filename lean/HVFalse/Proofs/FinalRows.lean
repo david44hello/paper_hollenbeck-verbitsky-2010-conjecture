@@ -11,9 +11,13 @@
   C19e (Prop. 10, l.546-548): s₀(p) < s₊(p) at the six p, from the proved failure points (no computer part).
   C13n (Prop. 8, l.454): the stated claim C13m (f violates (HV)) implies that (HV) with C = C_HV fails at (3/2, 3.98).
 -/
-import HVFalse.Proofs.Lift
-import HVFalse.Proofs.NewRows11c
-import HVFalse.Paper.ComputerChecked
+module
+
+public import HVFalse.Proofs.Lift
+public import HVFalse.Proofs.NewRows11c
+public import HVFalse.Paper.ComputerChecked
+
+@[expose] public section
 
 open Real Set
 

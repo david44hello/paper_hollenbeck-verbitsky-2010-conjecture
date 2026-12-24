@@ -8,11 +8,15 @@
   (b) Γ(y,t) ≥ ((cosh y - 1)/D)^q - cosh(sy/2)^(p/s) = e^{qy} B(e^{-y}) with B continuous at 0 and B(0) = the coefficient
   of (a); evenness in y handles y < 0. (c) extreme value theorem. (d) Γ(0,t) ≤ (2/D)^q - 1 for every t.
 -/
-import HVFalse.Proofs.Bridges
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Order.Compact
+module
+
+public import HVFalse.Proofs.Bridges
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 open Real Filter Topology
 

@@ -6,7 +6,11 @@
   q = 3/4, p/s = 3/8, e(π/2) = √3 cos(3π/8) = √3 √(2-√2)/2. True value -1.31022055·10⁻³ (mpmath, 40 digits).
   Each term is bounded by rationals through integer powers (rpow_le_of_pow_le / le_rpow_of_pow_le).
 -/
-import HVFalse.Proofs.Bridges
+module
+
+public import HVFalse.Proofs.Bridges
+
+@[expose] public section
 
 open Real
 

@@ -9,7 +9,11 @@
   (`span_fourier_closure_eq_top`) gives a trigonometric polynomial uniformly close to `g`; uniform continuity
   of `F` again transfers the integral bound.
 -/
-import HVFalse.Defs.HV
+module
+
+public import HVFalse.Defs.HV
+
+@[expose] public section
 
 open Real Set
 

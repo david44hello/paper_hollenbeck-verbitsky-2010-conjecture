@@ -8,8 +8,12 @@
   property on discs inside `U`, a maximum of `v - w + δ‖z‖²` at an interior point contradicts
   `circleAverage ‖·‖² c ρ = ‖c‖² + ρ² > ‖c‖²`; so `v - w ≤ 0` on `K` when it is `≤ 0` off the interior.
 -/
-import HVFalse.Defs.Potential
-import HVFalse.Defs.Basic
+module
+
+public import HVFalse.Defs.Potential
+public import HVFalse.Defs.Basic
+
+@[expose] public section
 
 open Real Metric Set Filter Topology MeasureTheory
 

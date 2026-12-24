@@ -13,9 +13,13 @@
      right derivative, monotone); every factor is monotone or (monotone) + const·(monotone), so BV (Mathlib's
      BoundedVariationOn.mul; the sum lemma bv_add is proved here); windows are joined by eVariationOn.Icc_add_Icc.
 -/
-import HVFalse.Proofs.SmallB
-import HVFalse.Proofs.UComp
-import HVFalse.Proofs.TrigCont
+module
+
+public import HVFalse.Proofs.SmallB
+public import HVFalse.Proofs.UComp
+public import HVFalse.Proofs.TrigCont
+
+@[expose] public section
 
 open Real Asymptotics Filter Topology Set
 

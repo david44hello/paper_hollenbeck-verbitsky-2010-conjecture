@@ -7,8 +7,12 @@
   (2π)⁻¹ ∫_{-π}^{π} r^q tanϑ cos(qt) dt = r^q tanϑ (2π)⁻¹ (2 sin(qπ)/q) = r^q tanϑ sin(qπ)/(qπ).
   It is > 0 since 0 < ϑ < π/2 and 0 < qπ < π (q = p/2 ∈ (1/2, 1)); and E(0) = 0^q e(0) = 0.
 -/
-import HVFalse.Defs.Basic
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import HVFalse.Defs.Basic
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+
+@[expose] public section
 
 open Real
 

@@ -9,8 +9,12 @@
   coefficients, so g, h are P₊f, P₋f.) The definition uses no axiom. `T = ℝ/2πℤ` carries Lebesgue measure; the
   normalization dθ/2π cancels.
 -/
-import Mathlib
-import HVFalse.Defs.HV
+module
+
+public import Mathlib
+public import HVFalse.Defs.HV
+
+@[expose] public section
 
 open Real MeasureTheory
 

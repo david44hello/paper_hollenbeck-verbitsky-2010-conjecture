@@ -6,8 +6,12 @@
   (C03c: the infimum is attained). For `s > sec²ϑ` `Γ` may be unbounded below and then Lean's value is 0 (meaningless).
   So use `mfun` ONLY under a hypothesis `s ≤ Ssec p`. Statements.lean never uses it: claims say `∀ y, φ t ≤ Gam p s y t`.
 -/
-import Mathlib
-import HVFalse.Defs.Basic
+module
+
+public import Mathlib
+public import HVFalse.Defs.Basic
+
+@[expose] public section
 
 open Real
 

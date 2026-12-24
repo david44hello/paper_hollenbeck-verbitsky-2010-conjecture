@@ -10,8 +10,12 @@
   `θ ≤ π/2p_b`), one certificate per cell. Certificates generated and re-checked exactly (Python `Fraction`) by
   a generator script (not shipped). No interval arithmetic, no native code.
 -/
-import HVFalse.Proofs.Bracket
-import HVFalse.Defs.Cells
+module
+
+public import HVFalse.Proofs.Bracket
+public import HVFalse.Defs.Cells
+
+@[expose] public section
 
 open Real Set
 

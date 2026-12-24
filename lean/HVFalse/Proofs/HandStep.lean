@@ -6,8 +6,12 @@
   the domination bound of HardyBound gives `|z|, |w| ≤ K|Π|` on the circle, so the boundary functions are in `L^{3/2}`.
   Fourier: `∫₀^{2π} e^{imθ} G(re^{iθ}) dθ = 0` for `m ≥ 1` (Cauchy on `|ζ| = r`), and `r → 1⁻` by dominated convergence.
 -/
-import HVFalse.Proofs.HardyBound
-import HVFalse.Proofs.DensityLpA
+module
+
+public import HVFalse.Proofs.HardyBound
+public import HVFalse.Proofs.DensityLpA
+
+@[expose] public section
 
 open Real MeasureTheory Filter Topology Set AddCircle
 open scoped Interval ENNReal NNReal

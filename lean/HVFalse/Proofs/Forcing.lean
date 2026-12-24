@@ -11,8 +11,12 @@
   Steps 5-6: φ ≥ e on [a, π] and [-π, -a] (points a/2 < a < t, and t < -a < -a/2).
   The paper's route (measure μ = φ'' + q²φ, Green's formula, one-sided derivatives) is replaced by these steps.
 -/
-import HVFalse.Proofs.Contact
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+
+public import HVFalse.Proofs.Contact
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+@[expose] public section
 
 open Real
 

@@ -8,8 +8,12 @@
   and Mathlib's sin_bound / cos_bound: T ∈ [2.34, 2.4143] on (a)'s interval, T ∈ [1, 1.0081] on (c)'s. Then crude box bounds:
   d/dp H = X·Y - Z ≥ 26.3·3.28 - 83.7 > 0 (X = π T(1+T²)/p²), and d²/dp² H ≥ 12.56 - 27.44 + 6 - 6.45 + 16.07 + 6 > 0.
 -/
-import HVFalse.Proofs.ThresholdB
-import HVFalse.Proofs.SaddleSigns
+module
+
+public import HVFalse.Proofs.ThresholdB
+public import HVFalse.Proofs.SaddleSigns
+
+@[expose] public section
 
 open Real Set Filter Topology
 

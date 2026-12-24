@@ -8,8 +8,12 @@
   (b2) `not_discIneqLam_of_bad_disc`: the L1 proof verbatim, with Γ, G, M, m replaced by Γ_λ, G_λ, M_λ, m_λ
   (the minimizer bound and the continuity of M_λ come from LamCole).
 -/
-import HVFalse.Proofs.LamCole
-import HVFalse.Proofs.FailLift
+module
+
+public import HVFalse.Proofs.LamCole
+public import HVFalse.Proofs.FailLift
+
+@[expose] public section
 
 open Real Set Filter Topology
 

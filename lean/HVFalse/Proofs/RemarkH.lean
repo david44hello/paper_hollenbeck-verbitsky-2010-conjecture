@@ -7,7 +7,11 @@
   (IntervalH.Dfun_pos, the paper's step (a)). The slope (H(p) - H(4/3))/(p - 4/3) tends to Dfun(4/3) > 0, so it is
   positive for p < 4/3 close to 4/3, where p - 4/3 < 0 forces H(p) < 0.
 -/
-import HVFalse.Proofs.IntervalH
+module
+
+public import HVFalse.Proofs.IntervalH
+
+@[expose] public section
 
 open Real Set Filter Topology
 

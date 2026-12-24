@@ -10,12 +10,16 @@
   (c3) C20a (Prop. 11, 140 cells); (c4) C21 (Prop. 13, 115 cells); (c5) C29c (Introduction, rests on the box part of (c2)). Logs: logs/ of the release folder.
   To prove one later: `theorem X_proved : X := ...` in a proof file, and move the row back to Statements.lean.
 -/
-import HVFalse.Defs.Basic
-import HVFalse.Defs.Saddle
-import HVFalse.Defs.HV
-import HVFalse.Defs.HVLp
-import HVFalse.Defs.Explicit
-import HVFalse.Defs.Cells
+module
+
+public import HVFalse.Defs.Basic
+public import HVFalse.Defs.Saddle
+public import HVFalse.Defs.HV
+public import HVFalse.Defs.HVLp
+public import HVFalse.Defs.Explicit
+public import HVFalse.Defs.Cells
+
+@[expose] public section
 
 open Real Set
 

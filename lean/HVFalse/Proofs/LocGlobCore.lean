@@ -8,8 +8,12 @@
   f = u - P is continuous and locally sub-mean. `center_le` (max principle: f + δ|z|² has no interior maximum, since
   avg |z|² = |a|² + r²) gives f(c) ≤ max_circle f ≤ ε/2. Hence u(c) ≤ P(c) + ε/2 = mean P + ε/2 ≤ mean u + ε.
 -/
-import HVFalse.Proofs.FailLift
-import HVFalse.Proofs.Sector
+module
+
+public import HVFalse.Proofs.FailLift
+public import HVFalse.Proofs.Sector
+
+@[expose] public section
 
 open Real Metric Set Filter Topology MeasureTheory
 

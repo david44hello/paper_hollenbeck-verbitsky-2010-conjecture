@@ -6,8 +6,12 @@
   Here: `subharmonic_of_continuous_local` and `locGlob : ThmBIfLG.LocGlobStmt`, so that U∘h is subharmonic, E is psh
   (C16a), and Theorem B "if" (C16) holds, all with NO textbook axiom.
 -/
-import HVFalse.Proofs.LocGlobCore
-import HVFalse.Proofs.ThmBIfLG
+module
+
+public import HVFalse.Proofs.LocGlobCore
+public import HVFalse.Proofs.ThmBIfLG
+
+@[expose] public section
 
 open Real Metric Set Filter Topology MeasureTheory
 

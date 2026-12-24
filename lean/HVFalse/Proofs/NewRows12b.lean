@@ -10,8 +10,12 @@
       twice), and |2 - 2cos(qh) - q²h²| ≤ h⁴ (Real.cos_bound). So |J(h) - h² ∫ φ(b'' + q²b)| ≤ 2π M (2ω + B h²) h².
   (3) If ∫ φ(b'' + q²b) = -η < 0: uniform continuity of b'' on [-π-1, π+1] makes ω and B h² small, a contradiction.
 -/
-import HVFalse.Proofs.Relax
-import HVFalse.Proofs.TrigCont
+module
+
+public import HVFalse.Proofs.Relax
+public import HVFalse.Proofs.TrigCont
+
+@[expose] public section
 
 open Real Set Filter Topology MeasureTheory
 

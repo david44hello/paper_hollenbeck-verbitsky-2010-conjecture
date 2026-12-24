@@ -7,7 +7,11 @@
   Demailly (4.12) in U itself (h = id). When the theorem lands, instantiate `hLG` with it.
   integral_U_nonneg' and theoremB_if' are ThmBIf's proofs verbatim with the subharmonicity of U∘h taken from here.
 -/
-import HVFalse.Proofs.UComp
+module
+
+public import HVFalse.Proofs.UComp
+
+@[expose] public section
 
 open Real Metric Set Filter Topology MeasureTheory
 

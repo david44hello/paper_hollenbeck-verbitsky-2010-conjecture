@@ -11,9 +11,13 @@
   U13c: frac(p) ≥ (s_cell - j(p_a))/W(p_a) ≥ 0.16 by the 140 generated cell certificates (NewRows11bCells.cells_16;
   minimum 0.164642 at cell 129, p = 1.975).
 -/
-import HVFalse.Proofs.NewRows11bCells
-import HVFalse.Proofs.BoxReductions
-import HVFalse.Proofs.ThresholdB
+module
+
+public import HVFalse.Proofs.NewRows11bCells
+public import HVFalse.Proofs.BoxReductions
+public import HVFalse.Proofs.ThresholdB
+
+@[expose] public section
 
 open Real Set
 

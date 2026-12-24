@@ -6,10 +6,14 @@
   (C03d), so m(t) = min over the compact [-R,R], continuous in cos t (IsCompact.continuous_sInf). Hence M is continuous on ℂ
   (at 0: |ζ|^q · bounded → 0). Then ρ ↦ ∫ M(g(ρ e^{iθ})) dθ is continuous, and ρ < 1 close to 1 avoids every root of g.
 -/
-import HVFalse.Proofs.Coercive
-import HVFalse.Proofs.Discs
-import HVFalse.Defs.Minimum
-import HVFalse.Defs.Saddle
+module
+
+public import HVFalse.Proofs.Coercive
+public import HVFalse.Proofs.Discs
+public import HVFalse.Defs.Minimum
+public import HVFalse.Defs.Saddle
+
+@[expose] public section
 
 open Real Set Filter Topology
 

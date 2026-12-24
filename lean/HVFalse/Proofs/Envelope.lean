@@ -8,8 +8,12 @@
   ofReal(B - T(circleMap z r θ)), B a bound of T near the circle. (3) T = trunc n ∘ u⋆, F z = circleAverage T z r: every
   member has trunc n (u_i z) ≤ avg u_i ≤ F z, so u ≤ F, so u⋆ ≤ F⋆ = F (F usc), so trunc n (u⋆ c) ≤ F c.
 -/
-import HVFalse.Defs.PotentialC
-import HVFalse.Proofs.Sector
+module
+
+public import HVFalse.Defs.PotentialC
+public import HVFalse.Proofs.Sector
+
+@[expose] public section
 
 open Real Metric Set Filter Topology MeasureTheory
 

@@ -6,7 +6,11 @@
   cell_i: 16/100 · W(p_a) ≤ cellLevel i - 2e-6 - p_a/(p_a-1) with W(p) = Ssec p - p/(p-1), p_a = cellLeft i (i < 140).
   Do not edit by hand: re-run the script.
 -/
-import HVFalse.Proofs.NewRows11
+module
+
+public import HVFalse.Proofs.NewRows11
+
+@[expose] public section
 
 open Real
 

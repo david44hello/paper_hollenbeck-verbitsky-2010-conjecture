@@ -1,0 +1,279 @@
+version: v0.4
+project:
+  name: Disproof, Equivalence, Explicit Counterexample, and Best-Constant Formula for the Hollenbeck-Verbitsky (2010) Conjecture
+  description: >-
+    This formalization proves in Lean 4.35.0 from Lean's three standard axioms alone (propext,
+    Classical.choice, Quot.sound), with zero custom Lean axioms and no proof holes in
+    lean/HVFalse/ or lean/RegistrySolution.lean, the nine headline theorems of the paper compared
+    in lean/RegistryChallenge.lean against lean/RegistrySolution.lean, disproving the
+    Hollenbeck-Verbitsky (2010) conjecture for every p in (4/3, 2) and characterizing the best
+    constant on L^p(T): (1) Lemma 2 (lemma_2_rigidity, unconditional) establishing rigidity of
+    (p/2)-subtrigonometric minorants phi <= Gamma on [-pi/p, pi/p] and [-pi, pi] and deducing the
+    pointwise two-variable inequality TwoVar p s; (2) Proposition 5 and Remark 6
+    (proposition_5_saddle_valley, unconditional) establishing the sign change of H(p, u(p)) at
+    p = 4/3, K > 0, H > 0, and Q_4(p) < 0 on (4/3, 2), the fourth-order parabolic saddle-valley
+    expansion Gamma - e = Q_4(p) y^4 + O(y^6), negativity along the valley for small y != 0, and
+    failure of TwoVar p (sec^2(pi/(2p))) for every p in (4/3, 2); (3) Proposition 7
+    (proposition_7_explicit_point_failure, unconditional) certifying Gamma - e < -4.1e-4 and its
+    10^{-18} enclosure at (p, s, y, t) = (3/2, 3.98, log(9/5), pi/2); (4) Proposition 4
+    (proposition_4_failure_criterion, given Cole's theorem HKVThm21 only) turning any single
+    failure point Gamma(y, t) < e(t) (t in [-pi, pi], 0 < s <= sec^2(pi/(2p))) into failure of
+    (HV) on L^p(T) with the conjectured constant C_{s,p}; (5) Theorem A
+    (theorem_A_conjecture_false, given HKVThm21 only) proving failure of (HV) with C_{s,p} on
+    [s_1(p), sec^2(pi/(2p))] for some s_1(p) in (0, sec^2(pi/(2p))) for every p in (4/3, 2);
+    (6) Corollary 9 (corollary_9_failure_interval, given HKVThm21 only) proving failure of (HV)
+    with C_{s, 3/2} on [3.98, 4] at p = 3/2; (7) Proposition 8
+    (proposition_8_explicit_counterexample, zero cited-paper hypotheses) proving unconditionally
+    that the explicit analytic functions z, w satisfy w(0) = 0 and z, w in H^{3/2}(D) for every
+    delta in (0, 2*pi), and proving given only the Arb-certified quadrature enclosure
+    ExplicitIntegralEnclosure that f = z + w_bar in L^{3/2}(T) satisfies P_+ f = z, P_- f = w_bar,
+    and violates (HV) with C = C_{3.98, 3/2} at (p, s) = (3/2, 3.98); (8) Theorem B and the exact
+    p <= 4/3 range dichotomy (theorem_B_and_exact_range_dichotomy) proving unconditionally on
+    trigonometric polynomials that TwoVar p s implies (HV) with C_{s,p}, proving full L^p(T)
+    equivalence HVIneqLp <-> TwoVar given HKVThm21 and HV2000Riesz, and proving the threshold
+    s_0(p), IsLeast characterization, and exact p <= 4/3 dichotomy given HKVThm21, HV2000Riesz,
+    MelEq37, JagEq2, and MM2022LowerBound; and (9) Proposition 14 (proposition_14_best_constant,
+    given HKVThm21, HV2000Riesz, and MM2022LowerBound) proving the variational best-constant
+    formula C* = lambda*^{1/p} C_{s,p} on L^p(T). Outside RegistryChallenge.lean, the companion
+    library HVFalse.Paper.Statements covers all 150 paper claims (including the six-point bracket
+    upper bounds of Proposition 10 and the reductions of Propositions 10, 11, and 13 to their
+    Arb-certified box inequalities).
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.CV
+  - math.CA
+  - math.FA
+  msc2020:
+  - 42A50
+  - 30H10
+  - 31C10
+  - 32U05
+  - 65G20
+sources:
+- title: The Hollenbeck–Verbitsky (2010) conjecture is false
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.23728902
+  type: paper
+  location: https://doi.org/10.5281/zenodo.23728902
+  relationship: formalizes
+- title: Best Constant Inequalities Involving the Analytic and Co-Analytic Projection
+  authors:
+  - Brian Hollenbeck
+  - Igor E. Verbitsky
+  id: 10.1007/978-3-0346-0158-0_15
+  type: paper
+  location: https://doi.org/10.1007/978-3-0346-0158-0_15
+  relationship: background
+  note: >-
+    In Topics in Operator Theory, Vol. 1: Operators, Matrices and Analytic Functions, Oper. Theory
+    Adv. Appl. 202, Birkhauser, Basel, 2010, pp. 285-295. Origin of the Hollenbeck-Verbitsky (2010)
+    conjecture disproved for all p in (4/3, 2) in HVFalseRegistry.theorem_A_conjecture_false.
+- title: Best constants for some operators associated with the Fourier and Hilbert transforms
+  authors:
+  - Brian Hollenbeck
+  - Nigel J. Kalton
+  - Igor E. Verbitsky
+  id: 10.4064/sm157-3-2
+  type: paper
+  location: https://doi.org/10.4064/sm157-3-2
+  relationship: other
+  note: >-
+    Studia Math. 157 (2003), no. 3, 237-278. Theorem 2.1 (Cole's theorem, necessary direction from
+    nonnegative polynomial disc integrals to a subharmonic minorant) supplies the explicit named
+    Prop hypothesis HVFalseRegistry.HKVThm21 used in proposition_4_failure_criterion,
+    theorem_A_conjecture_false, corollary_9_failure_interval, theorem_B_and_exact_range_dichotomy,
+    and proposition_14_best_constant.
+- title: Best Constants for the Riesz Projection
+  authors:
+  - Brian Hollenbeck
+  - Igor E. Verbitsky
+  id: 10.1006/jfan.2000.3616
+  type: paper
+  location: https://doi.org/10.1006/jfan.2000.3616
+  relationship: other
+  note: >-
+    J. Funct. Anal. 175 (2000), no. 2, 370-392. The L^p(T) max-norm bound for P_+ and P_-
+    (specialized to trigonometric polynomials for 1 < p <= 2) supplies the explicit named Prop
+    hypothesis HVFalseRegistry.HV2000Riesz used in theorem_B_and_exact_range_dichotomy and
+    proposition_14_best_constant (density from trigonometric polynomials to L^p(T) and finiteness
+    of the best constant C*).
+- title: Hollenbeck–Verbitsky conjecture on best constant inequalities for analytic and co-analytic projections
+  authors:
+  - Petar Melentijević
+  id: 10.1007/s00208-023-02639-1
+  type: paper
+  location: https://doi.org/10.1007/s00208-023-02639-1
+  relationship: other
+  note: >-
+    Math. Ann. 388 (2024), no. 4, 4405-4448 (arXiv:2203.14364v2). Section 8, equation (37)
+    (pointwise two-variable inequality at s = sec^2(pi/(2p)) for 1 < p <= 4/3) supplies the
+    explicit named Prop hypothesis HVFalseRegistry.MelEq37 used in
+    theorem_B_and_exact_range_dichotomy.
+- title: On Hollenbeck-Verbitsky conjecture for 4/3 < p < 2 and reverse Riesz-type inequalities for 2 < p < 4
+  authors:
+  - Vladan Jaguzović
+  id: 10.4213/im9742e
+  type: paper
+  location: https://doi.org/10.4213/im9742e
+  relationship: other
+  note: >-
+    Izv. Math. 90 (2026), no. 4, 796-812 (arXiv:2408.17093v2). Section 2, equation (2) (pointwise
+    two-variable inequality at s = p/(p-1) for 4/3 < p < 2) supplies the explicit named Prop
+    hypothesis HVFalseRegistry.JagEq2 used in theorem_B_and_exact_range_dichotomy.
+- title: Best Constants in Inequalities Involving Analytic and Co-Analytic Projections and Riesz's Theorem in Various Function Spaces
+  authors:
+  - Petar Melentijević
+  - Marijan Marković
+  id: 10.1007/s11118-022-10021-0
+  type: paper
+  location: https://doi.org/10.1007/s11118-022-10021-0
+  relationship: other
+  note: >-
+    Potential Anal. 59 (2023), no. 4, 1599-1620 (arXiv:1912.08944v4). Section 2 lower bound on
+    valid constants C for (HV) on L^p(T) supplies the explicit named Prop hypothesis
+    HVFalseRegistry.MM2022LowerBound used in theorem_B_and_exact_range_dichotomy and
+    proposition_14_best_constant (specialized at t = 1 to C >= C_{s,p} in the compared targets).
+status:
+  scope: >-
+    Formalizes in Lean 4.35.0 with Mathlib v4.35.0 the nine headline theorems of the paper
+    compared in the self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean,
+    385 lines / 21.5 KiB, namespace HVFalseRegistry) against lean/RegistrySolution.lean: Lemma 2,
+    Propositions 4, 5, 7, 8, and 14, Theorem A, Theorem B and the exact p <= 4/3 range dichotomy,
+    and Corollary 9. All proofs depend strictly on Lean's three standard axioms (propext,
+    Classical.choice, Quot.sound) with zero custom Lean axioms, zero native_decide, and no proof
+    holes in lean/HVFalse/ or lean/RegistrySolution.lean. The five cited published results
+    (Hollenbeck-Kalton-Verbitsky 2003 Theorem 2.1, Hollenbeck-Verbitsky 2000 Riesz bound,
+    Melentijevic 2024 eq. (37), Jaguzovic 2026 eq. (2), and Melentijevic-Markovic 2023 Section 2
+    lower bound) and Proposition 8's Arb-certified quadrature enclosure (ExplicitIntegralEnclosure)
+    are passed strictly as explicit named Prop hypotheses rather than Lean axioms. Specifically:
+    Lemma 2, Proposition 5 and Remark 6, Proposition 7, the Hardy-space membership z, w in
+    H^{3/2}(D) and w(0) = 0 in Proposition 8, and sufficiency TwoVar -> HVIneq on trigonometric
+    polynomials in Theorem B are 100% unconditional (zero external hypotheses); Proposition 4,
+    Theorem A, and Corollary 9 assume HKVThm21 only; Proposition 8's L^{3/2}(T) violation assumes
+    ExplicitIntegralEnclosure only (zero cited-paper hypotheses); Theorem B's full L^p(T)
+    equivalence assumes HKVThm21 and HV2000Riesz; Proposition 14 assumes HKVThm21, HV2000Riesz,
+    and MM2022LowerBound; and Theorem B's threshold s_0(p) and exact p <= 4/3 dichotomy assume all
+    five cited-paper Prop hypotheses. Outside RegistryChallenge.lean, HVFalse.Paper.Statements
+    covers all 150 paper claims (including the six rational failure points and bracket upper bounds
+    of Proposition 10 and the reductions of Propositions 10, 11, and 13 to their Arb box
+    certificates). Explicitly not formalized in Lean: the Arb/mpmath interval-arithmetic box
+    certificates themselves (shipped on the paper's v5.72 release tag under programs/), the
+    univalence and radial-slit image remark after Proposition 8 (not used by the proof), and the
+    unverified numerical linear-programming bounds of Section 7.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, Anthropic Claude sessions authored the original Lean 4
+      formalization (HVFalse, v5.72) and performed an independent delta audit against the paper;
+      separate Google Gemini sessions converted the library to Lean 4.35 module mode, refactored
+      all five cited-paper axioms into explicit Prop hypotheses, wrote the self-contained
+      RegistryChallenge/RegistrySolution comparator layer, independently executed cold builds,
+      kernel replay, comparator verification, and packaging checks, and independently audited
+      statement fidelity against the paper. Both Anthropic Claude and Google Gemini therefore
+      participated in production and review, using separate independent runs for authoring,
+      machine verification, and statement-fidelity audit.
+fidelity:
+  divergences: >-
+    All 9 declarations in lean/RegistryChallenge.lean vs lean/RegistrySolution.lean have zero
+    custom Lean axioms, zero native_decide, and no proof holes in lean/HVFalse/ or
+    lean/RegistrySolution.lean. External mathematical inputs are explicitly parameterized as named
+    Prop hypotheses: (1) HKVThm21 (Hollenbeck-Kalton-Verbitsky 2003, Theorem 2.1, necessary
+    direction) for proposition_4_failure_criterion, theorem_A_conjecture_false,
+    corollary_9_failure_interval, theorem_B_and_exact_range_dichotomy, and
+    proposition_14_best_constant; (2) HV2000Riesz (Hollenbeck-Verbitsky 2000, Riesz projection
+    max-norm bound restricted to trigonometric polynomials for 1 < p <= 2) for the L^p(T) density
+    step and finiteness of C* in theorem_B_and_exact_range_dichotomy and
+    proposition_14_best_constant; (3) MelEq37 (Melentijevic 2024, eq. (37)) and JagEq2
+    (Jaguzovic 2026, eq. (2)) for the threshold existence and p <= 4/3 sufficiency in
+    theorem_B_and_exact_range_dichotomy; (4) MM2022LowerBound (Melentijevic-Markovic 2023,
+    Section 2 lower bound) for C >= C_{s,p} in theorem_B_and_exact_range_dichotomy and
+    proposition_14_best_constant; and (5) ExplicitIntegralEnclosure (Arb-certified quadrature
+    enclosure of 1/(2*pi) int_0^{2*pi} G(z, w) dtheta) for the explicit L^{3/2}(T) violation in
+    proposition_8_explicit_counterexample (whose Hardy-space membership z, w in H^{3/2}(D) and
+    w(0) = 0 are proved unconditionally, and whose violation uses zero cited-paper hypotheses).
+    Lean proves Demailly (4.24) (regularized upper envelope of subharmonic functions), the
+    plurisubharmonicity / sub-mean-value steps for E and V_phi, the q-subtrigonometric
+    three-point inequality (via Phragmen-Lindelof), and Proposition 5's positivity H > 0 on
+    (4/3, 2) directly from Mathlib without external hypotheses or interval arithmetic. No
+    finite-enumeration decide is used in any of the 9 compared targets (SaddleTaylor.lean uses
+    only `by decide : Even 2` and `Even 4`; kernel-checked `decide +kernel` over Fin 115 appears
+    only in companion cell-table lemmas outside RegistryChallenge.lean). Companion Arb/mpmath
+    computer-certificate scripts and logs live on the paper's v5.72 release tag (omitted from
+    this pure Apache-2.0 registry snapshot).
+review:
+  status: agent-reviewed
+  reviewers:
+  - Anthropic Claude
+  - Google Gemini
+  notes: >-
+    Independent delta audit on v5.72 verified all 150 paper claims line-by-line against the
+    manuscript (371 exact quotes, all 5 cited statements verified symbol-by-symbol against primary
+    sources, full leanchecker, leanchecker-paranoid, lean4lean, and nanoda replay). On this
+    palomar/v5.73 pure Apache-2.0 module-mode and zero-axiom snapshot, a separate independent
+    verifier executed cold builds from empty (bash scripts/check.sh building HVFalse and
+    RegistrySolution with 0 custom axioms and no proof holes; audit.py regenerated AUDIT.md
+    byte-equal), verified all 9 headline targets in lean/comparator.json with lake comparator in
+    Standard, 6-kernel --paranoid, and external nanoda 0.4.32 modes (all accepted) plus a
+    mutated-definition negative control (rejected, exit 1), and passed stage_check.sh and
+    palomar_contract_run.py.
+alignment:
+  namespace: HVFalseRegistry
+  statements:
+  - source: Lemma 2 Rigidity of q-subtrigonometric minorants (phi = e on [-pi/p, pi/p], phi >= e on [-pi, pi], hence TwoVar p s)
+    lean: HVFalseRegistry.lemma_2_rigidity
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof (zero external hypotheses) from Mathlib via Phragmen-Lindelof trigonometric convexity and discrete Green comparison.
+  - source: Proposition 5 and Remark 6 Fourth-order saddle-valley expansion, H > 0 on (4/3, 2), sign change at p = 4/3, and failure of (2) at s = sec^2(pi/(2p))
+    lean: HVFalseRegistry.proposition_5_saddle_valley
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof (zero external hypotheses, zero interval arithmetic) establishing K > 0, H > 0, Q_4 < 0 on (4/3, 2), the quartic valley expansion Gamma - e = Q_4 y^4 + O(y^6), negativity for small y != 0, and ¬ TwoVar p (Ssec p).
+  - source: Proposition 7 Certified pointwise failure at (p, s, y, t) = (3/2, 3.98, log(9/5), pi/2)
+    lean: HVFalseRegistry.proposition_7_explicit_point_failure
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof (zero external hypotheses) certifying Gamma - e < -4.1e-4 and its 10^{-18} rational enclosure at (3/2, 3.98, log(9/5), pi/2).
+  - source: Proposition 4 Pointwise failure criterion on L^p(T)
+    lean: HVFalseRegistry.proposition_4_failure_criterion
+    module: RegistryChallenge
+    status: proved
+    note: Conditional strictly on Cole's theorem (HKVThm21); proves Demailly (4.24) and q-homogeneity directly in Lean and witnesses failure on L^p(T) via trigonometric polynomials without HV2000Riesz.
+  - source: Theorem A Disproof of the Hollenbeck-Verbitsky (2010) conjecture for every p in (4/3, 2)
+    lean: HVFalseRegistry.theorem_A_conjecture_false
+    module: RegistryChallenge
+    status: proved
+    note: Conditional strictly on Cole's theorem (HKVThm21); combines Proposition 5's saddle failure at s = sec^2(pi/(2p)), continuity and monotonicity of Gamma in s, and Proposition 4 to refute (HV) on [s_1(p), sec^2(pi/(2p))] for every p in (4/3, 2).
+  - source: Corollary 9 Explicit failure of (HV) on [3.98, 4] at p = 3/2
+    lean: HVFalseRegistry.corollary_9_failure_interval
+    module: RegistryChallenge
+    status: proved
+    note: Conditional strictly on Cole's theorem (HKVThm21); combines Proposition 7 with Proposition 4 and monotonicity in s.
+  - source: Proposition 8 Explicit Hardy-space counterexample at (p, s) = (3/2, 3.98)
+    lean: HVFalseRegistry.proposition_8_explicit_counterexample
+    module: RegistryChallenge
+    status: proved
+    note: Zero cited-paper hypotheses; proves w(0) = 0 and z, w in H^{3/2}(D) for every delta in (0, 2*pi) unconditionally, and proves L^{3/2}(T) violation of (HV) by f = z + w_bar given only the Arb-certified quadrature enclosure ExplicitIntegralEnclosure.
+  - source: Theorem B and Exact p <= 4/3 Dichotomy (equivalence with TwoVar, threshold s_0(p), IsLeast characterization, and conjectured range iff p <= 4/3)
+    lean: HVFalseRegistry.theorem_B_and_exact_range_dichotomy
+    module: RegistryChallenge
+    status: proved
+    note: Proves TwoVar -> HVIneq on trigonometric polynomials unconditionally; proves L^p(T) equivalence HVIneqLp <-> TwoVar given HKVThm21 and HV2000Riesz; and proves the threshold s_0(p), IsLeast characterization, and exact p <= 4/3 dichotomy given HKVThm21, HV2000Riesz, MelEq37, JagEq2, and MM2022LowerBound.
+  - source: Proposition 14 Best-constant variational formula C* = lambda*^{1/p} C_{s,p} on L^p(T)
+    lean: HVFalseRegistry.proposition_14_best_constant
+    module: RegistryChallenge
+    status: proved
+    note: Conditional on HKVThm21, HV2000Riesz, and MM2022LowerBound; proves the sub-mean-value composition step for V_phi directly in Lean and characterizes the infimum C* of valid constants on L^p(T) via q-subtrigonometric feasibility.

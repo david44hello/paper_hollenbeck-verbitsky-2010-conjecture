@@ -8,8 +8,12 @@
   Thm 2.1 alone + the homogeneity proof); this file has no cited axiom.
   λ = 1: `gamLam_one`, `mlam_one`, `Mlam_one` (Γ_1 = Γ, m_1 = m, M_1 = M).
 -/
-import HVFalse.Defs.Extra
-import HVFalse.Proofs.FailCole
+module
+
+public import HVFalse.Defs.Extra
+public import HVFalse.Proofs.FailCole
+
+@[expose] public section
 
 open Real Metric Set Filter Topology MeasureTheory
 

@@ -10,8 +10,12 @@
       mean of U∘h is r^{mq} I(r)/2π with I continuous and I(0) = |g̃(a)|^q ∫_{-π}^{π} tanϑ cos(qt) dt > 0.
   (c) h ≡ 0 near a: the mean is 0 = U(0).
 -/
-import HVFalse.Proofs.ThmBIf
-import HVFalse.Proofs.ColeHom
+module
+
+public import HVFalse.Proofs.ThmBIf
+public import HVFalse.Proofs.ColeHom
+
+@[expose] public section
 
 open Real Metric Set Filter Topology MeasureTheory
 

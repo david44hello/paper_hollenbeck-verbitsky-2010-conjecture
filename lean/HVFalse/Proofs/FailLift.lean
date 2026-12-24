@@ -9,9 +9,13 @@
   (d) z_N = g₁·Σ_{k<N}(Y/2)^k/k!, w_N = X·Σ_{k<N}(-Y/2)^k/k! are polynomials with w_N(0) = 0; dominated convergence gives
       ∫ G(z_N, w_N) → ∫ G(z, w) < 0, contradicting `DiscIneq`.
 -/
-import HVFalse.Proofs.FailLiftA
-import HVFalse.Proofs.Minorant
-import HVFalse.Proofs.Select
+module
+
+public import HVFalse.Proofs.FailLiftA
+public import HVFalse.Proofs.Minorant
+public import HVFalse.Proofs.Select
+
+@[expose] public section
 
 open Real Set Filter Topology
 

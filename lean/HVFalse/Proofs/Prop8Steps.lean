@@ -5,8 +5,12 @@
   For the explicit pair: (c) on each of the three open arcs, `G(z, w) = |zw|^q Γ(y_j, t_j)` with `q = p/2 = 3/4`;
   (d) `|zw|^q = Π_k |2 sin((θ - θ_k)/2)|^(-q α_k)` with `θ_k = -δ/2, δ/2, π` and `α_k = α₋, α₊, α_π`.
 -/
-import HVFalse.Proofs.Arcs
-import HVFalse.Proofs.Bridges
+module
+
+public import HVFalse.Proofs.Arcs
+public import HVFalse.Proofs.Bridges
+
+@[expose] public section
 
 open Real Set
 

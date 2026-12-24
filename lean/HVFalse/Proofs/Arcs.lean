@@ -7,8 +7,12 @@
   So each principal log is explicit (Complex.log_exp), Π = exp P, zw = e^{iγ} ζ Π² = exp E (explicit_product), and
   z/w = e^Y/ζ. Hence arg zw = Im E and log|z/w| = Re Y; both are constant on each arc since α_A + α_B + α_C = 2.
 -/
-import HVFalse.Defs.Explicit
-import HVFalse.Proofs.SmallB
+module
+
+public import HVFalse.Defs.Explicit
+public import HVFalse.Proofs.SmallB
+
+@[expose] public section
 
 open Real Set
 

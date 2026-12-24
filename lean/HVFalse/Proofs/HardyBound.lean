@@ -7,9 +7,13 @@
   `|Π(re^{iθ})| ≤ 2|Π(e^{iθ})|` off the three singular angles; with C13u, `|z(re^{iθ})|, |w(re^{iθ})| ≤ 2e^{y₂/2}|Π(e^{iθ})|`.
   On the circle `|Π|^{3/2} = Π_k |2 sin((θ - θ_k)/2)|^{-(3/4)α_k}` (`R2e.P`), which is integrable (`(3/4)α_k < 1`).
 -/
-import HVFalse.Proofs.R2e
-import HVFalse.Proofs.R2c
-import HVFalse.Paper.ComputerChecked
+module
+
+public import HVFalse.Proofs.R2e
+public import HVFalse.Proofs.R2c
+public import HVFalse.Paper.ComputerChecked
+
+@[expose] public section
 
 open Real MeasureTheory Set
 open scoped Interval

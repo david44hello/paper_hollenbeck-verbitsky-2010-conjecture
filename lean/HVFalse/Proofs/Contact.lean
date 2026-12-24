@@ -6,8 +6,12 @@
   Γ(0,t) = x^q - 1 by q (cos t - cos(π/p))/(1 + cos(π/p)), so Γ(0,t) - e(t) ≤ χ(t), a trig polynomial in t and qt.
   The paper's sentence "m ≤ e + C(t ∓ π/p)^2 near ±π/p" then follows from m(t) ≤ Γ(0,t).
 -/
-import HVFalse.Proofs.Bridges
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import HVFalse.Proofs.Bridges
+public import Mathlib.Analysis.Calculus.MeanValue
+
+@[expose] public section
 
 open Real
 

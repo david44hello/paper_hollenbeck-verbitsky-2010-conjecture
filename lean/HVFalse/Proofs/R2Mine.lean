@@ -8,9 +8,13 @@
   (the y² expansion is NewRows12.gam_expansion_pi_p). Here s₀ ≤ sec²ϑ is proved from the expansion alone, with no
   cited result. Prop. 5 proof (l.384): u'(p) = -(π/p²)√u (1+u) for u = tan²(π/2p).
 -/
-import HVFalse.Proofs.NewRows12
-import HVFalse.Proofs.Small
-import HVFalse.Proofs.Coercive
+module
+
+public import HVFalse.Proofs.NewRows12
+public import HVFalse.Proofs.Small
+public import HVFalse.Proofs.Coercive
+
+@[expose] public section
 
 open Real
 

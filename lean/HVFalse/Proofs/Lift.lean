@@ -7,8 +7,12 @@
   inside, and r² = g₀ on all of ℂ. On T: |B| = 1 (|1 - āζ| = |ζ - a| for |ζ| = 1), |ζ^k| = 1, |e^{±Y/2}| = e^{±Re Y/2}, so
   |z|/|w| = e^{y} and zw = g; then lift_pointwise gives G(z,w) = |g|^q Γ(y, arg g) (where r = 0 on T both sides are 0).
 -/
-import HVFalse.Proofs.Bridges
-import HVFalse.Defs.Extra
+module
+
+public import HVFalse.Proofs.Bridges
+public import HVFalse.Defs.Extra
+
+@[expose] public section
 
 open Real
 
