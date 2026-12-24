@@ -16,7 +16,7 @@ The companion library at tag `v5.73` also proves the upper failure points of Pro
 
 - **[paper/](paper/)** — the preprint, `Goel_Hollenbeck_Verbitsky_conjecture_false_v8.pdf` (14 pages).
 - **[tex/](tex/)** — its LaTeX source, `Goel_Hollenbeck_Verbitsky_conjecture_false_v8.tex` (one file).
-- **[lean/](lean/)** — the Lean 4 formalization on `main` (`v5.72` snapshot; see tag `v5.73` above for the Palomar-registered formalization).
+- **[lean/](lean/)** — the Lean 4 formalization, the one that is registered on Palomar (the files of tag `v5.73`).
 - **[programs/](programs/)** — the paper's programs and their logs. Click it to see which statement each one checks and how to run it.
 - **`SHA256SUMS`** — SHA-256 checksums for repository files (excluding `timestamps/`).
 
